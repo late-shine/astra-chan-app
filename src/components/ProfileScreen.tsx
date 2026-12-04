@@ -2,7 +2,7 @@ import type { StudyTheme } from '../themeIds';
 import { AppearancePicker, AppThemePicker } from './Appearance';
 import { appearanceLabel } from '../appearance';
 import {duelKindLabel} from '../quiz/duelSetup';
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Award, 
@@ -34,11 +34,16 @@ import {
 import type { HiraganaItem, KatakanaItem, KanjiItem, StudentStats, VocabularyItem } from "../types";
 import type { FriendRecord, FriendRequest, FriendSearchResult, MatchHistoryRecord } from "../multiplayerOnline";
 import { CLOUD_JAPANESE_VOICES } from "../voiceCatalog";
+import ProfileHero from "./profile/ProfileHero";
+import ProfileStanding from "./profile/ProfileStanding";
+import "./profile/profile-remake.css";
 
 type CurrentScreen = "menu" | "quiz" | "kanji-scroll" | "profile" | "results" | "online-multiplayer" | "review-deck" | "vocab-quiz" | "kanji-quiz" | "charts" | "grammar-dojo" | "reading-room";
 type ProfileCharSet = "hiragana" | "katakana";
 type ArchiveFilter = string;
 type CalViewDate = { year: number; month: number };
+
+const NO_STUDY_DATES: string[] = [];
 
 // Complete English/Japanese translation mapping for absolute visual polish
 const TRANSLATIONS = {
@@ -370,6 +375,21 @@ export default function ProfileScreen({
   const [accountEmailInput, setAccountEmailInput] = useState("");
   const [accountPasswordInput, setAccountPasswordInput] = useState("");
   const [showResetPassword, setShowResetPassword] = useState(false);
+
+  // The greeting uses the saved name, not every keystroke. It follows the input until the user
+  // starts typing, then waits for a successful save.
+  const [greetName, setGreetName] = useState(() => profileNameInput.trim());
+  const nameEdited = useRef(false);
+  useEffect(() => {
+    if (!nameEdited.current) setGreetName(profileNameInput.trim());
+  }, [profileNameInput]);
+  useEffect(() => {
+    if (!isSavingProfile && !profileError) {
+      nameEdited.current = false;
+      setGreetName(profileNameInput.trim());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSavingProfile]);
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
 
   const submitAccountForm = () => {
@@ -384,77 +404,78 @@ export default function ProfileScreen({
     <motion.div
       className="bg-natural-card/35 border-2 border-natural-border/30 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.3)] backdrop-blur-xl hover:shadow-[0_20px_50px_rgba(188,163,240,0.15)] w-full flex flex-col gap-6 select-none transition-all duration-500 text-left"
     >
-      {/* HEADER SECTION - IMMERSIVE LIQUID GLASS HEADER */}
-      <div className="border-b border-natural-border/60 pb-5">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setCurrentScreen("menu")}
-              className="px-4 py-2 bg-natural-card/45 border border-natural-border/50 text-natural-forest hover:bg-natural-forest hover:text-natural-bg text-xs rounded-xl font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
-            >
-              <ChevronLeft className="w-4 h-4" /> {t.backBtn}
-            </button>
-          </div>
-          
-          <div className="text-left sm:text-right shrink-0">
-            <h1 className="font-serif font-black text-2xl text-natural-forest leading-none flex items-center sm:justify-end gap-1.5">
-              <span>{t.title}</span>
-              <span className="text-xs bg-natural-clay/10 text-natural-clay border border-natural-clay/20 px-1.5 py-0.5 rounded-md font-mono uppercase tracking-wider font-extrabold">Profile</span>
-            </h1>
-            <p className="text-[10px] font-mono text-natural-forest/60 uppercase tracking-widest mt-1 font-bold">
-              {t.subtitle}
-            </p>
-          </div>
+      {/* TOP BAR */}
+      <div className="pf-topbar">
+        <button
+          type="button"
+          onClick={() => setCurrentScreen("menu")}
+          className="px-4 py-2 bg-natural-card/45 border border-natural-border/50 text-natural-forest hover:bg-natural-forest hover:text-natural-bg text-xs rounded-xl font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+        >
+          <ChevronLeft className="w-4 h-4" /> {t.backBtn}
+        </button>
+        <div>
+          <h1 className="pf-topbar__title">{t.title}</h1>
+          <p className="pf-topbar__sub">{t.subtitle}</p>
         </div>
       </div>
 
-      {/* CORE IDENTITY BLOCK - GLASSY PROFILE PANEL */}
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-5 shadow-inner backdrop-blur-md flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-5 pb-4 border-b border-white/5">
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left w-full sm:w-auto">
-            {/* Avatar upload wrapper with fancy status borders */}
-            <div className="relative group shrink-0">
+      {/* HERO: Astra in her mirror, with a greeting for the time of day */}
+      <ProfileHero
+        name={greetName}
+        language={language}
+        streak={stats.streakCount}
+        studyDates={stats.studyDates || NO_STUDY_DATES}
+        speakJapanese={speakJapanese}
+      />
+
+      {/* STANDING: rank constellation, streak week, accuracy */}
+      <ProfileStanding
+        xp={stats.xp}
+        streak={stats.streakCount}
+        correct={stats.correctCount}
+        attempts={stats.totalAttempts}
+        studyDates={stats.studyDates || NO_STUDY_DATES}
+        language={language}
+        getRankTitle={getScholarRankTitle}
+      />
+
+      {/* NAME CARD: avatar, display name, friend code, export / import */}
+      <section className="pf-card pf-meishi">
+        <div className="pf-meishi__top">
+          <div className="pf-meishi__avatar">
+            <button
+              type="button"
+              onClick={() => profileAvatarInputRef.current?.click()}
+              className="pf-meishi__avatar-btn group"
+              title="Upload avatar"
+            >
+              {profileAvatar ? (
+                <img src={profileAvatar} alt="Profile Avatar" className="w-full h-full object-cover" />
+              ) : (
+                <User className="w-7 h-7 opacity-75 group-hover:scale-110 transition-transform duration-300" />
+              )}
+              <span className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-[10px] text-white font-bold">
+                Change
+              </span>
+            </button>
+
+            {profileAvatar && (
               <button
                 type="button"
-                onClick={() => profileAvatarInputRef.current?.click()}
-                className="w-18 h-18 rounded-full bg-natural-card/30 border-2 border-natural-forest/40 hover:border-natural-forest overflow-hidden flex items-center justify-center text-natural-forest transition-all duration-300 shadow-md cursor-pointer relative"
-                title="Upload avatar"
+                onClick={handleRemoveAvatar}
+                className="absolute -top-1 -right-1 bg-natural-terracotta text-white p-1 rounded-full hover:scale-110 transition cursor-pointer shadow-sm border border-white/20"
+                title="Remove avatar"
               >
-                {profileAvatar ? (
-                  <img src={profileAvatar} alt="Profile Avatar" className="w-full h-full object-cover" />
-                ) : (
-                  <User className="w-8 h-8 opacity-75 group-hover:scale-110 transition-transform duration-300" />
-                )}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-[10px] text-white font-mono font-bold">
-                  Change
-                </div>
+                <Trash2 className="w-3 h-3" />
               </button>
-              
-              {profileAvatar && (
-                <button
-                  type="button"
-                  onClick={handleRemoveAvatar}
-                  className="absolute -top-1 -right-1 bg-natural-terracotta text-white p-1 rounded-full hover:scale-110 transition cursor-pointer shadow-sm border border-white/20"
-                  title="Remove avatar"
-                >
-                  <Trash2 className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-
-            <div className="min-w-0 text-left">
-              <h4 className="font-serif font-black text-lg text-natural-forest flex items-center justify-center sm:justify-start gap-1.5">
-                <Sparkles className="w-5 h-5 text-natural-clay animate-pulse" />
-                <span>{t.identity}</span>
-              </h4>
-              <p className="text-[10px] text-natural-forest/60 font-mono mt-0.5 uppercase tracking-wider font-bold">
-                {t.identityDesc}
-              </p>
-            </div>
+            )}
           </div>
 
-          {/* Copy Code button styled elegant */}
+          <div className="min-w-0 flex-1">
+            <h3 className="pf-meishi__title">{t.identity}</h3>
+            <p className="pf-meishi__sub">{t.identityDesc}</p>
+          </div>
+
           {(myUid || currentUid()) && (
             <button
               type="button"
@@ -462,34 +483,34 @@ export default function ProfileScreen({
                 navigator.clipboard.writeText(getFriendCode());
                 showToast(language === "ja" ? "フレンドコードをコピーしました" : "Friend code copied");
               }}
-              className="px-4 py-2 bg-natural-forest/15 border border-natural-forest/40 hover:bg-natural-forest hover:text-white rounded-xl text-xs font-mono font-black text-natural-forest transition-all duration-300 cursor-pointer flex items-center gap-2 shadow-xs group"
+              className="pf-btn pf-btn--gold"
             >
-              <Copy className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              <Copy className="w-4 h-4" />
               <span>{t.copyCode}</span>
             </button>
           )}
         </div>
 
-        {/* Name Input & Friend Code fields */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-              {t.displayName}
-            </label>
+        <div className="pf-fields">
+          <div className="pf-field">
+            <label className="pf-label">{t.displayName}</label>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={profileNameInput}
-                onChange={(e) => setProfileNameInput(e.target.value)}
+                onChange={(e) => {
+                  nameEdited.current = true;
+                  setProfileNameInput(e.target.value);
+                }}
                 maxLength={24}
-                className="flex-1 px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs font-mono text-natural-charcoal outline-none focus:border-natural-forest/60 focus:ring-1 focus:ring-natural-forest/30 transition-all placeholder:text-natural-forest-light/40"
+                className="pf-input"
                 placeholder={t.placeholderName}
               />
               <button
                 type="button"
                 onClick={handleSaveProfile}
                 disabled={isSavingProfile || !profileNameInput.trim()}
-                className="px-4 py-2.5 bg-natural-forest text-natural-bg hover:bg-natural-forest-light rounded-xl text-xs font-black transition-all shadow-md disabled:opacity-30 cursor-pointer flex items-center gap-1.5"
+                className="pf-btn pf-btn--solid"
               >
                 {isSavingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                 <span>{t.saveBtn}</span>
@@ -497,44 +518,32 @@ export default function ProfileScreen({
             </div>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-              {t.assignedCode}
-            </label>
-            <div className="px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs font-mono text-natural-charcoal/80 break-all min-h-[41px] flex items-center justify-between">
+          <div className="pf-field">
+            <label className="pf-label">{t.assignedCode}</label>
+            <div className="pf-readout">
               <span>{getFriendCode() || "Registering companion status..."}</span>
             </div>
           </div>
         </div>
 
         {profileError && (
-          <div className="flex items-center gap-1.5 text-xs text-natural-terracotta bg-natural-terracotta/10 border border-natural-terracotta/20 rounded-xl p-2.5 font-mono">
+          <div className="flex items-center gap-1.5 text-xs text-natural-terracotta bg-natural-terracotta/10 border border-natural-terracotta/20 rounded-xl p-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{profileError}</span>
           </div>
         )}
 
-        {/* Progress Export & Import buttons */}
-        <div className="mt-1 pt-4 border-t border-white/5 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={handleDownloadProgress}
-            className="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl text-xs font-mono font-bold text-natural-forest transition-all cursor-pointer flex items-center gap-2 shadow-xs"
-          >
+        <div className="pf-meishi__actions">
+          <button type="button" onClick={handleDownloadProgress} className="pf-btn">
             <Download className="w-4 h-4" />
             <span>{t.exportBtn}</span>
           </button>
-          
-          <button
-            type="button"
-            onClick={() => progressUploadInputRef.current?.click()}
-            className="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl text-xs font-mono font-bold text-natural-forest transition-all cursor-pointer flex items-center gap-2 shadow-xs"
-          >
+          <button type="button" onClick={() => progressUploadInputRef.current?.click()} className="pf-btn">
             <Upload className="w-4 h-4" />
             <span>{t.importBtn}</span>
           </button>
         </div>
-      </div>
+      </section>
 
       {/* ── OPTIONAL CLOUD ACCOUNT ── */}
       <div className="bg-natural-forest/5 border border-natural-forest/20 rounded-2xl p-5 shadow-inner backdrop-blur-md flex flex-col gap-4">
@@ -634,486 +643,6 @@ export default function ProfileScreen({
           </div>
         )}
         {accountError && <p className="text-[11px] text-natural-terracotta bg-natural-terracotta/10 border border-natural-terracotta/20 rounded-xl p-2.5 font-mono leading-relaxed">{accountError}</p>}
-      </div>
-
-      {/* ── WITCH'S GRIMOIRE WORKSHOP & ENVIRONMENT SETTINGS ── */}
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-5 shadow-inner backdrop-blur-md flex flex-col gap-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/5">
-          <div 
-            onClick={() => setIsSettingsExpanded(!isSettingsExpanded)}
-            className="flex items-center gap-2.5 text-left cursor-pointer group flex-1"
-          >
-            <Sparkles className="w-5 h-5 text-natural-clay animate-pulse group-hover:scale-110 transition-transform duration-300" />
-            <div className="flex-1">
-              <h4 className="font-serif font-black text-sm text-natural-forest flex items-center gap-1.5 group-hover:text-natural-forest/80 transition-colors">
-                <span>{t.settingsTitle}</span>
-                <ChevronRight className={`w-4 h-4 text-natural-forest/70 transition-transform duration-300 ${isSettingsExpanded ? "rotate-90" : ""}`} />
-              </h4>
-              <p className="text-[10px] text-natural-forest/60 font-mono">
-                {t.settingsSubtitle}
-              </p>
-            </div>
-          </div>
-          {/* Language pill toggles */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLanguage("en");
-                showToast("Language set to English");
-              }}
-              className={`px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition ${
-                language === "en"
-                  ? "bg-natural-forest text-natural-bg"
-                  : "bg-white/5 text-natural-forest/60 hover:bg-white/10"
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLanguage("ja");
-                showToast("日本語に設定されました");
-              }}
-              className={`px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition ${
-                language === "ja"
-                  ? "bg-natural-forest text-natural-bg"
-                  : "bg-white/5 text-natural-forest/60 hover:bg-white/10"
-              }`}
-            >
-              日本語
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {isSettingsExpanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 text-left pt-2">
-                {/* Left Column: Color Aesthetics Preset Grid & Synth Options */}
-                <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2">
-              <div className="leading-none">
-                <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-                  {t.colorAesthetic}
-                </label>
-                <p className="text-[9px] text-natural-forest/50 font-mono mt-0.5">{t.colorAestheticDesc}</p>
-              </div>
-              <AppThemePicker theme={theme} onChange={setTheme} />
-              <details className="profile-quiz-appearance">
-                <summary>{language === 'ja' ? 'クイズの外観' : 'Quiz appearance'} <span>{appearanceLabel(quizAppearance)}</span></summary>
-                <p>{language === 'ja' ? '練習と対戦だけに適用されます。' : 'For Practice and duels only. Your app theme stays unchanged.'}</p>
-                <AppearancePicker theme={quizAppearance} onChange={onQuizAppearanceChange} />
-              </details>
-            </div>
-
-            {/* Voices and pronunciation check */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
-              <div className="flex flex-col gap-2">
-                <div>
-                  <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-                    {t.voiceTitle}
-                  </label>
-                  <p className="text-[8px] text-natural-forest/50 font-mono leading-none mt-0.5">{t.voiceDesc}</p>
-                </div>
-                <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl p-1">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectSpeechVoiceMode("browser")}
-                    className={`flex-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition cursor-pointer ${speechVoiceMode === "browser" ? "bg-natural-forest text-natural-bg" : "text-natural-forest/60 hover:bg-white/10"}`}
-                  >
-                    Browser · Free
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectSpeechVoiceMode("cloud")}
-                    className={`flex-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition cursor-pointer ${speechVoiceMode === "cloud" ? "bg-natural-clay text-natural-bg" : "text-natural-forest/60 hover:bg-white/10"}`}
-                  >
-                    Astra · Gemini
-                  </button>
-                </div>
-
-                {speechVoiceMode === "browser" ? (
-                  <div className="flex gap-1.5 min-w-0">
-                    <select
-                      value={selectedJapaneseVoiceURI}
-                      onChange={(e) => setSelectedJapaneseVoiceURI(e.target.value)}
-                      className="w-full min-w-0 flex-1 px-3 py-2 bg-white/5 border border-white/10 text-natural-charcoal rounded-xl text-xs font-mono outline-none focus:border-natural-forest/60 transition cursor-pointer"
-                    >
-                      <option value="" className="bg-natural-card text-natural-forest">Default System Voice</option>
-                      {availableJapaneseVoices.map((voice) => (
-                        <option key={voice.voiceURI} value={voice.voiceURI} className="bg-natural-card text-natural-forest">
-                          {voice.name} ({voice.lang})
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => speakJapanese("あきこ")}
-                      className="p-2.5 bg-natural-forest/15 text-natural-forest border border-natural-forest/40 rounded-xl hover:bg-natural-forest hover:text-natural-bg transition cursor-pointer shrink-0"
-                      title="Test browser voice"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1 custom-scrollbar">
-                      {CLOUD_JAPANESE_VOICES.map((voice) => (
-                        <button
-                          key={voice.id}
-                          type="button"
-                          onClick={() => handleSelectCloudVoice(voice.id)}
-                          className={`text-left px-2.5 py-2 rounded-xl border transition cursor-pointer ${selectedCloudVoiceId === voice.id ? "bg-natural-clay/15 border-natural-clay/60 text-natural-clay" : "bg-white/5 border-white/10 text-natural-forest/70 hover:border-natural-clay/40"}`}
-                        >
-                          <span className="block text-[10px] font-bold">{voice.label} · {voice.style}</span>
-                          <span className="block text-[8px] font-mono opacity-70">{voice.tier} · {voice.description}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => speakJapanese("あきこ")}
-                      className="w-full p-2.5 bg-natural-clay/15 text-natural-clay border border-natural-clay/40 rounded-xl hover:bg-natural-clay hover:text-natural-bg transition cursor-pointer flex items-center justify-center gap-2 text-[10px] font-bold"
-                      title="Test Gemini voice"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                      Preview selected Gemini voice
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <div>
-                  <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-                    {t.autoPronounceTitle}
-                  </label>
-                  <p className="text-[8px] text-natural-forest/50 font-mono leading-none mt-0.5">{t.autoPronounceDesc}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAutoPronounce(!autoPronounce)}
-                  className={`w-full flex items-center justify-between p-3 rounded-xl border transition cursor-pointer text-left ${
-                    autoPronounce
-                      ? "bg-natural-forest/10 border-natural-forest text-natural-forest"
-                      : "bg-white/5 border-white/10 text-natural-forest/60"
-                  }`}
-                >
-                  <span className="text-xs font-bold">Auto-pronounce Voice</span>
-                  <div className={`w-8 h-4 rounded-full relative transition-colors ${autoPronounce ? "bg-natural-forest" : "bg-white/20"}`}>
-                    <span className={`w-3 h-3 rounded-full bg-natural-bg absolute top-0.5 transition-all ${autoPronounce ? "right-0.5" : "left-0.5"}`} />
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            {/* Typography selection */}
-            <div className="flex flex-col gap-2">
-              <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-                {t.fontTitle}
-              </label>
-              <div className="flex gap-2">
-                {[
-                  { id: "digital", label: "📱 Noto Sans JP", desc: language === "ja" ? "デジタルゴシック" : "Digital Clean Pixel" },
-                  { id: "written", label: "🖌 " + (language === "ja" ? "教科書体 Klee One" : "Klee One"), desc: language === "ja" ? "伝統的な筆ペン" : "Traditional Ink Brush" }
-                ].map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => {
-                      setFontStyle(opt.id as any);
-                      showToast(language === "ja" ? `書体を変更しました` : `Font set to ${opt.label}`);
-                    }}
-                    className={`flex-1 p-3 rounded-xl border text-left transition cursor-pointer ${
-                      fontStyle === opt.id
-                        ? "bg-natural-forest/10 border-natural-forest text-natural-forest font-bold"
-                        : "bg-white/5 border-white/10 text-natural-forest/60 hover:bg-white/10"
-                    }`}
-                  >
-                    <p className="text-xs font-serif">{opt.label}</p>
-                    <p className="text-[8px] opacity-70 mt-0.5">{opt.desc}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Live Color Preview and Atmospheric Magic variables */}
-          <div className="flex flex-col gap-4 border-t lg:border-t-0 lg:border-l border-white/5 lg:pl-6 pt-5 lg:pt-0">
-            {/* Real-time Color Preview box mock card */}
-            <div className="flex flex-col gap-2">
-              <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
-                {t.previewTitle}
-              </label>
-              
-              <div 
-                className="rounded-2xl p-4 border border-white/15 shadow-xl relative overflow-hidden flex flex-col justify-between h-40 transition-all duration-300"
-                style={{
-                  backgroundColor: "var(--color-natural-bg)",
-                  borderColor: "var(--color-natural-border)"
-                }}
-              >
-                <div 
-                  className="rounded-xl p-3 border border-white/10 backdrop-blur-md flex items-center justify-between"
-                  style={{
-                    backgroundColor: "var(--color-natural-card)"
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <span 
-                      className="text-2xl font-serif font-black transition-colors"
-                      style={{ color: "var(--color-natural-forest)" }}
-                    >
-                      夢
-                    </span>
-                    <div className="leading-none text-left">
-                      <p 
-                        className="text-xs font-serif font-black"
-                        style={{ color: "var(--color-natural-forest)" }}
-                      >
-                        {language === "ja" ? "夢 (ゆめ)" : "Yume"}
-                      </p>
-                      <p 
-                        className="text-[8px] font-mono"
-                        style={{ color: "var(--color-natural-forest-light)" }}
-                      >
-                        {language === "ja" ? "魔導書のプレビュー" : "Aesthetic Preview"}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <span 
-                    className="text-[9px] font-mono px-2 py-0.5 rounded-full font-bold shadow-xs"
-                    style={{
-                      backgroundColor: "var(--color-natural-forest)",
-                      color: "var(--color-natural-bg)"
-                    }}
-                  >
-                    N5 Active
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between mt-3 text-[10px] font-mono">
-                  <div className="flex gap-2">
-                    <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--color-natural-clay)" }} />
-                      <span style={{ color: "var(--color-natural-forest-light)" }}>Clay</span>
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--color-natural-terracotta)" }} />
-                      <span style={{ color: "var(--color-natural-forest-light)" }}>Terracotta</span>
-                    </span>
-                  </div>
-                  <span style={{ color: "var(--color-natural-forest-light)" }} className="text-[9px] uppercase tracking-wide">Ready</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Atmosphere Advanced Settings Collapse Button */}
-            <div className="border-t border-white/5 pt-3 mt-1">
-              <button
-                type="button"
-                onClick={() => setIsAtmosphereExpanded(!isAtmosphereExpanded)}
-                className="w-full flex items-center justify-between cursor-pointer group py-1.5"
-              >
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-natural-forest/80 animate-pulse" />
-                  <span className="text-[10px] font-mono font-bold text-natural-forest/80 uppercase tracking-wider">
-                    {language === "ja" ? "雰囲気・背景の高度な設定" : "Atmosphere Advanced Settings"}
-                  </span>
-                </div>
-                <div className="p-1 rounded-lg hover:bg-white/5 transition-colors">
-                  <ChevronRight className={`w-3.5 h-3.5 text-natural-forest transition-transform duration-300 ${isAtmosphereExpanded ? "rotate-90" : ""}`} />
-                </div>
-              </button>
-            </div>
-
-            <AnimatePresence initial={false}>
-              {isAtmosphereExpanded && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  {/* Backspace particles selection */}
-                  <div className="flex flex-col gap-3 pt-2">
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[10px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider">
-                        {t.bgAnimTitle}
-                      </span>
-                      <div className="grid grid-cols-4 gap-1">
-                        {[
-                          { id: "auto" as const, label: language === "ja" ? "自動" : "Theme", desc: "Auto" },
-                          { id: "snow" as const, label: language === "ja" ? "雪" : "Snow", desc: "Cozy" },
-                          { id: "sakura" as const, label: language === "ja" ? "桜" : "Sakura", desc: "Petals" },
-                          { id: "sparkles" as const, label: language === "ja" ? "輝き" : "Sparkle", desc: "Glow" },
-                          { id: "rain" as const, label: language === "ja" ? "雨" : "Rain", desc: "Lines" },
-                          { id: "letters" as const, label: language === "ja" ? "文字" : "Runes", desc: "Chars" },
-                          { id: "both" as const, label: language === "ja" ? "両方" : "Both", desc: "Runes+Rain" },
-                          { id: "none" as const, label: language === "ja" ? "無し" : "None", desc: "Off" }
-                        ].map((anim) => (
-                          <button
-                            key={anim.id}
-                            type="button"
-                            onClick={() => setBgAnimationType(anim.id)}
-                            className={`py-1.5 rounded-lg border text-center transition cursor-pointer flex flex-col justify-center items-center ${
-                              bgAnimationType === anim.id
-                                ? "bg-natural-forest text-natural-bg border-natural-forest font-bold"
-                                : "bg-white/5 border-white/10 text-natural-forest/65 hover:bg-white/10"
-                            }`}
-                          >
-                            <span className="text-[11px] font-semibold leading-none">{anim.label}</span>
-                            <span className="text-[8px] opacity-75 mt-0.5 font-mono">{anim.desc}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Particle Intensity */}
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[10px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider">
-                        {t.bgIntensityTitle}
-                      </span>
-                      <div className="grid grid-cols-3 gap-1">
-                        {[
-                          { id: "low" as const, label: language === "ja" ? "弱" : "Low" },
-                          { id: "medium" as const, label: language === "ja" ? "中" : "Medium" },
-                          { id: "high" as const, label: language === "ja" ? "強" : "High" }
-                        ].map((inte) => (
-                          <button
-                            key={inte.id}
-                            type="button"
-                            onClick={() => setBgIntensity(inte.id)}
-                            className={`py-1.5 rounded-lg border text-xs font-mono font-bold text-center transition cursor-pointer ${
-                              bgIntensity === inte.id
-                                ? "bg-natural-forest text-natural-bg border-natural-forest"
-                                : "bg-white/5 border-white/10 text-natural-forest/65 hover:bg-white/10"
-                            }`}
-                          >
-                            {inte.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Card backing density select & blur slider */}
-                    <div className="grid grid-cols-2 gap-2 mt-1">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[9px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider leading-none">
-                          {t.bgBlurTitle}
-                        </span>
-                        <input 
-                          type="range"
-                          min="0"
-                          max="24"
-                          value={bgBlur}
-                          onChange={(e) => setBgBlur(Number(e.target.value))}
-                          className="w-full accent-natural-forest cursor-pointer bg-white/10 h-1 rounded-lg outline-none mt-1"
-                        />
-                        <span className="text-[8px] font-mono text-right text-natural-forest/50">{bgBlur}px</span>
-                      </div>
-
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[9px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider leading-none">
-                          {t.bgOpacityTitle}
-                        </span>
-                        <select
-                          value={bgOpacity}
-                          onChange={(e) => setBgOpacity(e.target.value)}
-                          className="px-2 py-1 bg-white/5 border border-white/10 text-natural-charcoal rounded-lg text-[10px] font-mono outline-none cursor-pointer focus:border-natural-forest/50 mt-1"
-                        >
-                          <option value="/5" className="bg-natural-card">5% {language === "ja" ? "不透明度" : "Density"}</option>
-                          <option value="/10" className="bg-natural-card">10% {language === "ja" ? "不透明度" : "Density"}</option>
-                          <option value="/15" className="bg-natural-card">15% {language === "ja" ? "不透明度" : "Density"}</option>
-                          <option value="/25" className="bg-natural-card">25% {language === "ja" ? "不透明度" : "Density"}</option>
-                          <option value="/40" className="bg-natural-card">40% {language === "ja" ? "不透明度" : "Density"}</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* BENCHMARK PROGRESS - XP BAR */}
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-5 shadow-inner backdrop-blur-md flex flex-col gap-3">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-left">
-          <div className="flex items-center gap-1.5">
-            <Shield className="w-5 h-5 text-natural-forest animate-pulse" />
-            <span className="text-[10px] font-mono text-natural-forest/80 uppercase tracking-wider font-extrabold">{t.xpProgress}</span>
-          </div>
-          <span className="text-xs font-serif font-black text-natural-clay bg-natural-clay/10 px-3 py-1 rounded-full border border-natural-clay/30 tracking-wide self-start sm:self-auto">
-            {getScholarRankTitle(stats.xp)}
-          </span>
-        </div>
-        
-        {/* Glow-enhanced XP bar */}
-        <div className="w-full h-4.5 bg-natural-border/20 rounded-full overflow-hidden p-[3px] border border-white/10 relative">
-          <div
-            className="h-full bg-gradient-to-r from-natural-forest via-natural-clay to-natural-terracotta rounded-full transition-all duration-1000 ease-out shadow-[0_0_15px_rgba(202,94,75,0.45)]"
-            style={{ width: `${Math.min(100, (stats.xp / 1500) * 100)}%` }}
-          />
-        </div>
-        <div className="flex items-center justify-between text-[10px] font-mono text-natural-forest/65 font-bold">
-          <span>{stats.xp} {t.accumulatedXP}</span>
-          <span>1500 {t.grandArchivist}</span>
-        </div>
-      </div>
-
-      {/* FOUR BENTO BOX GRID CELL STATISTICS */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-        <div className="bg-white/5 border border-white/10 hover:border-natural-forest/30 rounded-2xl p-4 text-center transition-all duration-300 shadow-sm flex flex-col justify-center items-center gap-1 hover:bg-white/10">
-          <span className="text-[10px] text-natural-forest/65 font-mono uppercase tracking-wider font-extrabold">{t.totalXP}</span>
-          <span className="text-3xl font-mono font-black text-natural-forest tracking-tight">
-            {stats.xp}
-          </span>
-          <span className="text-[9px] text-natural-forest/45 font-mono">{t.archivalPoints}</span>
-        </div>
-
-        <div className="bg-white/5 border border-white/10 hover:border-natural-terracotta/30 rounded-2xl p-4 text-center transition-all duration-300 shadow-sm flex flex-col justify-center items-center gap-1 hover:bg-white/10">
-          <span className="text-[10px] text-natural-forest/65 font-mono uppercase tracking-wider font-extrabold">{t.currentStreak}</span>
-          <span className="text-3xl font-mono font-black text-natural-terracotta flex items-center gap-1 tracking-tight">
-            <Flame className="w-6 h-6 fill-current text-natural-terracotta animate-bounce" />
-            {stats.streakCount}
-          </span>
-          <span className="text-[9px] text-natural-forest/45 font-mono">{t.continuousDays}</span>
-        </div>
-
-        <div className="bg-white/5 border border-white/10 hover:border-natural-clay/30 rounded-2xl p-4 text-center transition-all duration-300 shadow-sm flex flex-col justify-center items-center gap-1 hover:bg-white/10">
-          <span className="text-[10px] text-natural-forest/65 font-mono uppercase tracking-wider font-extrabold">{t.accuracyRate}</span>
-          <span className="text-3xl font-mono font-black text-natural-clay tracking-tight">
-            {stats.totalAttempts > 0
-              ? `${Math.round((stats.correctCount / stats.totalAttempts) * 100)}%`
-              : "100%"}
-          </span>
-          <span className="text-[9px] text-natural-forest/45 font-mono">{stats.correctCount} / {stats.totalAttempts} correct</span>
-        </div>
-
-        <div className="bg-white/5 border border-white/10 hover:border-natural-forest/30 rounded-2xl p-4 text-center transition-all duration-300 shadow-sm flex flex-col justify-center items-center gap-1 hover:bg-white/10">
-          <span className="text-[10px] text-natural-forest/65 font-mono uppercase tracking-wider font-extrabold">{t.archivalRank}</span>
-          <span className="text-xs font-serif font-black text-natural-forest mt-2 truncate max-w-full block bg-natural-forest/10 border border-natural-forest/20 px-2.5 py-1 rounded-xl">
-            {getScholarRankTitle(stats.xp)}
-          </span>
-          <span className="text-[9px] text-natural-forest/45 font-mono mt-1">{t.levelN5}</span>
-        </div>
       </div>
 
       {/* ── STREAK STUDY CALENDAR ── */}
@@ -1808,6 +1337,423 @@ export default function ProfileScreen({
               );
             })}
         </div>
+      </div>
+
+      {/* ── WITCH'S GRIMOIRE WORKSHOP & ENVIRONMENT SETTINGS ── */}
+      <div className="bg-white/5 border border-white/10 rounded-2xl p-5 shadow-inner backdrop-blur-md flex flex-col gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/5">
+          <div 
+            onClick={() => setIsSettingsExpanded(!isSettingsExpanded)}
+            className="flex items-center gap-2.5 text-left cursor-pointer group flex-1"
+          >
+            <Sparkles className="w-5 h-5 text-natural-clay animate-pulse group-hover:scale-110 transition-transform duration-300" />
+            <div className="flex-1">
+              <h4 className="font-serif font-black text-sm text-natural-forest flex items-center gap-1.5 group-hover:text-natural-forest/80 transition-colors">
+                <span>{t.settingsTitle}</span>
+                <ChevronRight className={`w-4 h-4 text-natural-forest/70 transition-transform duration-300 ${isSettingsExpanded ? "rotate-90" : ""}`} />
+              </h4>
+              <p className="text-[10px] text-natural-forest/60 font-mono">
+                {t.settingsSubtitle}
+              </p>
+            </div>
+          </div>
+          {/* Language pill toggles */}
+          <div className="flex items-center gap-1.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLanguage("en");
+                showToast("Language set to English");
+              }}
+              className={`px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition ${
+                language === "en"
+                  ? "bg-natural-forest text-natural-bg"
+                  : "bg-white/5 text-natural-forest/60 hover:bg-white/10"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLanguage("ja");
+                showToast("日本語に設定されました");
+              }}
+              className={`px-3 py-1 rounded-lg text-[10px] font-mono font-bold transition ${
+                language === "ja"
+                  ? "bg-natural-forest text-natural-bg"
+                  : "bg-white/5 text-natural-forest/60 hover:bg-white/10"
+              }`}
+            >
+              日本語
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {isSettingsExpanded && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 text-left pt-2">
+                {/* Left Column: Color Aesthetics Preset Grid & Synth Options */}
+                <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="leading-none">
+                <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
+                  {t.colorAesthetic}
+                </label>
+                <p className="text-[9px] text-natural-forest/50 font-mono mt-0.5">{t.colorAestheticDesc}</p>
+              </div>
+              <AppThemePicker theme={theme} onChange={setTheme} />
+              <details className="profile-quiz-appearance">
+                <summary>{language === 'ja' ? 'クイズの外観' : 'Quiz appearance'} <span>{appearanceLabel(quizAppearance)}</span></summary>
+                <p>{language === 'ja' ? '練習と対戦だけに適用されます。' : 'For Practice and duels only. Your app theme stays unchanged.'}</p>
+                <AppearancePicker theme={quizAppearance} onChange={onQuizAppearanceChange} />
+              </details>
+            </div>
+
+            {/* Voices and pronunciation check */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 [&>*]:min-w-0">
+              <div className="flex flex-col gap-2">
+                <div>
+                  <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
+                    {t.voiceTitle}
+                  </label>
+                  <p className="text-[8px] text-natural-forest/50 font-mono leading-none mt-0.5">{t.voiceDesc}</p>
+                </div>
+                <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl p-1">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSpeechVoiceMode("browser")}
+                    className={`flex-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition cursor-pointer ${speechVoiceMode === "browser" ? "bg-natural-forest text-natural-bg" : "text-natural-forest/60 hover:bg-white/10"}`}
+                  >
+                    Browser · Free
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSpeechVoiceMode("cloud")}
+                    className={`flex-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition cursor-pointer ${speechVoiceMode === "cloud" ? "bg-natural-clay text-natural-bg" : "text-natural-forest/60 hover:bg-white/10"}`}
+                  >
+                    Astra · Gemini
+                  </button>
+                </div>
+
+                {speechVoiceMode === "browser" ? (
+                  <div className="flex gap-1.5 min-w-0">
+                    <select
+                      value={selectedJapaneseVoiceURI}
+                      onChange={(e) => setSelectedJapaneseVoiceURI(e.target.value)}
+                      className="w-full min-w-0 flex-1 px-3 py-2 bg-white/5 border border-white/10 text-natural-charcoal rounded-xl text-xs font-mono outline-none focus:border-natural-forest/60 transition cursor-pointer"
+                    >
+                      <option value="" className="bg-natural-card text-natural-forest">Default System Voice</option>
+                      {availableJapaneseVoices.map((voice) => (
+                        <option key={voice.voiceURI} value={voice.voiceURI} className="bg-natural-card text-natural-forest">
+                          {voice.name} ({voice.lang})
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => speakJapanese("あきこ")}
+                      className="p-2.5 bg-natural-forest/15 text-natural-forest border border-natural-forest/40 rounded-xl hover:bg-natural-forest hover:text-natural-bg transition cursor-pointer shrink-0"
+                      title="Test browser voice"
+                    >
+                      <Volume2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1 custom-scrollbar">
+                      {CLOUD_JAPANESE_VOICES.map((voice) => (
+                        <button
+                          key={voice.id}
+                          type="button"
+                          onClick={() => handleSelectCloudVoice(voice.id)}
+                          className={`text-left px-2.5 py-2 rounded-xl border transition cursor-pointer ${selectedCloudVoiceId === voice.id ? "bg-natural-clay/15 border-natural-clay/60 text-natural-clay" : "bg-white/5 border-white/10 text-natural-forest/70 hover:border-natural-clay/40"}`}
+                        >
+                          <span className="block text-[10px] font-bold">{voice.label} · {voice.style}</span>
+                          <span className="block text-[8px] font-mono opacity-70">{voice.tier} · {voice.description}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakJapanese("あきこ")}
+                      className="w-full p-2.5 bg-natural-clay/15 text-natural-clay border border-natural-clay/40 rounded-xl hover:bg-natural-clay hover:text-natural-bg transition cursor-pointer flex items-center justify-center gap-2 text-[10px] font-bold"
+                      title="Test Gemini voice"
+                    >
+                      <Volume2 className="w-4 h-4" />
+                      Preview selected Gemini voice
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div>
+                  <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
+                    {t.autoPronounceTitle}
+                  </label>
+                  <p className="text-[8px] text-natural-forest/50 font-mono leading-none mt-0.5">{t.autoPronounceDesc}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAutoPronounce(!autoPronounce)}
+                  className={`w-full flex items-center justify-between p-3 rounded-xl border transition cursor-pointer text-left ${
+                    autoPronounce
+                      ? "bg-natural-forest/10 border-natural-forest text-natural-forest"
+                      : "bg-white/5 border-white/10 text-natural-forest/60"
+                  }`}
+                >
+                  <span className="text-xs font-bold">Auto-pronounce Voice</span>
+                  <div className={`w-8 h-4 rounded-full relative transition-colors ${autoPronounce ? "bg-natural-forest" : "bg-white/20"}`}>
+                    <span className={`w-3 h-3 rounded-full bg-natural-bg absolute top-0.5 transition-all ${autoPronounce ? "right-0.5" : "left-0.5"}`} />
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* Typography selection */}
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
+                {t.fontTitle}
+              </label>
+              <div className="flex gap-2">
+                {[
+                  { id: "digital", label: "📱 Noto Sans JP", desc: language === "ja" ? "デジタルゴシック" : "Digital Clean Pixel" },
+                  { id: "written", label: "🖌 " + (language === "ja" ? "教科書体 Klee One" : "Klee One"), desc: language === "ja" ? "伝統的な筆ペン" : "Traditional Ink Brush" }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setFontStyle(opt.id as any);
+                      showToast(language === "ja" ? `書体を変更しました` : `Font set to ${opt.label}`);
+                    }}
+                    className={`flex-1 p-3 rounded-xl border text-left transition cursor-pointer ${
+                      fontStyle === opt.id
+                        ? "bg-natural-forest/10 border-natural-forest text-natural-forest font-bold"
+                        : "bg-white/5 border-white/10 text-natural-forest/60 hover:bg-white/10"
+                    }`}
+                  >
+                    <p className="text-xs font-serif">{opt.label}</p>
+                    <p className="text-[8px] opacity-70 mt-0.5">{opt.desc}</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Live Color Preview and Atmospheric Magic variables */}
+          <div className="flex flex-col gap-4 border-t lg:border-t-0 lg:border-l border-white/5 lg:pl-6 pt-5 lg:pt-0">
+            {/* Real-time Color Preview box mock card */}
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] font-mono font-bold text-natural-forest/75 uppercase tracking-wider">
+                {t.previewTitle}
+              </label>
+              
+              <div 
+                className="rounded-2xl p-4 border border-white/15 shadow-xl relative overflow-hidden flex flex-col justify-between h-40 transition-all duration-300"
+                style={{
+                  backgroundColor: "var(--color-natural-bg)",
+                  borderColor: "var(--color-natural-border)"
+                }}
+              >
+                <div 
+                  className="rounded-xl p-3 border border-white/10 backdrop-blur-md flex items-center justify-between"
+                  style={{
+                    backgroundColor: "var(--color-natural-card)"
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span 
+                      className="text-2xl font-serif font-black transition-colors"
+                      style={{ color: "var(--color-natural-forest)" }}
+                    >
+                      夢
+                    </span>
+                    <div className="leading-none text-left">
+                      <p 
+                        className="text-xs font-serif font-black"
+                        style={{ color: "var(--color-natural-forest)" }}
+                      >
+                        {language === "ja" ? "夢 (ゆめ)" : "Yume"}
+                      </p>
+                      <p 
+                        className="text-[8px] font-mono"
+                        style={{ color: "var(--color-natural-forest-light)" }}
+                      >
+                        {language === "ja" ? "魔導書のプレビュー" : "Aesthetic Preview"}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <span 
+                    className="text-[9px] font-mono px-2 py-0.5 rounded-full font-bold shadow-xs"
+                    style={{
+                      backgroundColor: "var(--color-natural-forest)",
+                      color: "var(--color-natural-bg)"
+                    }}
+                  >
+                    N5 Active
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between mt-3 text-[10px] font-mono">
+                  <div className="flex gap-2">
+                    <span className="flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--color-natural-clay)" }} />
+                      <span style={{ color: "var(--color-natural-forest-light)" }}>Clay</span>
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--color-natural-terracotta)" }} />
+                      <span style={{ color: "var(--color-natural-forest-light)" }}>Terracotta</span>
+                    </span>
+                  </div>
+                  <span style={{ color: "var(--color-natural-forest-light)" }} className="text-[9px] uppercase tracking-wide">Ready</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Atmosphere Advanced Settings Collapse Button */}
+            <div className="border-t border-white/5 pt-3 mt-1">
+              <button
+                type="button"
+                onClick={() => setIsAtmosphereExpanded(!isAtmosphereExpanded)}
+                className="w-full flex items-center justify-between cursor-pointer group py-1.5"
+              >
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-natural-forest/80 animate-pulse" />
+                  <span className="text-[10px] font-mono font-bold text-natural-forest/80 uppercase tracking-wider">
+                    {language === "ja" ? "雰囲気・背景の高度な設定" : "Atmosphere Advanced Settings"}
+                  </span>
+                </div>
+                <div className="p-1 rounded-lg hover:bg-white/5 transition-colors">
+                  <ChevronRight className={`w-3.5 h-3.5 text-natural-forest transition-transform duration-300 ${isAtmosphereExpanded ? "rotate-90" : ""}`} />
+                </div>
+              </button>
+            </div>
+
+            <AnimatePresence initial={false}>
+              {isAtmosphereExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  {/* Backspace particles selection */}
+                  <div className="flex flex-col gap-3 pt-2">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[10px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider">
+                        {t.bgAnimTitle}
+                      </span>
+                      <div className="grid grid-cols-4 gap-1">
+                        {[
+                          { id: "auto" as const, label: language === "ja" ? "自動" : "Theme", desc: "Auto" },
+                          { id: "snow" as const, label: language === "ja" ? "雪" : "Snow", desc: "Cozy" },
+                          { id: "sakura" as const, label: language === "ja" ? "桜" : "Sakura", desc: "Petals" },
+                          { id: "sparkles" as const, label: language === "ja" ? "輝き" : "Sparkle", desc: "Glow" },
+                          { id: "rain" as const, label: language === "ja" ? "雨" : "Rain", desc: "Lines" },
+                          { id: "letters" as const, label: language === "ja" ? "文字" : "Runes", desc: "Chars" },
+                          { id: "both" as const, label: language === "ja" ? "両方" : "Both", desc: "Runes+Rain" },
+                          { id: "none" as const, label: language === "ja" ? "無し" : "None", desc: "Off" }
+                        ].map((anim) => (
+                          <button
+                            key={anim.id}
+                            type="button"
+                            onClick={() => setBgAnimationType(anim.id)}
+                            className={`py-1.5 rounded-lg border text-center transition cursor-pointer flex flex-col justify-center items-center ${
+                              bgAnimationType === anim.id
+                                ? "bg-natural-forest text-natural-bg border-natural-forest font-bold"
+                                : "bg-white/5 border-white/10 text-natural-forest/65 hover:bg-white/10"
+                            }`}
+                          >
+                            <span className="text-[11px] font-semibold leading-none">{anim.label}</span>
+                            <span className="text-[8px] opacity-75 mt-0.5 font-mono">{anim.desc}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Particle Intensity */}
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[10px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider">
+                        {t.bgIntensityTitle}
+                      </span>
+                      <div className="grid grid-cols-3 gap-1">
+                        {[
+                          { id: "low" as const, label: language === "ja" ? "弱" : "Low" },
+                          { id: "medium" as const, label: language === "ja" ? "中" : "Medium" },
+                          { id: "high" as const, label: language === "ja" ? "強" : "High" }
+                        ].map((inte) => (
+                          <button
+                            key={inte.id}
+                            type="button"
+                            onClick={() => setBgIntensity(inte.id)}
+                            className={`py-1.5 rounded-lg border text-xs font-mono font-bold text-center transition cursor-pointer ${
+                              bgIntensity === inte.id
+                                ? "bg-natural-forest text-natural-bg border-natural-forest"
+                                : "bg-white/5 border-white/10 text-natural-forest/65 hover:bg-white/10"
+                            }`}
+                          >
+                            {inte.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Card backing density select & blur slider */}
+                    <div className="grid grid-cols-2 gap-2 mt-1">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-[9px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider leading-none">
+                          {t.bgBlurTitle}
+                        </span>
+                        <input 
+                          type="range"
+                          min="0"
+                          max="24"
+                          value={bgBlur}
+                          onChange={(e) => setBgBlur(Number(e.target.value))}
+                          className="w-full accent-natural-forest cursor-pointer bg-white/10 h-1 rounded-lg outline-none mt-1"
+                        />
+                        <span className="text-[8px] font-mono text-right text-natural-forest/50">{bgBlur}px</span>
+                      </div>
+
+                      <div className="flex flex-col gap-1">
+                        <span className="text-[9px] font-mono font-bold text-natural-forest/70 uppercase tracking-wider leading-none">
+                          {t.bgOpacityTitle}
+                        </span>
+                        <select
+                          value={bgOpacity}
+                          onChange={(e) => setBgOpacity(e.target.value)}
+                          className="px-2 py-1 bg-white/5 border border-white/10 text-natural-charcoal rounded-lg text-[10px] font-mono outline-none cursor-pointer focus:border-natural-forest/50 mt-1"
+                        >
+                          <option value="/5" className="bg-natural-card">5% {language === "ja" ? "不透明度" : "Density"}</option>
+                          <option value="/10" className="bg-natural-card">10% {language === "ja" ? "不透明度" : "Density"}</option>
+                          <option value="/15" className="bg-natural-card">15% {language === "ja" ? "不透明度" : "Density"}</option>
+                          <option value="/25" className="bg-natural-card">25% {language === "ja" ? "不透明度" : "Density"}</option>
+                          <option value="/40" className="bg-natural-card">40% {language === "ja" ? "不透明度" : "Density"}</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
