@@ -169,6 +169,7 @@
 }
 .book-index li button span { font: .65rem/1.4 ui-monospace,monospace; color: #e2caa6; }
 .book-easy-label { margin-inline-start: auto; color: #f2d9ab; font: .7rem/1.5 system-ui,sans-serif; }
+.book-hard-label { margin-inline-start: auto; color: #f0a896; font: .7rem/1.5 system-ui,sans-serif; }
 .book-index li button:hover, .book-index li button[aria-current] { background: #e8ceac14; color: #ffe9bd; }
 .book-index li button[aria-current] { border-color: #ddba7b; }
 .book-page {

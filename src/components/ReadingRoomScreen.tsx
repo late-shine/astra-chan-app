@@ -33,26 +33,40 @@ function writeLocal(key: string | null, value: string) {
   try { localStorage.setItem(key, value); return true; } catch { return false; }
 }
 
-const marginNotes: Record<string, [string, string]> = {
+export const marginNotes: Record<string, [string, string]> = {
   "sleepy-cat": ["I was about to turn that page…", "あ、そのページ、めくろうと思ってたのに……。"],
   "two-apples": ["That one’s for me? I’ll sit beside you.", "それ、私の？ じゃあ、となりに座るね。"],
   "one-umbrella": ["Come a little closer. There’s room under here.", "もう少しこっちへ。ここならぬれないよ。"],
+  "morning-cafe": ["Fresh coffee and toast… shall we share the jam too?", "コーヒーとパンのいい香り。ジャムも分けようか？"],
+  "park-picnic": ["The grass is soft here. Let’s take a picture before we eat.", "ここの芝生、気持ちいいね。食べる前に写真を撮ろうよ。"],
+  "lost-memo": ["Look closely by the cookies—I left a little hint there.", "クッキーのそばをよく見て。小さなメモを置いたんだ。"],
+  "night-bus": ["Look at that big white moon following our bus home.", "大きな白い月が、バスと一緒に帰ってくれるみたい。"],
   "morning-walk": ["I can almost hear the birds on the walk to the station.", "駅へ向かう道の鳥の声が聞こえてきそう。"],
   "library-book": ["I wonder which book we’ll take home today.", "今日はどの本を持って帰ろうかな。"],
   "weather-and-tea": ["Rain against the window makes such a good reading companion.", "窓を打つ雨の音を聞きながら、一緒に読もう。"],
   "weekend-food": ["Let’s see what they order. I’m getting hungry already.", "何を注文するのかな。お腹がすいてきたね。"],
   "new-class": ["A first day in a new classroom always feels a little brave.", "初めての教室って、少しどきどきするね。"],
+  "mountain-train": ["Watch the river from the train window—it sparkles in the sun.", "電車の窓から見える川、日差しできらきらしてるね。"],
+  "old-bookstore": ["An old book with someone’s name inside feels like a tiny time capsule.", "古い本に書かれた名前って、小さなタイムカプセルみたいだね。"],
+  "family-dinner": ["Warm soup and fresh rice… nothing beats dinner around the table.", "温かい汁物と白いごはん。みんなで囲む食卓が一番だね。"],
 };
 
-const questions: Record<string, [string, string[], string]> = {
+export const questions: Record<string, [string, string[], string]> = {
   "sleepy-cat": ["ねこはどこでねますか。", ["いすのうえ", "ほんのうえ", "そと"], "ほんのうえ"],
   "two-apples": ["りんごはいくつありますか。", ["ひとつ", "みっつ", "ふたつ"], "ふたつ"],
   "one-umbrella": ["だれがきますか。", ["アストラ", "おとうさん", "せんせい"], "アストラ"],
+  "morning-cafe": ["アストラはグラスになにをいれますか。", ["コーヒー", "ミルク", "オレンジジュース"], "オレンジジュース"],
+  "park-picnic": ["ふたりはなにでしゃしんをとりますか。", ["カメラ", "シート", "バッグ"], "カメラ"],
+  "lost-memo": ["メモはどこにありましたか。", ["ソファーのした", "クッキーのとなり", "つくえのうえ"], "クッキーのとなり"],
+  "night-bus": ["うちでなにをのみますか。", ["コーヒー", "オレンジジュース", "ミルク"], "ミルク"],
   "morning-walk": ["主人公は毎朝何時に起きますか？", ["五時", "六時", "七時"], "六時"],
   "library-book": ["いつ図書館へ行きますか？", ["日曜日", "月曜日", "土曜日"], "日曜日"],
   "weather-and-tea": ["今日の天気は何ですか？", ["雪です", "雨です", "晴れです"], "雨です"],
   "weekend-food": ["主人公は何を注文しましたか？", ["天ぷらうどん", "ラーメン", "カレー"], "天ぷらうどん"],
   "new-class": ["クラスには何人の学生が集まりましたか？", ["十人", "十五人", "二十人"], "十五人"],
+  "mountain-train": ["電車はどこから乗りましたか？", ["駅の北口", "駅の西口", "駅の南口"], "駅の西口"],
+  "old-bookstore": ["青い古い本の値段はいくらでしたか？", ["百円", "二百円", "三百円"], "三百円"],
+  "family-dinner": ["晩ごはんは何時に食べましたか？", ["六時", "七時", "八時"], "七時"],
 };
 
 export default function ReadingRoomScreen(props: ReaderProps) {
@@ -252,6 +266,7 @@ function OpenBook({ story, fromShelf, choose, storageKey, language, onBack, onRe
               }}>
                 <span>{String(i + 1).padStart(2, "0")}</span>{ja ? s.titleJa : s.title}
                 {s.easy && <small className="book-easy-label">{t("Easy", "やさしい")}</small>}
+                {s.hard && <small className="book-hard-label">{t("Hard", "むずかしい")}</small>}
               </button>
             </li>)}</ol>
           </nav>
@@ -259,7 +274,7 @@ function OpenBook({ story, fromShelf, choose, storageKey, language, onBack, onRe
       </div>
       <article className="book-page" ref={article}>
         <header className="book-title">
-          <div className="book-folio"><span><BookOpen /> {t("Story", "物語")} {String(number).padStart(2, "0")}</span><span>{story.easy ? t("Easy", "やさしい") : "N5"}</span></div>
+          <div className="book-folio"><span><BookOpen /> {t("Story", "物語")} {String(number).padStart(2, "0")}</span><span>{story.easy ? t("Easy", "やさしい") : story.hard ? t("Hard", "むずかしい") : "N5"}</span></div>
           <h1 lang="ja" tabIndex={-1} ref={heading}>{story.titleJa}</h1>
           <p lang="en">{story.title}</p>
         </header>

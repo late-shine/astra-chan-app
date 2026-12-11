@@ -84,18 +84,30 @@ try {
   data.set(key + "/" + morning.id, JSON.stringify(newPage()));
   assert.ok(render().includes('<h1 lang="ja" tabindex="-1">' + morning.titleJa));
   data.delete(key + "/" + morning.id);
+  const { marginNotes, questions } = await vite.ssrLoadModule("/src/components/ReadingRoomScreen.tsx");
+  const { thoughts } = await vite.ssrLoadModule("/src/components/ReadingCompanion.tsx");
   for (const story of stories) {
+    assert.ok(marginNotes[story.id]?.[0] && marginNotes[story.id]?.[1], `Missing marginNotes for ${story.id}`);
+    assert.ok(thoughts[story.id]?.[0] && thoughts[story.id]?.[1], `Missing companion thoughts for ${story.id}`);
+    const q = questions[story.id];
+    assert.ok(q && q[1].includes(q[2]), `Invalid comprehension question for ${story.id}`);
     data.set(key, story.id);
     assert.match(render(), /Finish reading/);
     assert.ok(render().includes(story.titleJa));
     assert.ok(render().includes(story.tokens.find(token => token.tappable)!.surface));
     if (story.easy) {
       assert.doesNotMatch(getPassageText(story), /\p{Script=Han}/u);
-      assert.ok(story.tokens.filter(token => token.surface === "。").length <= 4);
+      assert.doesNotMatch(story.titleJa, /\p{Script=Han}/u);
+      const sentenceCount = story.tokens.filter(token => token.surface === "。").length;
+      assert.ok(sentenceCount >= 3 && sentenceCount <= 8);
       const progressKey = key + "/" + story.id;
       data.set(progressKey, JSON.stringify(firstPass));
       assert.match(render(), /Check your understanding/);
       data.delete(progressKey);
+    }
+    if (story.hard) {
+      assert.match(getPassageText(story), /\p{Script=Han}/u);
+      assert.match(render(), />Hard</);
     }
   }
   const pageKey = key + "/" + stories.at(-1)!.id;
