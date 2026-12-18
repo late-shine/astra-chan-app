@@ -136,6 +136,7 @@ import {
 } from "./profileSync";
 import MenuScreen from "./components/MenuScreen";
 import { RoomEntrance } from "./entrance/RoomEntrance";
+import { IDLE_WARMUP_MS, entranceVideoStore, entranceVariant, idleWarmupAllowed } from "./entrance/videoPrefetch";
 import { useDuelSession } from "./quiz/useDuelSession";
 import {useDuelLearning} from "./quiz/useDuelLearning";
 import {duelLearningId,duelMisses,mappedDuelMisses} from "./quiz/duelProgress";
@@ -149,14 +150,14 @@ import { useSRS } from "./hooks/useSRS";
 import { formatSessionLine, formatWaitingLine, mergeSrsCards, mergeSrsSettings, normalizeSrsCards, normalizeSrsSettings } from "./srsScheduler";
 import { hasProgress, mergeTips, sanitizeTips, TIP_IDS, type TipId } from "./tips";
 import { SCREEN_SETTLE_MS, SCREEN_VARIANTS, SCREEN_VARIANTS_REDUCED } from "./screenMotion";
-import wonderingImg from "./assets/images/astra-wondering.jpeg";
-import deepAfkImg from "./assets/images/astra-deep-afk.png";
-import excitedImg from "./assets/images/astra-excited.png.jpeg";
+import wonderingImg from "./assets/images/astra-wondering.webp";
+import deepAfkImg from "./assets/images/astra-deep-afk.webp";
+import excitedImg from "./assets/images/astra-excited.webp";
 import bgMistySakura from "./assets/images/bg_misty_sakura.jpg";
 import bgSakuraTrain from "./assets/images/bg_sakura_train.jpg";
 import bgNightSparkler from "./assets/images/bg_night_sparkler.jpg";
 import bgRainyWindowAnime from "./assets/images/bg_rainy_window_anime.jpg";
-import astraReadingImg from "./assets/images/Astra-reading.png";
+import astraReadingImg from "./assets/images/astra-reading.webp";
 
 // Native Audio Synthesizer for UI/UX feedback
 function playChime(success: boolean) {
@@ -488,6 +489,14 @@ export default function App() {
     const timer = window.setTimeout(() => { void warmupEntrancePoster(posterSrc); }, 600);
     return () => window.clearTimeout(timer);
   }, [currentScreen, activeHubTab, warmupEntrancePoster]);
+  // Quiet warm-up of the room video. Hover/focus/touch on Writing Desk or the Practice tab starts it sooner
+  // (videoPrefetch). Here: only after the Study Room has rested for IDLE_WARMUP_MS, and only where bandwidth
+  // is plentiful; never on data saver, slow connections or reduced motion.
+  useEffect(() => {
+    if (currentScreen !== "menu" || activeHubTab === "practice" || !idleWarmupAllowed()) return;
+    const timer = window.setTimeout(() => { if (!document.hidden) void entranceVideoStore.request(entranceVariant()); }, IDLE_WARMUP_MS);
+    return () => window.clearTimeout(timer);
+  }, [currentScreen, activeHubTab]);
   const entranceRequest = useRef(0);
   useEffect(() => {
     if (currentScreen !== "menu") { entranceRequest.current++; setEntrancePhase("idle"); }
@@ -1095,12 +1104,14 @@ export default function App() {
               : "/music/sparkle.mp3";
 
     const audio = new Audio(trackSrc);
+    // Do not download the song until the learner presses Play (or switches track while playing).
+    audio.preload = "none";
     audio.loop = true;
     audio.volume = Math.max(0, Math.min(1, musicVolume));
     musicAudioRef.current = audio;
 
     // A missing or unreadable file fires "error". Ignored unless the learner asked for music
-    // (the file preloads and may fail while paused), and ignored for a replaced element.
+    // (with preload "none" it normally only fails once Play is pressed), and ignored for a replaced element.
     const handleAudioError = () => {
       if (musicAudioRef.current !== audio) return;
       handleMusicFailure("unavailable");

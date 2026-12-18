@@ -15,7 +15,7 @@ import {
   BookOpen,
   ArrowRight,
 } from "lucide-react";
-import companionImg from "../assets/images/synthid-removed-Gemini_Generated_Image_csh1tcsh1tcsh1tc.png";
+import companionImg from "../assets/images/astra-companion.webp";
 import {
   GRAMMAR_CHAPTERS,
   type PracticeFormatId,

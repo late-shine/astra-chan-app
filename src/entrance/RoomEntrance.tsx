@@ -3,6 +3,8 @@ import { AtelierRoom } from '../components/quiz/AtelierRoom';
 import { useAppearance } from '../components/Appearance';
 import { approach, documentJourney, mediaPlane, seekFrame, smooth, timeline, journeySettleTarget, journeyCrossing } from './timeline.js';
 import { createInk } from './ink.js';
+import { entranceVideoStore, resolveEntranceStatusLine, type VideoVariant } from './videoPrefetch';
+import { useVideoReadiness } from './useVideoReadiness';
 import './entrance.css';
 
 /** One document scroll: app shell → sticky room → real, naturally scrolling Practice. */
@@ -57,6 +59,7 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
     let ink: ReturnType<typeof createInk> | null = null, available = false;
     let wasActive = false, wasCovered = false;
     let textureSource = '';
+    let attached = '';
     setMediaState('loading'); setPosterFailed(false);
     setPosterReady(poster.current!.complete && poster.current!.naturalWidth > 0);
     v.style.opacity = '0';
@@ -142,7 +145,10 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
       if (!live || failed) return;
       failed = true; loaded = false; seekPending = false; v.style.opacity = '0';
       v.pause(); v.removeAttribute('src'); v.load();
-      window.clearTimeout(watchdog); setMediaState('failed'); wake();
+      window.clearTimeout(watchdog); setMediaState('failed');
+      // A Blob that could not be played is dropped from the shared cache so a later visit can try again.
+      if (attached) { attached = ''; entranceVideoStore.markFailed(variant); }
+      wake();
     }
     function recover() {
       if (!live || failed || !loaded) return;
@@ -277,7 +283,7 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
       if (document.hidden) { window.clearTimeout(watchdog); cancelSettle(); }
       else {
         if (!reduced && !failed) {
-          if (!loaded) watchdog = window.setTimeout(fail, 15000);
+          if (!loaded && attached) watchdog = window.setTimeout(fail, 15000);
           else if (seekPending) watchdog = window.setTimeout(recover, 4000);
         }
         wake();
@@ -288,7 +294,22 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
     refreshInk.current = scheduleInk;
     cv.addEventListener('webglcontextlost', contextLost);
     v.addEventListener('loadeddata', onData); v.addEventListener('seeked', onSeeked); v.addEventListener('error', fail);
-    if (!reduced) { v.src = `/assets/entrance/room-${variant}.mp4`; v.load(); watchdog = window.setTimeout(fail, 15000); }
+    // The video comes from the shared prefetch store as a local, fully validated Blob URL, so scrubbing never
+    // waits on the network. Until it is ready the still artwork and ink transition carry the journey.
+    const attach = (url: string) => {
+      if (!live || failed || reduced || attached === url) return;
+      attached = url; loaded = false; window.clearTimeout(watchdog);
+      v.src = url; v.load(); watchdog = window.setTimeout(fail, 15000);
+    };
+    const syncVideo = () => {
+      if (!live || failed || reduced) return;
+      const snap = entranceVideoStore.getSnapshot(variant);
+      if (snap.status === 'ready' && snap.blobUrl) attach(snap.blobUrl);
+      else if (snap.status === 'failed') fail();
+    };
+    entranceVideoStore.acquire(variant);
+    const stopWatchingVideo = entranceVideoStore.subscribe(syncVideo);
+    if (!reduced) { void entranceVideoStore.request(variant, { force: true }); syncVideo(); }
     else { v.pause(); v.removeAttribute('src'); v.load(); }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', interrupt, { passive: true });
@@ -307,7 +328,7 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
     advance.current = () => window.scrollTo({ top: Math.min(endScroll, window.scrollY + height * .65), behavior: reduced ? 'instant' : 'smooth' });
     skip.current = () => { cancelSettle(); landingUntil = 0; lastScroll = endScroll; pendingFocus = true; p = 1; window.scrollTo({ top: endScroll, behavior: 'instant' }); wake(); };
     return () => {
-      live = false; cancelSettle(); cancelAnimationFrame(raf); window.clearTimeout(watchdog); window.clearTimeout(inkTimer); refreshInk.current = null; observer.disconnect();
+      live = false; stopWatchingVideo(); cancelSettle(); cancelAnimationFrame(raf); window.clearTimeout(watchdog); window.clearTimeout(inkTimer); refreshInk.current = null; observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', interrupt);
       window.removeEventListener('touchstart', touchStart);
@@ -317,6 +338,7 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
       document.removeEventListener('visibilitychange', visibility); cv.removeEventListener('webglcontextlost', contextLost);
       v.removeEventListener('loadeddata', onData); v.removeEventListener('seeked', onSeeked); v.removeEventListener('error', fail);
       ink?.dispose(); v.pause(); v.removeAttribute('src'); v.load();
+      entranceVideoStore.release(variant); // after the element let go of the Blob URL; the ready cache is kept
       tone?.style.removeProperty('opacity');
       particles?.style.removeProperty('opacity');
       if (app) delete app.dataset.roomCovered;
@@ -347,9 +369,21 @@ export function RoomEntrance({ onBack, onCoverChange, children }: { onBack: () =
         <button className="astra-entrance__skip" onClick={() => skip.current()}>Skip to Practice <span aria-hidden="true">↗</span></button>
       </div>
       <button ref={cue} className="astra-entrance__cue" onClick={() => advance.current()}><i aria-hidden="true" /><span>Scroll to step inside</span><small>Take your time.</small></button>
-      <p className="astra-entrance__status" role="status">{posterFailed ? 'Room artwork unavailable · Practice is ready below' : !posterReady ? 'Preparing Astra’s room…' : reduced ? 'Still artwork · reduced motion' : mediaState === 'loading' ? 'Opening the room · still artwork while loading' : mediaState === 'failed' ? 'Still artwork · the room is ready to enter' : 'A moment with Astra'}</p>
+      <RoomStatus variant={variant} reduced={reduced} posterReady={posterReady} posterFailed={posterFailed} mediaState={mediaState} />
     </div>
     <div ref={spacer} className="astra-entrance__travel" aria-hidden="true" />
     <div ref={destination} className="astra-entrance__destination" inert>{children}</div>
   </section>;
+}
+
+/** Status line. Its own component so download progress re-renders only this paragraph, never Practice. */
+function RoomStatus({ variant, reduced, posterReady, posterFailed, mediaState }: {
+  variant: VideoVariant; reduced: boolean; posterReady: boolean; posterFailed: boolean; mediaState: 'loading' | 'ready' | 'failed';
+}) {
+  const snap = useVideoReadiness(variant);
+  const downloadProgress = snap.status === 'loading' ? snap.progress : null;
+  const text = resolveEntranceStatusLine({ posterFailed, posterReady, reduced, skipReason: snap.skipReason, mediaState, downloadProgress });
+  // Byte progress changes several times a second; keep it out of the screen-reader announcements.
+  const ticking = snap.status === 'loading' && mediaState === 'loading' && posterReady && !posterFailed && !reduced;
+  return <p className="astra-entrance__status" role="status" aria-live={ticking ? 'off' : 'polite'}>{text}</p>;
 }

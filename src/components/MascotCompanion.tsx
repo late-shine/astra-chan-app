@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
 import { motion } from "motion/react";
-import companionImg from "../assets/images/synthid-removed-Gemini_Generated_Image_csh1tcsh1tcsh1tc.png";
-import wonderingImg from "../assets/images/astra-wondering.jpeg";
-import deepAfkImg from "../assets/images/astra-deep-afk.png";
-import excitedImg from "../assets/images/astra-excited.png.jpeg";
+import companionImg from "../assets/images/astra-companion.webp";
+import wonderingImg from "../assets/images/astra-wondering.webp";
+import deepAfkImg from "../assets/images/astra-deep-afk.webp";
+import excitedImg from "../assets/images/astra-excited.webp";
 import bgCatSakura from "../assets/images/bg_cat_sakura.jpg";
 import { Sparkles, Heart } from "lucide-react";
 import { useMouseParallax } from "../hooks/useMouseParallax";

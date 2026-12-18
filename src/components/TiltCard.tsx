@@ -22,6 +22,8 @@ interface TiltCardProps {
   style?: React.CSSProperties;
   /** Guided tour target name (rendered as `data-guide` on the root element). */
   dataGuide?: string;
+  /** Fires when the learner shows intent to use the card: pointer enters, keyboard focus, or touch start. */
+  onIntent?: () => void;
 }
 
 /**
@@ -39,6 +41,7 @@ const TiltCard: React.FC<TiltCardProps> = ({
   onClick,
   style,
   dataGuide,
+  onIntent,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -83,7 +86,8 @@ const TiltCard: React.FC<TiltCardProps> = ({
 
   const handleMouseEnter = useCallback(() => {
     if (!isTouchDevice) setIsHovering(true);
-  }, [isTouchDevice]);
+    onIntent?.();
+  }, [isTouchDevice, onIntent]);
 
   const handleMouseLeave = useCallback(() => {
     setIsHovering(false);
@@ -137,6 +141,8 @@ const TiltCard: React.FC<TiltCardProps> = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
+      onFocus={onIntent}
+      onTouchStart={onIntent}
       data-guide={dataGuide}
       {...(as === "button" ? { type: "button" as const } : {})}
     >

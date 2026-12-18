@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import astraIdle from "../../assets/images/astra-mirror.png";
-import astraClicked from "../../assets/images/astra-mirror-clicked.png";
+import astraIdle from "../../assets/images/astra-mirror.webp";
+import astraClicked from "../../assets/images/astra-mirror-clicked.webp";
 import { pickPokeLine, type PokeLine, type ProfileLanguage, type SkyPhase } from "./profileGreeting";
 
 interface AstraMirrorProps {

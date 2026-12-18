@@ -6,6 +6,8 @@
 import React from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import TiltCard from "./TiltCard";
+import { RoomReadyRing } from "../entrance/RoomReadyRing";
+import { warmPracticeRoom } from "../entrance/videoPrefetch";
 import {
   Flame,
   Volume2,
@@ -34,11 +36,11 @@ import { VOCAB_CATEGORY_META, countVocabularyByCategory } from "../vocab/vocabCa
 import { formatSessionLine, formatWaitingLine, type SessionSummary } from "../srsScheduler";
 import { isKanjiQueryActive, searchKanji } from "../kanjiSearch";
 import { SCREEN_VARIANTS, SCREEN_VARIANTS_REDUCED } from "../screenMotion";
-import wonderingImg from "../assets/images/astra-wondering.jpeg";
-import deepAfkImg from "../assets/images/astra-deep-afk.png";
-import excitedImg from "../assets/images/astra-excited.png.jpeg";
-import companionImg from "../assets/images/synthid-removed-Gemini_Generated_Image_csh1tcsh1tcsh1tc.png";
-import astraReadingImg from "../assets/images/Astra-reading.png";
+import wonderingImg from "../assets/images/astra-wondering.webp";
+import deepAfkImg from "../assets/images/astra-deep-afk.webp";
+import excitedImg from "../assets/images/astra-excited.webp";
+import companionImg from "../assets/images/astra-companion.webp";
+import astraReadingImg from "../assets/images/astra-reading.webp";
 
 // ─── Local screen/state type aliases (mirror the unions declared inline via
 // useState<...> in App.tsx — kept local to this component's props, per the
@@ -377,6 +379,9 @@ export default function MenuScreen(props: MenuScreenProps) {
                   type="button"
                   id="tab-practice-arena"
                   aria-busy={props.entrancePreparing || undefined}
+                  onMouseEnter={warmPracticeRoom}
+                  onFocus={warmPracticeRoom}
+                  onTouchStart={warmPracticeRoom}
                   onClick={() => {
                     setActiveHubTab("practice");
                     setMascotMood("idle");
@@ -575,6 +580,7 @@ export default function MenuScreen(props: MenuScreenProps) {
                             as="button"
                             onClick={roomItem.action}
                             dataGuide={roomItem.guide}
+                            onIntent={roomItem.guide === "desk" ? warmPracticeRoom : undefined}
                             tiltMax={12}
                             scale={1.03}
                             className={`group min-h-28 rounded-2xl glass-card glass-glow p-4 text-left cursor-pointer ${accentHoverBorder} ${accentTextColor}`}
@@ -588,9 +594,15 @@ export default function MenuScreen(props: MenuScreenProps) {
                                   {roomItem.desc}
                                 </span>
                               </div>
-                              <span className="rounded-xl border border-natural-border/70 bg-natural-bg/70 p-2 text-current backdrop-blur-sm">
-                                <Icon className="w-4 h-4" />
-                              </span>
+                              {roomItem.guide === "desk" ? (
+                                <RoomReadyRing>
+                                  <Icon className="w-4 h-4" />
+                                </RoomReadyRing>
+                              ) : (
+                                <span className="rounded-xl border border-natural-border/70 bg-natural-bg/70 p-2 text-current backdrop-blur-sm">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                              )}
                             </div>
                           </TiltCard>
                         );

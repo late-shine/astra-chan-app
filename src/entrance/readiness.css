@@ -1,0 +1,46 @@
+/* Writing Desk quiet readiness ring around its icon box. Colour = currentColor (the card accent). */
+.astra-desk-icon {
+  transition: border-color 280ms ease, box-shadow 360ms ease;
+}
+.astra-desk-icon[data-readiness="loading"] {
+  border-color: color-mix(in srgb, currentColor 38%, transparent);
+}
+.astra-desk-icon[data-readiness="ready"] {
+  border-color: color-mix(in srgb, currentColor 80%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, currentColor 36%, transparent),
+    inset 0 0 6px color-mix(in srgb, currentColor 14%, transparent);
+}
+.astra-desk-ring {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+}
+.astra-desk-ring__track {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 20%, transparent);
+  stroke-width: 1.75;
+}
+.astra-desk-ring__fill {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 140ms ease, opacity 240ms ease;
+}
+.astra-desk-ring__fill--indeterminate {
+  stroke-dasharray: none;
+  opacity: 0.45;
+  animation: astra-desk-breathe 2.6s ease-in-out infinite;
+}
+@keyframes astra-desk-breathe {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astra-desk-icon,
+  .astra-desk-ring__fill { transition: none; }
+  .astra-desk-ring__fill--indeterminate { animation: none; opacity: 0.45; }
+}

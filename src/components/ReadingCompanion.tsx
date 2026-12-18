@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
-import reading from "../assets/images/Astra-reading.png";
-import lookingUp from "../assets/images/Astra-reading-clicked.png";
+import reading from "../assets/images/astra-reading.webp";
+import lookingUp from "../assets/images/astra-reading-clicked.webp";
 import readingSmall from "../assets/images/astra-reading-thumb.jpg";
 import lookingUpSmall from "../assets/images/astra-reading-look-thumb.jpg";
 
