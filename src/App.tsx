@@ -153,10 +153,8 @@ import { SCREEN_SETTLE_MS, SCREEN_VARIANTS, SCREEN_VARIANTS_REDUCED } from "./sc
 import wonderingImg from "./assets/images/astra-wondering.webp";
 import deepAfkImg from "./assets/images/astra-deep-afk.webp";
 import excitedImg from "./assets/images/astra-excited.webp";
-import bgMistySakura from "./assets/images/bg_misty_sakura.jpg";
-import bgSakuraTrain from "./assets/images/bg_sakura_train.jpg";
-import bgNightSparkler from "./assets/images/bg_night_sparkler.jpg";
-import bgRainyWindowAnime from "./assets/images/bg_rainy_window_anime.jpg";
+import { BG_SCENES } from "./backgroundScenes";
+import { BG_SCENE_IMAGES } from "./backgroundSceneImages";
 import astraReadingImg from "./assets/images/astra-reading.webp";
 
 // Native Audio Synthesizer for UI/UX feedback
@@ -553,7 +551,7 @@ export default function App() {
   // Music track selection: "synth" = built-in synth, "ten_no_yowai" = Akie track, "one_voice" = Rokudenashi track
   const [selectedMusicTrack, setSelectedMusicTrack] = useState<MusicTrackId>(readSavedMusicTrack);
 
-  // Background scene cycling (0=Rainy Window, 1=Astra's Garden, 2=Sakura Dawn, 3=Moonlit Study)
+  // Background scene cycling: index into BG_SCENES (src/backgroundScenes.ts), 0 = Scene 1 ... 3 = Scene 4
   const [activeBgScene, setActiveBgScene] = useState<number>(readSavedBgScene);
 
   // Vocabulary navigation & search
@@ -2891,7 +2889,7 @@ export default function App() {
     try {
       localStorage.setItem("astra_bg_scene", String(index));
     } catch (e) { }
-    showToast(`Scene: ${title}`);
+    showToast(title);
   };
 
   const handleDockToggleAutoCycle = () => {
@@ -3164,58 +3162,20 @@ export default function App() {
         transition={readingAppearance.readingTransition} blur={bgBlur} opacity={bgOpacity} />}
       {!atelierScreen && !readingRoomOpen && <>
       <motion.div className="astra-app-backdrop fixed inset-0 pointer-events-none select-none z-0 overflow-hidden" style={{ x: bgParallaxX, y: bgParallaxY, scale: 1.05 }}>
-        {/* Scene 0 — Misty Sakura Path */}
-        <div
-          className="absolute inset-0 transition-opacity duration-[3000ms] ease-in-out"
-          style={{
-            opacity: activeBgScene === 0
-              ? (bgOpacity === "very-dim" ? 0.08 : bgOpacity === "low" ? 0.22 : bgOpacity === "medium" ? 0.42 : 0.65)
-              : 0,
-            backgroundImage: `url(${bgMistySakura})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: bgBlur > 0 ? `blur(${bgBlur}px)` : "none",
-          }}
-        />
-        {/* Scene 1 — Sakura Train */}
-        <div
-          className="absolute inset-0 transition-opacity duration-[3000ms] ease-in-out"
-          style={{
-            opacity: activeBgScene === 1
-              ? (bgOpacity === "very-dim" ? 0.08 : bgOpacity === "low" ? 0.22 : bgOpacity === "medium" ? 0.42 : 0.65)
-              : 0,
-            backgroundImage: `url(${bgSakuraTrain})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: bgBlur > 0 ? `blur(${bgBlur}px)` : "none",
-          }}
-        />
-        {/* Scene 2 — Night Sparkler */}
-        <div
-          className="absolute inset-0 transition-opacity duration-[3000ms] ease-in-out"
-          style={{
-            opacity: activeBgScene === 2
-              ? (bgOpacity === "very-dim" ? 0.12 : bgOpacity === "low" ? 0.30 : bgOpacity === "medium" ? 0.55 : 0.80)
-              : 0,
-            backgroundImage: `url(${bgNightSparkler})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: bgBlur > 0 ? `blur(${bgBlur}px)` : "none",
-          }}
-        />
-        {/* Scene 3 — Rainy Window Anime */}
-        <div
-          className="absolute inset-0 transition-opacity duration-[3000ms] ease-in-out"
-          style={{
-            opacity: activeBgScene === 3
-              ? (bgOpacity === "very-dim" ? 0.10 : bgOpacity === "low" ? 0.25 : bgOpacity === "medium" ? 0.48 : 0.72)
-              : 0,
-            backgroundImage: `url(${bgRainyWindowAnime})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center top",
-            filter: bgBlur > 0 ? `blur(${bgBlur}px)` : "none",
-          }}
-        />
+        {/* One layer per entry in BG_SCENES (names, opacity and image slots live in src/backgroundScenes.ts) */}
+        {BG_SCENES.map((scene, index) => (
+          <div
+            key={scene.id}
+            className="absolute inset-0 transition-opacity duration-[3000ms] ease-in-out"
+            style={{
+              opacity: activeBgScene === index ? scene.opacity[bgOpacity] : 0,
+              backgroundImage: `url(${BG_SCENE_IMAGES[scene.id]})`,
+              backgroundSize: "cover",
+              backgroundPosition: scene.position,
+              filter: bgBlur > 0 ? `blur(${bgBlur}px)` : "none",
+            }}
+          />
+        ))}
         {/* Constant base overlay (color toning) */}
         <div
           className="absolute inset-0"

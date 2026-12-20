@@ -1,4 +1,6 @@
-export const studyWindows = ["misty-sakura", "sakura-train", "night-sparkler", "rainy-window"] as const;
+import { BG_SCENE_IDS } from "../backgroundScenes";
+
+export const studyWindows = BG_SCENE_IDS;
 export const landscapeWindows = ["forgotten-railway", "morning-lilies", "quiet-afternoon"] as const;
 export const readingWindows = ["follow", ...studyWindows, ...landscapeWindows] as const;
 export const bookPalettes = ["lamplight", "moss", "moonlight", "amber", "pine", "wisteria", "rose", "graphite", "lagoon"] as const;

@@ -23,6 +23,7 @@ import { appearanceLabel } from '../appearance';
 // closes on Escape, an outside press and every screen change (App closes it).
 
 import { useEffect, useRef, useState } from "react";
+import { BG_SCENES } from "../backgroundScenes";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Clock, Music, Palette, Volume2, VolumeX, X } from "lucide-react";
 
@@ -47,12 +48,7 @@ export const MUSIC_TRACKS: readonly MusicTrackInfo[] = [
   { id: "columbinas_lullaby", label: "🎭 Columbina's Lullaby", title: "Columbina's Lullaby — Shania Yan Cover", toastName: "Columbina's Lullaby" },
 ];
 
-const SCENES = [
-  { idx: 0, label: "🌫️", title: "Misty Sakura Path" },
-  { idx: 1, label: "🌸", title: "Sakura Train" },
-  { idx: 2, label: "✨", title: "Night Sparkler" },
-  { idx: 3, label: "🌧️", title: "Rainy Window Anime" },
-] as const;
+const SCENES = BG_SCENES.map((scene, idx) => ({ idx, label: scene.icon, title: scene.title }));
 
 type BgAnimationType = "auto" | "snow" | "sakura" | "sparkles" | "rain" | "letters" | "both" | "none";
 type BgIntensity = "low" | "medium" | "high";

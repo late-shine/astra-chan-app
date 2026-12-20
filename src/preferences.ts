@@ -32,6 +32,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { THEME_IDS, splitThemePreferences, type ThemeId } from './themeIds';
+import { migrateLegacySceneId } from "./backgroundScenes";
 import { bookPalettes, readingWindows, windowTransitions, defaultReadingAppearance, type ReadingAppearance } from "./reading/appearancePreferences";
 export { THEME_IDS, type ThemeId } from './themeIds';
 
@@ -147,7 +148,7 @@ function oneOf<T extends string>(list: readonly T[], value: unknown): T | undefi
 function validateValue<K extends keyof UserPreferences>(key: K, value: unknown): UserPreferences[K] | undefined {
   let result: unknown;
   switch (key) {
-    case "readingWindow": result = oneOf(readingWindows, value); break;
+    case "readingWindow": result = oneOf(readingWindows, migrateLegacySceneId(value)); break;
     case "readingPalette": result = oneOf(bookPalettes, value); break;
     case "readingTransition": result = oneOf(windowTransitions, value); break;
     case "theme": result = oneOf(THEME_IDS, value); break;

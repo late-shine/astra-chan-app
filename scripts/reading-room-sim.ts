@@ -61,9 +61,15 @@ try {
   const Reader = (await vite.ssrLoadModule("/src/components/ReadingRoomScreen.tsx")).default;
   const { ReadingWindow } = await vite.ssrLoadModule("/src/components/ReadingWindow.tsx");
   const { studyScene } = await vite.ssrLoadModule("/src/appearance.ts");
-  assert.equal(windowScene("follow", 2), "night-sparkler");
-  assert.equal(windowScene("rainy-window", 1), "rainy-window");
+  assert.equal(windowScene("follow", 2), "scene-3");
+  assert.equal(windowScene("scene-4", 1), "scene-4");
   assert.equal(completePreferences({}).readingPalette, "lamplight");
+  // Scene ids saved before the slot-based rename must still load as the same scene.
+  for (const [legacy, current] of [["misty-sakura", "scene-1"], ["sakura-train", "scene-2"], ["night-sparkler", "scene-3"], ["rainy-window", "scene-4"]]) {
+    assert.equal(sanitizePreferenceValues({ readingWindow: legacy }).readingWindow, current);
+    assert.equal(sanitizePreferenceValues({ readingWindow: current }).readingWindow, current);
+  }
+  assert.deepEqual(sanitizePreferenceValues({ readingWindow: "constructor" }), {});
   assert.deepEqual(sanitizePreferenceValues({ readingWindow: "rainy-atelier", readingPalette: "bad", readingTransition: "bad" }), {});
   for (const id of landscapeWindows) {
     assert.equal(windowScene(id, 0), windowScene(id, 3));

@@ -1,11 +1,13 @@
 import { useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { bookPalettes, landscapeWindows, studyWindows, type ReadingAppearance } from "../reading/appearancePreferences";
+import { BG_SCENES, type BgSceneId } from "../backgroundScenes";
+
+const sceneNames = Object.fromEntries(BG_SCENES.map(scene => [scene.id, [scene.title, scene.ja] as const])) as Record<BgSceneId, readonly [string, string]>;
 
 const names = {
   follow: ["Follow Study Room", "学習室に合わせる"],
-  "misty-sakura": ["Misty Sakura Path", "霞む桜並木"], "sakura-train": ["Sakura Train", "桜の列車"],
-  "night-sparkler": ["Night Sparkler", "夜の線香花火"], "rainy-window": ["Rainy Window", "雨の窓辺"],
+  ...sceneNames,
   "forgotten-railway": ["Forgotten Railway", "忘れられた鉄道"], "morning-lilies": ["Morning Lilies", "朝のユリ"],
   "quiet-afternoon": ["Quiet Afternoon", "静かな午後"], lamplight: ["Lamplight", "灯火"], moss: ["Moss & Linen", "苔とリネン"],
   moonlight: ["Moonlit Ink", "月夜のインク"],

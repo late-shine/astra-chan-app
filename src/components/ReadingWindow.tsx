@@ -2,12 +2,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { studyScene } from "../appearance";
 import type { BgOpacity } from "../preferences";
 import { windowScene, type ReadingAppearance } from "../reading/appearancePreferences";
-import mist from "../assets/images/bg_misty_sakura.jpg";
-import train from "../assets/images/bg_sakura_train.jpg";
-import sparkler from "../assets/images/bg_night_sparkler.jpg";
-import rain from "../assets/images/bg_rainy_window_anime.jpg";
+import { BG_SCENE_IDS } from "../backgroundScenes";
+import { BG_SCENE_IMAGES } from "../backgroundSceneImages";
 
-const originals = { "misty-sakura": mist, "sakura-train": train, "night-sparkler": sparkler, "rainy-window": rain };
+const originals = BG_SCENE_IMAGES;
 const fadeMs = 2300;
 type Scene = ReturnType<typeof windowScene>;
 
@@ -47,7 +45,7 @@ export function ReadingWindow({ choice, activeScene, transition, blur, opacity }
               else setFading(id);
             }} onError={() => {
               setFailed(id);
-              if (id === base && !fading) setBase("misty-sakura");
+              if (id === base && !fading) setBase(BG_SCENE_IDS[0]);
               if (id === fading) setFading(null);
             }} />
         </picture>;
