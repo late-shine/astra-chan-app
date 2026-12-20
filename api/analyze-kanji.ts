@@ -16,17 +16,23 @@
 
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
-// Models are tried in this order. A 429 / 404 comes back almost instantly, so
-// putting the high-quality models (small free daily quota) first costs no time:
-// when their quota is gone the request simply falls through to the next one.
+// Models are tried in this order (newest first). A 429 / 404 comes back almost
+// instantly, so putting the high-quality models (small free daily quota) first
+// costs no time: when their quota is gone the request simply falls through to
+// the next one. Only text-out models that have a free-tier quota are listed
+// (checked against Google AI Studio's "Rate limits by model" page, Dec 2026):
+//   Helium, 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3 Flash, 2.5 Flash-Lite ≈ 20 req/day each
+//   3.5 Flash-Lite, 3.1 Flash-Lite                                   ≈ 500 req/day each
 // Override the whole list without a code change by setting GEMINI_ANALYSIS_MODELS
 // in Vercel (comma-separated model ids, first = preferred).
 const DEFAULT_ANALYSIS_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
+    "gemini-helium",          // Gemini Helium        — released Dec 18, 2026
+    "gemini-4-hydrogen",      // Gemini 4 Hydrogen    — released Nov 12, 2026
+    "gemini-3.8-flash",       // released Sep 2, 2026
+    "gemini-3.6-flash",       // released Jul 21, 2026
+    "gemini-3.5-flash-lite",  // released Jul 21, 2026
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3-flash",
     "gemini-2.5-flash-lite",
 ];
 
@@ -43,10 +49,13 @@ const MODEL_TIMEOUT_MS = 11_000;   // one model gets at most this long
 const TOTAL_BUDGET_MS = 34_000;    // stop starting new attempts after this
 const MIN_ATTEMPT_MS = 2_500;      // not worth starting an attempt with less left
 
-// Gemini 3.x Flash and 2.5 models "think" before answering, which costs seconds
+// Gemini 4, 3.x Flash and 2.5 models "think" before answering, which costs seconds
 // and eats into maxOutputTokens. Grading a drawing does not need it. Lite models
 // are left on their defaults; if a model rejects the setting we retry without it.
 function thinkingConfigFor(model: string): Record<string, unknown> | undefined {
+    if (model === "gemini-helium") return { thinkingLevel: "minimal" };
+    // Hydrogen's lowest level is "low" (it errors on "minimal"); default is "high".
+    if (model === "gemini-4-hydrogen") return { thinkingLevel: "low" };
     if (/^gemini-3(\.\d+)?-flash$/.test(model)) return { thinkingLevel: "minimal" };
     if (/^gemini-2\.5-flash(-lite)?$/.test(model)) return { thinkingBudget: 0 };
     return undefined;
