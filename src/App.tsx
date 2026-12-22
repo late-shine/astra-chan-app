@@ -3286,7 +3286,7 @@ export default function App() {
 
 
       {/* MAIN LAYOUT WRAPPER */}
-      <div className={atelierScreen ? "relative z-10 w-full" : `w-full ${(currentScreen === "charts" || currentScreen === "sandbox" || currentScreen === "grammar-dojo" || currentScreen === "reading-room") ? "max-w-5xl px-2 sm:px-4" : "max-w-4xl"} mx-auto flex-grow flex flex-col z-10 relative`} style={atelierScreen ? undefined : { paddingBottom: "calc(4rem + env(safe-area-inset-bottom, 0px))" }}>
+      <div className={atelierScreen ? "relative z-10 w-full" : `w-full ${(currentScreen === "charts" || currentScreen === "sandbox" || currentScreen === "grammar-dojo" || currentScreen === "reading-room" || currentScreen === "profile") ? "max-w-5xl px-2 sm:px-4" : "max-w-4xl"} mx-auto flex-grow flex flex-col z-10 relative`} style={atelierScreen ? undefined : { paddingBottom: "calc(4rem + env(safe-area-inset-bottom, 0px))" }}>
 
         {/* APP HEADER */}
         {!atelierScreen && !readingRoomOpen && <header className="flex flex-col sm:flex-row items-center justify-between gap-4 py-3 border-b border-natural-border/60 mb-4">
@@ -3392,165 +3392,196 @@ export default function App() {
                 )}
               </button>
 
-              {/* Profile Dropdown Panel */}
+              {/* Profile Dropdown Panel (refined Celestial Sanctuary compact card) */}
               <AnimatePresence>
                 {showProfilePanel && (
                   <motion.div
-                    initial={{ opacity: 0, y: -5, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -5, scale: 0.98 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-2 w-80 bg-natural-card border border-natural-border/70 rounded-2xl shadow-xl backdrop-blur z-50 overflow-hidden"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-1.5rem)] bg-natural-card/95 border border-natural-clay/30 rounded-2xl shadow-[0_22px_54px_-16px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)] z-50 overflow-hidden"
                   >
-                    {/* Profile Header */}
-                    <div className="p-4 border-b border-natural-border/50 bg-natural-forest/5">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5 min-w-0">
+                    {/* Header: Avatar, Name, Rank, XP bar */}
+                    <div className="p-4 border-b border-natural-border/40 bg-gradient-to-b from-natural-clay/10 to-transparent">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-3 min-w-0">
                           <button
                             type="button"
                             onClick={() => profileAvatarInputRef.current?.click()}
-                            className="w-11 h-11 rounded-full bg-natural-bg border border-natural-border overflow-hidden flex items-center justify-center text-natural-forest hover:border-natural-forest transition cursor-pointer shrink-0"
+                            className="relative w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-natural-clay/70 via-natural-border to-natural-clay/40 cursor-pointer shrink-0 group"
                             title="Upload avatar"
                           >
-                            {profileAvatar ? (
-                              <img src={profileAvatar} alt="" className="w-full h-full object-cover" />
-                            ) : (
-                              <User className="w-5 h-5" />
-                            )}
+                            <span className="w-full h-full rounded-full bg-natural-bg overflow-hidden flex items-center justify-center text-natural-forest">
+                              {profileAvatar ? (
+                                <img src={profileAvatar} alt="" className="w-full h-full object-cover" />
+                              ) : (
+                                <User className="w-4 h-4 opacity-80" />
+                              )}
+                            </span>
+                            <span className="absolute inset-0 rounded-full bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[8px] font-mono font-bold text-white uppercase">
+                              Edit
+                            </span>
                           </button>
-                          <div className="min-w-0">
-                            <h4 className="font-serif font-extrabold text-natural-forest text-sm truncate">{profileNameInput || "My Progress"}</h4>
-                            <p className="text-[10px] text-natural-forest-light font-mono truncate">{getScholarRankTitle(stats.xp)}</p>
+                          <div className="min-w-0 text-left">
+                            <h4 className="font-serif font-extrabold text-natural-forest text-sm leading-tight truncate">
+                              {profileNameInput || "My Progress"}
+                            </h4>
+                            <p className="text-[10px] text-natural-clay font-mono font-semibold truncate mt-0.5">
+                              {getScholarRankTitle(stats.xp)}
+                            </p>
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => setShowProfilePanel(false)}
-                          className="p-1 rounded-lg hover:bg-natural-bg transition cursor-pointer"
+                          className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/10 text-natural-forest-light hover:text-natural-forest transition cursor-pointer shrink-0"
+                          aria-label="Close profile menu"
                         >
-                          <X className="w-3.5 h-3.5 text-natural-forest-light" />
+                          <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <div className="mt-3 p-2.5 bg-natural-bg border border-natural-border/70 rounded-xl space-y-2">
-                        <label className="text-[9px] font-mono text-natural-forest-light uppercase tracking-wider font-bold block">
-                          Display Name
-                        </label>
-                        <div className="flex gap-1.5">
-                          <input
-                            type="text"
-                            value={profileNameInput}
-                            onChange={(e) => setProfileNameInput(e.target.value)}
-                            maxLength={24}
-                            className="flex-1 px-2.5 py-1.5 bg-natural-card border border-natural-border rounded-lg text-[11px] font-mono text-natural-charcoal outline-none focus:border-natural-forest"
+
+                      {/* Compact XP bar */}
+                      <div className="mt-3">
+                        <div className="flex items-center justify-between text-[9px] font-mono text-natural-forest-light mb-1">
+                          <span className="uppercase tracking-wider font-bold">Progress</span>
+                          <span className="tabular-nums font-bold text-natural-forest">
+                            {stats.xp >= 1500 ? `${stats.xp.toLocaleString()} XP · Max` : `${stats.xp.toLocaleString()} / 1,500 XP`}
+                          </span>
+                        </div>
+                        <div className="w-full bg-natural-bg/80 h-1.5 rounded-full overflow-hidden border border-white/5">
+                          <div
+                            className="h-full bg-gradient-to-r from-natural-clay to-natural-forest transition-all duration-500 rounded-full"
+                            style={{ width: `${Math.min(100, (stats.xp / 1500) * 100)}%` }}
                           />
+                        </div>
+                      </div>
+
+                      {/* Compact 3-stat strip */}
+                      <div className="mt-3 grid grid-cols-3 divide-x divide-natural-border/40 rounded-xl bg-natural-bg/55 border border-white/5 py-2">
+                        <div className="text-center px-1">
+                          <span className="block text-natural-forest font-mono font-extrabold text-sm tabular-nums leading-tight">
+                            {stats.xp.toLocaleString()}
+                          </span>
+                          <span className="text-[8px] text-natural-forest-light font-mono uppercase tracking-wider font-bold">XP</span>
+                        </div>
+                        <div className="text-center px-1">
+                          <span className="text-natural-terracotta font-mono font-extrabold text-sm tabular-nums leading-tight flex items-center justify-center gap-0.5">
+                            <Flame className="w-3 h-3 fill-current" />
+                            {stats.streakCount}
+                          </span>
+                          <span className="text-[8px] text-natural-forest-light font-mono uppercase tracking-wider font-bold">Streak</span>
+                        </div>
+                        <div className="text-center px-1">
+                          <span className="block text-natural-clay font-mono font-extrabold text-sm tabular-nums leading-tight">
+                            {stats.totalAttempts > 0 ? `${Math.round((stats.correctCount / stats.totalAttempts) * 100)}%` : "—"}
+                          </span>
+                          <span className="text-[8px] text-natural-forest-light font-mono uppercase tracking-wider font-bold">Accuracy</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Quick Identity + Backup */}
+                    <div className="p-3 space-y-2.5 border-b border-natural-border/40">
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          value={profileNameInput}
+                          onChange={(e) => setProfileNameInput(e.target.value)}
+                          maxLength={24}
+                          placeholder="Display name"
+                          aria-label="Display name"
+                          className="flex-1 min-w-0 px-2.5 py-1.5 bg-natural-bg/65 border border-natural-border/60 rounded-xl text-[11px] font-mono text-natural-charcoal outline-none focus:border-natural-clay/70"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleSaveProfile}
+                          disabled={isSavingProfile || !profileNameInput.trim()}
+                          className="px-3 py-1.5 bg-natural-forest text-natural-bg rounded-xl text-[11px] font-bold transition hover:opacity-90 disabled:opacity-40 cursor-pointer shrink-0"
+                        >
+                          {isSavingProfile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save"}
+                        </button>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-natural-bg/45 border border-white/5">
+                        <p className="min-w-0 text-[9px] text-natural-forest-light font-mono truncate">
+                          ID: <span className="text-natural-forest font-semibold">{getFriendCode() || "Signing in..."}</span>
+                        </p>
+                        {(myUid || currentUid()) && (
                           <button
                             type="button"
-                            onClick={handleSaveProfile}
-                            disabled={isSavingProfile || !profileNameInput.trim()}
-                            className="px-2.5 py-1.5 bg-natural-forest text-natural-bg rounded-lg text-[11px] font-bold transition hover:bg-natural-forest/90 disabled:opacity-40 cursor-pointer"
+                            onClick={() => {
+                              navigator.clipboard.writeText(getFriendCode()).catch(() => showToast("Copy failed!"));
+                              showToast("Friend code copied");
+                            }}
+                            className="p-1 rounded-lg hover:bg-natural-clay/15 text-natural-clay transition cursor-pointer shrink-0"
+                            title="Copy friend code"
                           >
-                            {isSavingProfile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Save"}
-                          </button>
-                        </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="min-w-0 text-[9px] text-natural-forest-light font-mono truncate">
-                            Friend code: {getFriendCode() || "Signing in..."}
-                          </p>
-                          {(myUid || currentUid()) && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                navigator.clipboard.writeText(getFriendCode()).catch(() => showToast("Copy failed!"));
-                                showToast("Friend code copied");
-                              }}
-                              className="p-1 rounded-lg hover:bg-natural-forest/10 text-natural-forest transition cursor-pointer"
-                              title="Copy friend code"
-                            >
-                              <Copy className="w-3 h-3" />
-                            </button>
-                          )}
-                        </div>
-                        {profileAvatar && (
-                          <button
-                            type="button"
-                            onClick={handleRemoveAvatar}
-                            className="text-[10px] font-bold text-natural-forest-light hover:text-natural-terracotta transition cursor-pointer"
-                          >
-                            Remove avatar
+                            <Copy className="w-3 h-3" />
                           </button>
                         )}
-                        {profileError && <p className="text-[10px] text-natural-terracotta font-medium">{profileError}</p>}
                       </div>
-                      {/* Mini XP Progress Bar */}
-                      <div className="mt-2 w-full bg-natural-bg h-2 rounded-full overflow-hidden border border-natural-border/50">
-                        <div
-                          className="h-full bg-gradient-to-r from-natural-forest to-natural-clay transition-all duration-500"
-                          style={{
-                            width: `${Math.min(100, (stats.xp / 1500) * 100)}%`
-                          }}
-                        />
-                      </div>
-                      <p className="text-[9px] text-natural-forest-light font-mono mt-1">{stats.xp} / 1500 XP</p>
-                      <div className="mt-3 grid grid-cols-2 gap-2">
+
+                      {profileAvatar && (
                         <button
                           type="button"
-                          onClick={handleDownloadProgress}
-                          className="px-2.5 py-1.5 bg-natural-card border border-natural-border rounded-lg text-[11px] font-bold text-natural-forest hover:border-natural-forest transition cursor-pointer flex items-center justify-center gap-1.5"
+                          onClick={handleRemoveAvatar}
+                          className="text-[10px] font-semibold text-natural-forest-light hover:text-natural-terracotta transition cursor-pointer block px-1"
                         >
-                          <Download className="w-3 h-3" />
-                          Download
+                          Remove avatar
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => progressUploadInputRef.current?.click()}
-                          className="px-2.5 py-1.5 bg-natural-card border border-natural-border rounded-lg text-[11px] font-bold text-natural-forest hover:border-natural-forest transition cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <Upload className="w-3 h-3" />
-                          Upload
-                        </button>
+                      )}
+                      {profileError && <p className="text-[10px] text-natural-terracotta font-medium px-1">{profileError}</p>}
+
+                      {/* Clean Backup Section */}
+                      <div className="pt-1">
+                        <p className="text-[9px] font-mono font-bold uppercase tracking-widest text-natural-forest-light/80 mb-1.5 px-0.5">
+                          Progress Backup
+                        </p>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <button
+                            type="button"
+                            onClick={handleDownloadProgress}
+                            className="px-2.5 py-2 bg-natural-bg/70 border border-natural-border/60 rounded-xl text-[11px] font-bold text-natural-forest hover:border-natural-clay/60 hover:bg-natural-clay/10 transition cursor-pointer flex items-center justify-center gap-1.5"
+                          >
+                            <Download className="w-3.5 h-3.5 text-natural-clay" />
+                            <span>Export</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => progressUploadInputRef.current?.click()}
+                            className="px-2.5 py-2 bg-natural-bg/70 border border-natural-border/60 rounded-xl text-[11px] font-bold text-natural-forest hover:border-natural-clay/60 hover:bg-natural-clay/10 transition cursor-pointer flex items-center justify-center gap-1.5"
+                          >
+                            <Upload className="w-3.5 h-3.5 text-natural-clay" />
+                            <span>Import</span>
+                          </button>
+                        </div>
                       </div>
+
                       <button
                         type="button"
                         onClick={replayGuidedTour}
-                        className="mt-2 w-full px-2.5 py-1.5 bg-natural-card border border-natural-border rounded-lg text-[11px] font-bold text-natural-forest hover:border-natural-forest transition cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full px-2.5 py-1.5 bg-transparent border border-natural-border/45 rounded-xl text-[11px] font-semibold text-natural-forest-light hover:text-natural-forest hover:border-natural-border transition cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Sparkles className="w-3 h-3" />
-                        Replay guided tour
+                        <Sparkles className="w-3 h-3 text-natural-clay" />
+                        <span>Replay guided tour</span>
                       </button>
                     </div>
 
-                    {/* Stats Grid */}
-                    <div className="grid grid-cols-3 gap-2 p-3 border-b border-natural-border/50">
-                      <div className="text-center p-2 bg-natural-bg rounded-xl">
-                        <span className="block text-natural-forest font-mono font-extrabold text-lg">{stats.xp}</span>
-                        <span className="text-[9px] text-natural-forest-light font-mono uppercase font-bold">XP</span>
-                      </div>
-                      <div className="text-center p-2 bg-natural-bg rounded-xl">
-                        <span className="block text-natural-terracotta font-mono font-extrabold text-lg flex items-center justify-center gap-0.5">
-                          <Flame className="w-3.5 h-3.5 fill-current" />
-                          {stats.streakCount}
-                        </span>
-                        <span className="text-[9px] text-natural-forest-light font-mono uppercase font-bold">Streak</span>
-                      </div>
-                      <div className="text-center p-2 bg-natural-bg rounded-xl">
-                        <span className="block text-natural-clay font-mono font-extrabold text-lg">
-                          {stats.totalAttempts > 0 ? `${Math.round((stats.correctCount / stats.totalAttempts) * 100)}%` : "—"}
-                        </span>
-                        <span className="text-[9px] text-natural-forest-light font-mono uppercase font-bold">Accuracy</span>
-                      </div>
-                    </div>
-
-                    {/* Full Profile Link */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCurrentScreen("profile");
-                        setShowProfilePanel(false);
-                      }}
-                      className="w-full p-2.5 text-xs font-serif font-bold text-natural-forest hover:bg-natural-forest/5 transition text-center border-b border-natural-border/50 cursor-pointer"
-                    >
-                      View Full Profile →
-                    </button>
+                    {/* Full Profile Link — hidden when already inside Profile */}
+                    {currentScreen !== "profile" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCurrentScreen("profile");
+                          setShowProfilePanel(false);
+                        }}
+                        className="w-full p-2.5 text-xs font-serif font-bold text-natural-clay hover:bg-natural-clay/10 transition text-center border-b border-natural-border/40 cursor-pointer"
+                      >
+                        View Full Profile →
+                      </button>
+                    )}
 
                     {/* Friends Section Toggle */}
                     <button
