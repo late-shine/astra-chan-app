@@ -1,0 +1,192 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * Pure types, lesson catalog, timing helpers, and challenge spoiler guards for the Listening Room.
+ * No React and no DOM access so every behavior stays easy to test and reuse as more lessons arrive.
+ */
+
+export type ListeningPart = "main" | "hint";
+export type SubtitleMode = "full" | "script" | "ear";
+export type SubtitleSize = "md" | "lg";
+
+export interface ListeningCue {
+  start: number;
+  text: string;
+  sub: string;
+  /** Optional explicit flag for future lessons to keep English/romaji veiled during challenges. */
+  spoiler?: boolean;
+}
+
+export interface ListeningTrack {
+  file: string;
+  duration: number;
+  cues: ListeningCue[];
+  marks?: Record<string, [number, number]>;
+  /** Optional explicit [start, end] ranges whose cues should hide English translations until answered. */
+  challengeRanges?: [number, number][];
+}
+
+export interface ListeningLessonData {
+  title: string;
+  /** Optional per-lesson completion note shown on the Completed Lesson screen. */
+  completeMessage?: string;
+  /** Optional short question displayed when paused at `challengePauseAt`. */
+  challengePrompt?: string;
+  main: ListeningTrack & {
+    challengePauseAt: number;
+    answerAt: number;
+    /** Optional key into `main.marks` pointing to the challenge clip for "Replay clip". */
+    challengeReplayMark?: string;
+  };
+  hint: ListeningTrack;
+}
+
+export interface LessonCatalogEntry {
+  id: string;
+  jsonPath: string;
+  title: string;
+  jpSubtitle: string;
+  description: string;
+  durationSec: number;
+  durationLabel: string;
+  saveKey: string;
+  completedKey: string;
+  /** Optional per-lesson square/portrait cover URL (falls back to Astra's listening portrait). */
+  cover?: string;
+  completeMessage: string;
+  challengePrompt: string;
+}
+
+/**
+ * Registry of pre-recorded listening lessons. Add Lesson 2+ entries here as files land in `public/lessons/`.
+ * `lesson-01` preserves the original `astra_listening_lesson01` storage key for seamless continuity.
+ */
+export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
+  {
+    id: "lesson-01",
+    jsonPath: "/lessons/lesson-01.json",
+    title: "Lesson 1: Nice to meet you",
+    jpSubtitle: "はじめまして",
+    description: "Meet Astra, learn a polite self-introduction, and listen for who just walked into the room.",
+    durationSec: 181.55,
+    durationLabel: "3 min",
+    saveKey: "astra_listening_lesson01",
+    completedKey: "astra_listening_done_lesson01",
+    completeMessage:
+      "You can introduce yourself politely in Japanese now — はじめまして, わたしは…です. Replay anytime and let the rhythm settle in.",
+    challengePrompt: "What is her name, and what does she do?",
+  },
+];
+
+export const PLAYBACK_RATES = [0.75, 0.9, 1] as const;
+export type PlaybackRate = (typeof PLAYBACK_RATES)[number];
+
+/** Format seconds into `m:ss`, safely clamping negative or non-finite values. */
+export function formatClock(seconds: number): string {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;
+}
+
+/** Remove inline TTS credit suffixes so voice attribution appears once cleanly on the shelf. */
+export function cleanLessonTitle(raw: string): string {
+  return raw.replace(/\s*[·•-]\s*elevenlabs(?:\.io)?\s*$/i, "").trim();
+}
+
+/** Active cue index with a gentle 0.1s lead so captions feel snappy against audio. */
+export function findActiveCueIndex(cues: readonly ListeningCue[], time: number): number {
+  if (cues.length === 0) return 0;
+  let active = 0;
+  for (let i = 0; i < cues.length; i += 1) {
+    if (time >= cues[i].start - 0.1) active = i;
+    else break;
+  }
+  return active;
+}
+
+/** End timestamp for a cue, used by Loop-line shadowing mode. */
+export function getCueEndTime(cues: readonly ListeningCue[], index: number, duration: number): number {
+  const next = cues[index + 1];
+  const fallback = Number.isFinite(duration) && duration > 0 ? duration : (cues[index]?.start ?? 0) + 3;
+  return next ? Math.max(cues[index].start + 0.4, next.start - 0.05) : fallback;
+}
+
+/** Lines with romaji/English subtitles (`sub`) are elevated visually as Japanese study phrases. */
+export function isJapaneseStudyCue(cue: ListeningCue): boolean {
+  return cue.sub.trim().length > 0;
+}
+
+/** Clamp a seek timestamp cleanly inside `[0, duration]`. */
+export function clampTime(value: number, duration: number): number {
+  if (!Number.isFinite(value)) return 0;
+  const max = Number.isFinite(duration) && duration > 0 ? duration : 0;
+  return Math.min(Math.max(0, value), max);
+}
+
+/**
+ * Determine which time ranges belong to an active listening challenge where subtitles must not spoil the answer.
+ * Priority: explicit `challengeRanges` -> `marks.clip11` -> main fallback `[challengePauseAt - 10, challengePauseAt]`.
+ */
+export function getChallengeRanges(
+  track: ListeningTrack,
+  part: ListeningPart,
+  challengePauseAt?: number,
+): [number, number][] {
+  if (Array.isArray(track.challengeRanges) && track.challengeRanges.length > 0) {
+    return track.challengeRanges.filter(
+      (range): range is [number, number] =>
+        Array.isArray(range) && range.length === 2 && Number.isFinite(range[0]) && Number.isFinite(range[1]) && range[1] > range[0],
+    );
+  }
+  const clip11 = track.marks?.clip11;
+  if (clip11 && clip11.length === 2 && clip11[1] > clip11[0]) {
+    return [clip11];
+  }
+  if (part === "main" && typeof challengePauseAt === "number" && Number.isFinite(challengePauseAt) && challengePauseAt > 0) {
+    return [[Math.max(0, challengePauseAt - 10), challengePauseAt]];
+  }
+  return [];
+}
+
+/**
+ * True when a cue's `sub` (romaji/English meaning) should be hidden to avoid spoiling the challenge.
+ * On `main`, meanings unlock automatically once playback reaches `answerAt`.
+ * On `hint`, replay challenge lines stay veiled (learners can still tap to peek per line).
+ */
+export function isChallengeSpoilerCue(
+  cue: ListeningCue,
+  track: ListeningTrack,
+  part: ListeningPart,
+  mainChallengePauseAt: number | undefined,
+  mainAnswerAt: number | undefined,
+  currentTime: number,
+): boolean {
+  if (!cue.sub.trim()) return false;
+  if (part === "main" && typeof mainAnswerAt === "number" && currentTime >= mainAnswerAt) {
+    return false;
+  }
+  if (cue.spoiler === true) return true;
+  const ranges = getChallengeRanges(track, part, mainChallengePauseAt);
+  return ranges.some(([start, end]) => cue.start >= start - 0.05 && cue.start < end + 0.05);
+}
+
+/** Timestamp to jump to when the learner presses "Replay challenge". */
+export function getChallengeReplayStart(lesson: ListeningLessonData): number | null {
+  const markKey = lesson.main.challengeReplayMark ?? "clip11";
+  const range = lesson.main.challengeRanges?.[0] ?? lesson.main.marks?.[markKey];
+  if (range && Number.isFinite(range[0])) return Math.max(0, range[0]);
+  if (Number.isFinite(lesson.main.challengePauseAt) && lesson.main.challengePauseAt > 0) {
+    return Math.max(0, lesson.main.challengePauseAt - 10);
+  }
+  return null;
+}
+
+/** Safe localStorage progress percent (`0`–`100`). */
+export function getProgressPercent(savedSeconds: number, duration: number): number {
+  if (!Number.isFinite(savedSeconds) || !Number.isFinite(duration) || duration <= 0 || savedSeconds <= 0) {
+    return 0;
+  }
+  return Math.min(100, Math.round((savedSeconds / duration) * 100));
+}

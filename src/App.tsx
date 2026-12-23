@@ -98,6 +98,7 @@ import ReferenceCharts, { type ChartsTabId } from "./components/ReferenceCharts"
 import InteractiveWorkbench, { type SandboxMode } from "./components/InteractiveWorkbench";
 import GrammarDojo from "./components/GrammarDojo";
 import ReadingRoomScreen from "./components/ReadingRoomScreen";
+import ListeningRoomScreen from "./components/ListeningRoomScreen";
 import { ReadingWindow } from "./components/ReadingWindow";
 import type { ReadingAppearance } from "./reading/appearancePreferences";
 import { DEFAULT_CLOUD_JAPANESE_VOICE, getCloudJapaneseVoice } from "./voiceCatalog";
@@ -281,6 +282,7 @@ const SCREEN_TITLES: Record<string, string> = {
   "sandbox": "Mastery Sandbox",
   "grammar-dojo": "Grammar Dojo",
   "reading-room": "Reading Room",
+  "listening-room": "Listening Room",
 };
 
 // Polish A1: the music track, volume and a hand-picked background scene are remembered on
@@ -324,7 +326,7 @@ export default function App() {
   const bgParallaxX = useTransform(parallaxX, (v) => v * -16);
   const bgParallaxY = useTransform(parallaxY, (v) => v * -10);
   // Screens navigation state
-  const [currentScreen, setCurrentScreen] = useState<"menu" | "quiz" | "kanji-scroll" | "profile" | "results" | "online-multiplayer" | "review-deck" | "vocab-quiz" | "kanji-quiz" | "charts" | "sandbox" | "grammar-dojo" | "reading-room">(() =>
+  const [currentScreen, setCurrentScreen] = useState<"menu" | "quiz" | "kanji-scroll" | "profile" | "results" | "online-multiplayer" | "review-deck" | "vocab-quiz" | "kanji-quiz" | "charts" | "sandbox" | "grammar-dojo" | "reading-room" | "listening-room">(() =>
     window.history.state?.astraReadingOpen === true ? "reading-room" : "menu"
   );
   useEffect(() => {
@@ -2299,7 +2301,7 @@ export default function App() {
 
   // Idle/AFK detection — runs once on mount, reads everything via refs
   useEffect(() => {
-    const QUIZ_SCREENS = ["quiz", "kanji-quiz", "vocab-quiz", "review-deck"];
+    const QUIZ_SCREENS = ["quiz", "kanji-quiz", "vocab-quiz", "review-deck", "listening-room"];
 
     // Helper: trigger "excited" return animation then restore prev mood
     const triggerExcitedReturn = () => {
@@ -3210,6 +3212,7 @@ export default function App() {
           replay={tourReplay}
           seen={stats.tips?.seen}
           isTransitioning={isTransitioning}
+          bgIntensity={bgIntensity}
           onMarkSeen={markTipSeen}
           onSkipAll={skipAllTips}
           onReplayDone={() => setTourReplay(false)}
@@ -3824,6 +3827,19 @@ export default function App() {
           {/* ================= SCREEN: GRAMMAR DOJO ================= */}
           {currentScreen === "grammar-dojo" && (
             <GrammarDojo onBack={() => setCurrentScreen("menu")} onAwardXP={(xp) => awardXPAndIncrementAttempt(true, xp)} speakJapanese={speakJapanese} />
+          )}
+
+          {currentScreen === "listening-room" && (
+            <ListeningRoomScreen
+              bgIntensity={bgIntensity}
+              onBack={() => setCurrentScreen("menu")}
+              onPlay={() => {
+                setIsMusicPlaying(false);
+                cloudSpeechRequestRef.current += 1;
+                cloudAudioRef.current?.pause();
+                window.speechSynthesis?.cancel();
+              }}
+            />
           )}
 
           {/* ================= SCREEN: READING ROOM ================= */}

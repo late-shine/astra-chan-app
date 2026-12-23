@@ -1,0 +1,337 @@
+{
+ "title": "Lesson 1: Nice to meet you · elevenlabs.io",
+ "main": {
+  "file": "lesson-01.mp3",
+  "duration": 181.55,
+  "cues": [
+   {
+    "start": 0,
+    "text": "こんにちは, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 1.95,
+    "text": "This is lesson one: introducing yourself.",
+    "sub": ""
+   },
+   {
+    "start": 5.32,
+    "text": "By the end, you’ll be able to say who you are, politely, in Japanese.",
+    "sub": ""
+   },
+   {
+    "start": 10.3,
+    "text": "First, just listen. You don’t need to catch every word.",
+    "sub": ""
+   },
+   {
+    "start": 15.2,
+    "text": "はじめまして。",
+    "sub": "hajimemashite · Nice to meet you."
+   },
+   {
+    "start": 16.67,
+    "text": "わたしはアストラです。",
+    "sub": "watashi wa Asutora desu · I am Astra."
+   },
+   {
+    "start": 18.9,
+    "text": "わたしは星の先生です。",
+    "sub": "watashi wa hoshi no sensei desu · I am a teacher of the stars."
+   },
+   {
+    "start": 21.46,
+    "text": "よろしくお願いします。",
+    "sub": "yoroshiku onegai shimasu · Please treat me well."
+   },
+   {
+    "start": 25.14,
+    "text": "Did that sound like a lot? Don’t worry. We’ll untangle it slowly.",
+    "sub": ""
+   },
+   {
+    "start": 29.7,
+    "text": "はじめまして。",
+    "sub": "Nice to meet you. You say it the first time you meet someone."
+   },
+   {
+    "start": 34.9,
+    "text": "わたし",
+    "sub": "watashi · I, or me"
+   },
+   {
+    "start": 37.86,
+    "text": "ほし",
+    "sub": "hoshi · star"
+   },
+   {
+    "start": 39.89,
+    "text": "せんせい",
+    "sub": "sensei · teacher"
+   },
+   {
+    "start": 42.08,
+    "text": "よろしくお願いします。",
+    "sub": "This ends an introduction: “please treat me well.”"
+   },
+   {
+    "start": 49.68,
+    "text": "Now let’s see how the sentence fits together.",
+    "sub": ""
+   },
+   {
+    "start": 52.35,
+    "text": "わたしはアストラです。",
+    "sub": "watashi wa Asutora desu · I am Astra."
+   },
+   {
+    "start": 54.52,
+    "text": "After わたし comes a tiny word: わ.",
+    "sub": ""
+   },
+   {
+    "start": 58.04,
+    "text": "It tells us what we’re talking about. Written “ha” (は), it sounds like “wa” here.",
+    "sub": ""
+   },
+   {
+    "start": 64.39,
+    "text": "At the end comes です. It works a bit like “am” or “is”, and keeps things polite.",
+    "sub": ""
+   },
+   {
+    "start": 70.52,
+    "text": "One more: ほしのせんせい",
+    "sub": ""
+   },
+   {
+    "start": 73.17,
+    "text": "の joins two nouns, and the first describes the second: a teacher of the stars.",
+    "sub": ""
+   },
+   {
+    "start": 82.18,
+    "text": "Now say it with me. I’ll read each line slowly, then leave you room to repeat it.",
+    "sub": ""
+   },
+   {
+    "start": 88.28,
+    "text": "はじめまして。",
+    "sub": "hajimemashite · Nice to meet you."
+   },
+   {
+    "start": 91.16,
+    "text": "わたしはアストラです。",
+    "sub": "watashi wa Asutora desu · I am Astra."
+   },
+   {
+    "start": 95.3,
+    "text": "わたしは星の先生です。",
+    "sub": "watashi wa hoshi no sensei desu · I am a teacher of the stars."
+   },
+   {
+    "start": 100.02,
+    "text": "よろしくお願いします。",
+    "sub": "yoroshiku onegai shimasu · Please treat me well."
+   },
+   {
+    "start": 103.59,
+    "text": "Now you. Say わたしは, then your own name, then です.",
+    "sub": ""
+   },
+   {
+    "start": 116.58,
+    "text": "Challenge time, scholar!",
+    "sub": ""
+   },
+   {
+    "start": 119.19,
+    "text": "Someone new has just walked into our study room.",
+    "sub": ""
+   },
+   {
+    "start": 123.47,
+    "text": "Listen carefully. What is her name? And what does she do?",
+    "sub": ""
+   },
+   {
+    "start": 130.42,
+    "text": "I’ll tell you afterwards. No peeking!",
+    "sub": ""
+   },
+   {
+    "start": 134.5,
+    "text": "はじめまして。",
+    "sub": "hajimemashite · Nice to meet you."
+   },
+   {
+    "start": 136.72,
+    "text": "わたしはユキです。",
+    "sub": "watashi wa Yuki desu · I am Yuki."
+   },
+   {
+    "start": 139.34,
+    "text": "東京の学生です。",
+    "sub": "Tōkyō no gakusei desu · A student in Tokyo."
+   },
+   {
+    "start": 141.77,
+    "text": "よろしくお願いします。",
+    "sub": "yoroshiku onegai shimasu · Please treat me well."
+   },
+   {
+    "start": 153.43,
+    "text": "And the answer is…",
+    "sub": ""
+   },
+   {
+    "start": 156.01,
+    "text": "Her name is ユキ, and she is a student in Tokyo!",
+    "sub": ""
+   },
+   {
+    "start": 160.14,
+    "text": "とうきょうの、がくせい。Did you notice?",
+    "sub": ""
+   },
+   {
+    "start": 165.25,
+    "text": "She didn’t say わたしは the second time.",
+    "sub": ""
+   },
+   {
+    "start": 168.14,
+    "text": "Once it’s clear who you mean, Japanese often leaves it out.",
+    "sub": ""
+   },
+   {
+    "start": 172.25,
+    "text": "Today you met わ, です and の.",
+    "sub": ""
+   },
+   {
+    "start": 176.62,
+    "text": "Replay this any time. We can take it slow, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 180.72,
+    "text": "またね。",
+    "sub": ""
+   }
+  ],
+  "marks": {
+   "clip01": [
+    0,
+    13.95
+   ],
+   "clip02": [
+    14.95,
+    22.89
+   ],
+   "clip03": [
+    24.89,
+    48.47
+   ],
+   "clip04": [
+    49.47,
+    87.03
+   ],
+   "clip05": [
+    88.03,
+    89.41
+   ],
+   "clip06": [
+    90.91,
+    93.05
+   ],
+   "clip07": [
+    95.05,
+    97.57
+   ],
+   "clip08": [
+    99.77,
+    101.54
+   ],
+   "clip09": [
+    103.34,
+    108.58
+   ],
+   "clip10": [
+    116.58,
+    133.5
+   ],
+   "clip11": [
+    134.5,
+    143.25
+   ],
+   "clip13": [
+    153.25,
+    181.55
+   ]
+  },
+  "challengePauseAt": 143.25,
+  "answerAt": 153.25
+ },
+ "hint": {
+  "file": "lesson-01-hint.mp3",
+  "duration": 23.31,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "Psst… here is a little hint.",
+    "sub": ""
+   },
+   {
+    "start": 2.82,
+    "text": "とうきょう means Tokyo.",
+    "sub": ""
+   },
+   {
+    "start": 5.82,
+    "text": "がくせい means student.",
+    "sub": ""
+   },
+   {
+    "start": 8.87,
+    "text": "And do you remember our little friend の?",
+    "sub": ""
+   },
+   {
+    "start": 11.93,
+    "text": "Now listen once more.",
+    "sub": ""
+   },
+   {
+    "start": 14.56,
+    "text": "はじめまして。",
+    "sub": "hajimemashite · Nice to meet you."
+   },
+   {
+    "start": 16.78,
+    "text": "わたしはユキです。",
+    "sub": "watashi wa Yuki desu · I am Yuki."
+   },
+   {
+    "start": 19.4,
+    "text": "東京の学生です。",
+    "sub": "Tōkyō no gakusei desu · A student in Tokyo."
+   },
+   {
+    "start": 21.82,
+    "text": "よろしくお願いします。",
+    "sub": "yoroshiku onegai shimasu · Please treat me well."
+   }
+  ],
+  "marks": {
+   "clip12": [
+    0,
+    13.56
+   ],
+   "clip11": [
+    14.56,
+    23.31
+   ]
+  }
+ }
+}

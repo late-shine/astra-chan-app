@@ -4,44 +4,67 @@
  */
 
 /**
- * Phase B2: the five Study Room tips and the pure maths that places the tip card.
+ * Pure data and placement/scroll maths for the Study Room guided tour.
  * No React, no DOM, no storage: GuideTour.tsx measures the page and feeds numbers in here.
- * Copy is English only (plan: "Content").
+ * Step order and persistence ids live in `./tips` (`TIP_IDS`) so cloud sync never breaks.
  */
 
 import { TIP_IDS, type TipId } from "./tips";
 
 export interface GuideStepDef {
-  /** The value of the `data-guide` attribute the ring points at. */
+  /** The value of the `data-guide` attribute the spotlight ring points at. */
   target: string;
-  /** One or two sentences, shown under "Step N of 5". */
+  /** Short whisper label above the title. */
+  eyebrow: string;
+  /** Editorial step heading. */
+  title: string;
+  /** Warm, concise one- or two-sentence description. */
   copy: string;
-  /** The target is `position: fixed` (the dock), so the page is never scrolled to reveal it. */
+  /** Optional primary CTA label override (defaults to "Next", or "Done" on the final step). */
+  nextLabel?: string;
+  /** Show as a centered welcome postcard with no spotlight ring and no auto-scroll. */
+  centered?: boolean;
+  /** Target is `position: fixed` (the dock), so the page is never scrolled to reveal it. */
   fixed?: boolean;
+  /** Lift the mobile bottom sheet above the bottom-right launcher row via transform. */
+  clearDockOnPhone?: boolean;
 }
 
 /** Keyed by tip id, so TypeScript fails if a tip id has no step. Order comes from `TIP_IDS`. */
 export const GUIDE_STEPS: Record<TipId, GuideStepDef> = {
   room: {
     target: "room",
-    copy: "Welcome to your Study Room. Each tile is one kind of study. Come back here whenever you want a different one.",
+    eyebrow: "Astra's Study Room",
+    title: "Welcome home",
+    copy: "Every corner holds one calm way to learn — kana, kanji, reading, listening, and grammar. Take a quick stroll around whenever you're ready.",
+    nextLabel: "Start tour",
+    centered: true,
   },
   spell: {
     target: "spell",
-    copy: "Today's Spell is your daily session: a few new cards plus anything that is due, sized so you can finish it. Tap Begin when you are ready.",
+    eyebrow: "Daily Rhythm",
+    title: "Today's Spell",
+    copy: "Your daily session: a few new cards plus anything due, sized so you can actually finish. Tap Begin whenever you feel like starting.",
   },
   bookshelf: {
     target: "bookshelf",
-    copy: "The Bookshelf is where you learn hiragana, katakana, kanji and words. Start here if you are new.",
+    eyebrow: "Start Learning",
+    title: "The Bookshelf",
+    copy: "Where hiragana, katakana, kanji, and vocabulary live. If you're just beginning, this is the coziest place to open first.",
   },
   desk: {
     target: "desk",
-    copy: "The Writing Desk is quizzes and timed rounds, for when you want to be tested.",
+    eyebrow: "Test Recall",
+    title: "The Writing Desk",
+    copy: "Quizzes, recall drills, and timed rounds for when you want to see what stuck — with me cheering from the margin.",
   },
   dock: {
     target: "dock",
+    eyebrow: "Every Screen",
+    title: "Atmosphere & Sound",
+    copy: "Music, scenery, lighting, and fonts stay tucked in this corner on every screen. Tune the room to match your mood anytime.",
     fixed: true,
-    copy: "Music, backgrounds and fonts live in this corner, on every screen. Open it whenever you like.",
+    clearDockOnPhone: true,
   },
 };
 
@@ -66,24 +89,30 @@ export function sameBox(a: Box | null, b: Box | null): boolean {
   );
 }
 
-/** Phones and small tablets get a full-width sheet; wider screens get a floating card. */
+/** Phones and small tablets get a CSS-pinned bottom sheet; wider screens get a floating card. */
 export const SMALL_SCREEN_MAX = 640;
 /** Space kept between the card and the screen edge. */
 export const CARD_MARGIN = 12;
-/** Space between the ring and the card. */
-export const CARD_GAP = 12;
-/** The ring is drawn this many px outside the target. */
+/** Space between the spotlight ring and the floating card. */
+export const CARD_GAP = 14;
+/** The spotlight ring is drawn this many px outside the target. */
 export const RING_PAD = 6;
-/** Wide-screen card width cap. */
-export const CARD_MAX_WIDTH = 360;
-/** The dock's closed launcher row: 12 px offset plus a 44 px button. */
-const DOCK_ROW = 12 + 44;
+/** Wide-screen floating card width cap. */
+export const CARD_MAX_WIDTH = 368;
+/** The dock's closed launcher row height from viewport bottom: 12 px offset + 44 px button. */
+export const DOCK_ROW_HEIGHT = 56;
+/** Extra vertical lift applied to the mobile bottom sheet when highlighting the dock. */
+export const DOCK_SHEET_LIFT = 58;
+/** Roughly the height reserved for a floating card above or below a target on desktop. */
+const DESKTOP_CARD_ROOM = 216;
+/** Minimum top breathing room when revealing a target via one-shot smooth scroll. */
+const SCROLL_TOP_PAD = 18;
 
 export interface Placement {
   top: number;
   left: number;
   width: number;
-  /** False when no non-overlapping spot exists (or there is no target): a centered card with no ring. */
+  /** False when no non-overlapping spot exists (or there is no target): centered card, no ring. */
   showRing: boolean;
 }
 
@@ -96,12 +125,65 @@ export function cardWidthFor(viewportWidth: number): number {
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
 
 /**
- * Where the card goes. Order of preference:
- *   phone, target in the upper half: bottom sheet, then above the target, then pinned to the top;
- *   phone, target in the lower half (the dock): above the target, then pinned to the top, then the sheet;
- *   wide screen: below the target, above it, then pinned above the dock (right edge);
- * and if every spot would cover the target (or the target is missing) a centered card with no ring.
- * `safeTop` / `safeBottom` are the safe-area insets in px.
+ * True when any meaningful portion of the target ring overlaps the visible viewport.
+ * When false (e.g., the learner manually scrolled far away), the spotlight hides gracefully.
+ */
+export function isBoxVisibleInViewport(
+  box: Box,
+  viewportWidth: number,
+  viewportHeight: number,
+  pad = RING_PAD,
+): boolean {
+  const top = box.top - pad;
+  const bottom = box.top + box.height + pad;
+  const left = box.left - pad;
+  const right = box.left + box.width + pad;
+  return bottom > 8 && top < viewportHeight - 8 && right > 8 && left < viewportWidth - 8;
+}
+
+/**
+ * Compute a single calm scroll destination (`window.scrollTo({ top })`) to reveal `box`
+ * on a step change, or `null` when it is already comfortably clear of the card.
+ * Never called on scroll, resize, or mobile address-bar changes.
+ */
+export function computeScrollTargetTop(
+  box: Box,
+  scrollY: number,
+  viewportHeight: number,
+  maxScrollY: number,
+  isSmall: boolean,
+  sheetReservePx = 228,
+): number | null {
+  if (viewportHeight <= 0 || maxScrollY <= 0) return null;
+
+  if (isSmall) {
+    // Keep the target comfortably inside the upper clear band above the pinned bottom sheet.
+    const safeBottom = Math.max(120, viewportHeight - sheetReservePx - CARD_GAP);
+    if (box.top >= SCROLL_TOP_PAD && box.top + box.height <= safeBottom) return null;
+    const idealTop = clamp(viewportHeight * 0.16, 20, 96);
+    const desired = clamp(Math.round(scrollY + box.top - idealTop), 0, Math.round(maxScrollY));
+    return Math.abs(desired - scrollY) < 4 ? null : desired;
+  }
+
+  // Desktop: leave room below or above the target so the floating card does not cover it.
+  const clearInViewport = box.top >= SCROLL_TOP_PAD && box.top + box.height <= viewportHeight - SCROLL_TOP_PAD;
+  const hasCardRoom =
+    box.top + box.height + DESKTOP_CARD_ROOM <= viewportHeight || box.top >= DESKTOP_CARD_ROOM;
+  if (clearInViewport && hasCardRoom) return null;
+
+  const idealTop = clamp(Math.round((viewportHeight - box.height) * 0.24), 28, 128);
+  const desired = clamp(Math.round(scrollY + box.top - idealTop), 0, Math.round(maxScrollY));
+  return Math.abs(desired - scrollY) < 4 ? null : desired;
+}
+
+/**
+ * Where the floating desktop card goes (phones use a CSS-pinned fixed bottom sheet instead,
+ * so mobile scrolling can never flip or bounce the card).
+ * Order of preference on desktop:
+ *   1. below the target (aligned to its center, clamped to screen margins)
+ *   2. above the target
+ *   3. pinned to the right above the dock
+ *   4. centered card with no ring if every slot would overlap the target (or target missing)
  */
 export function computePlacement(
   box: Box | null,
@@ -118,7 +200,7 @@ export function computePlacement(
 
   const centered: Placement = {
     top: Math.max(minTop, (viewportHeight - cardHeight) / 2),
-    left: (viewportWidth - width) / 2,
+    left: Math.max(CARD_MARGIN, (viewportWidth - width) / 2),
     width,
     showRing: false,
   };
@@ -131,23 +213,17 @@ export function computePlacement(
   const centerX = box.left + box.width / 2;
   const leftNear = small ? CARD_MARGIN : clamp(centerX - width / 2, CARD_MARGIN, viewportWidth - width - CARD_MARGIN);
 
-  const sheet = maxBottom - cardHeight;
-  const above = ringTop - CARD_GAP - cardHeight;
   const below = ringBottom + CARD_GAP;
+  const above = ringTop - CARD_GAP - cardHeight;
+  const sheet = maxBottom - cardHeight;
 
-  let candidates: Array<{ top: number; left: number }>;
-  if (small) {
-    const lowerHalf = box.top + box.height / 2 > viewportHeight / 2;
-    candidates = lowerHalf
-      ? [{ top: above, left: leftNear }, { top: minTop, left: leftNear }, { top: sheet, left: leftNear }]
-      : [{ top: sheet, left: leftNear }, { top: above, left: leftNear }, { top: minTop, left: leftNear }];
-  } else {
-    candidates = [
-      { top: below, left: leftNear },
-      { top: above, left: leftNear },
-      { top: maxBottom - cardHeight - DOCK_ROW, left: viewportWidth - width - CARD_MARGIN },
-    ];
-  }
+  const candidates = small
+    ? [{ top: sheet, left: leftNear }]
+    : [
+        { top: below, left: leftNear },
+        { top: above, left: leftNear },
+        { top: maxBottom - cardHeight - DOCK_ROW_HEIGHT, left: viewportWidth - width - CARD_MARGIN },
+      ];
 
   for (const candidate of candidates) {
     if (fits(candidate.top)) return { top: candidate.top, left: candidate.left, width, showRing: true };

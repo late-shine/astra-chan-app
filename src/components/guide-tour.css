@@ -1,0 +1,577 @@
+/* Guided Tour: A + C hybrid ("Celestial Field Guide" x "Observatory Postcard").
+   - Step 1 ("room") opens as a serene centered Welcome Postcard featuring Astra waving.
+   - Steps 2-5 glide into GPU-composited spotlight callouts.
+   - On phones (<= 640px), the card is a CSS-pinned fixed bottom sheet so address-bar
+     resizing and scrolling never flip or bounce it.
+   - Zero `100vmax` box-shadows, zero backdrop-filter on the full-screen scrim, and
+     theme tokens derived strictly from --color-natural-* for all 6 themes. */
+
+.gt-root {
+  --gt-display: "Cormorant Garamond", var(--font-serif), Georgia, serif;
+  --gt-ink: var(--color-natural-forest);
+  --gt-body: color-mix(in oklab, var(--color-natural-charcoal) 88%, transparent);
+  --gt-muted: color-mix(in oklab, var(--color-natural-charcoal) 60%, transparent);
+  --gt-gold: var(--color-natural-clay);
+  --gt-surface: color-mix(in oklab, var(--color-natural-card) 94%, var(--color-natural-bg));
+  --gt-surface-frosted: color-mix(in oklab, var(--color-natural-card) 82%, transparent);
+  --gt-border: color-mix(in oklab, var(--color-natural-clay) 38%, var(--color-natural-border));
+  --gt-hair: color-mix(in oklab, var(--color-natural-forest) 14%, transparent);
+  --gt-scrim: color-mix(in srgb, #0b0912 46%, transparent);
+  --gt-btn-bg: var(--color-natural-forest);
+  --gt-btn-fg: var(--color-natural-bg);
+
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  contain: layout style;
+}
+
+/* ───────────────────── Spotlight Scrim (4 GPU Quads) ───────────────────── */
+
+/* Soft uniform dusk scrim used on Step 1 Welcome Postcard or when a target is off-screen/missing. */
+.gt-scrim-full {
+  position: fixed;
+  inset: 0;
+  background: var(--gt-scrim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.gt-scrim-full.is-visible {
+  opacity: 1;
+}
+.gt-scrim-full.is-soft {
+  opacity: 0.42;
+}
+
+/* 4 solid-fill quads sized 1px and placed exclusively with GPU transform (zero layout/paint churn on scroll). */
+.gt-quad-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.gt-quad-layer.is-visible {
+  opacity: 1;
+}
+
+.gt-quad {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  background: var(--gt-scrim);
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.gt-quad--h {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+
+/* ───────────────────── Spotlight Ring + Rounded Corner Fill ───────────────────── */
+
+.gt-ring-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 200ms ease;
+  will-change: transform, opacity;
+}
+.gt-ring-wrap.is-visible {
+  opacity: 1;
+}
+
+/* Clips a small 18px outer scrim shadow strictly to the 4 rounded corners — seamlessly matching the 4 quads. */
+.gt-ring-corners {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: 0 0 0 20px var(--gt-scrim);
+  pointer-events: none;
+}
+
+.gt-ring-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in oklab, var(--gt-gold) 88%, white 12%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 0 0 3px color-mix(in oklab, var(--gt-gold) 22%, transparent);
+  pointer-events: none;
+}
+
+/* Subtle breathing halo only at medium / high FX (and never under reduced motion). */
+.gt-root[data-fx="medium"] .gt-ring-wrap.is-visible .gt-ring-frame,
+.gt-root[data-fx="high"] .gt-ring-wrap.is-visible .gt-ring-frame {
+  animation: gt-ring-breathe 2.9s ease-in-out infinite;
+}
+
+@keyframes gt-ring-breathe {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      0 0 0 3px color-mix(in oklab, var(--gt-gold) 20%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.24),
+      0 0 0 6px color-mix(in oklab, var(--gt-gold) 32%, transparent);
+  }
+}
+
+/* Tiny celestial corner brackets on the spotlight frame. */
+.gt-bracket {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: color-mix(in oklab, var(--gt-gold) 95%, white 18%);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+.gt-bracket--tl { top: 4px; left: 4px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 10px; }
+.gt-bracket--tr { top: 4px; right: 4px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 10px; }
+.gt-bracket--bl { bottom: 4px; left: 4px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 10px; }
+.gt-bracket--br { bottom: 4px; right: 4px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 10px; }
+
+/* ───────────────────── Card Layers (CSS-anchored!) ───────────────────── */
+
+.gt-card-layer {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* Centered Welcome Postcard (Step 1) and fallback when a target is missing. */
+.gt-card-layer[data-layout="center"] {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Mobile bottom sheet (<= 640px): 100% CSS-pinned, never flips or bounces during scroll. */
+.gt-card-layer[data-layout="sheet"] {
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.gt-card-layer[data-layout="sheet"][data-clear-dock="true"] {
+  transform: translate3d(0, -58px, 0);
+}
+
+/* Desktop floating card (> 640px): positioned via direct GPU transform ref on step/scroll/resize. */
+.gt-card-layer[data-layout="floating"] {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* ───────────────────── Card Surface ───────────────────── */
+
+.gt-card {
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  border: 1px solid var(--gt-border);
+  background:
+    radial-gradient(85% 95% at 100% 0%, color-mix(in oklab, var(--gt-gold) 12%, transparent), transparent 65%),
+    var(--gt-surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 24px 56px -22px rgb(0 0 0 / 0.62),
+    0 4px 16px -6px rgb(0 0 0 / 0.32);
+  color: var(--gt-body);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.985);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gt-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.gt-card.is-hidden {
+  pointer-events: none;
+}
+
+.gt-root[data-glass="frosted"] .gt-card {
+  background:
+    radial-gradient(85% 95% at 100% 0%, color-mix(in oklab, var(--gt-gold) 13%, transparent), transparent 65%),
+    var(--gt-surface-frosted);
+  backdrop-filter: blur(12px) saturate(126%);
+  -webkit-backdrop-filter: blur(12px) saturate(126%);
+}
+
+/* Silky diagonal foil sheen at high FX (matches Celestial Sanctuary cadence). */
+.gt-root[data-fx="high"] .gt-card::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgb(255 255 255 / 0.04) 44%,
+    rgb(255 255 255 / 0.11) 50%,
+    rgb(255 255 255 / 0.04) 56%,
+    transparent 66%
+  );
+  transform: translateX(-68%);
+  transition: transform 2.1s cubic-bezier(0.35, 0, 0.25, 1);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gt-root[data-fx="high"] .gt-card:hover::after {
+    transform: translateX(68%);
+  }
+}
+
+/* Postcard variant (Step 1 Welcome) */
+.gt-card--postcard {
+  max-width: 404px;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 26px;
+}
+
+/* Spotlight card variant (Steps 2-5) */
+.gt-card--callout {
+  max-width: 480px;
+  padding: 14px 16px 13px;
+}
+.gt-card-layer[data-layout="floating"] .gt-card--callout {
+  width: 368px;
+  max-width: calc(100vw - 24px);
+  padding: 16px 18px 14px;
+}
+
+/* ───────────────────── Welcome Postcard Art Stage ───────────────────── */
+
+.gt-postcard-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 50% 40%, color-mix(in oklab, var(--gt-gold) 26%, transparent), #0e0c1f 85%);
+  border-bottom: 1px solid color-mix(in oklab, var(--gt-gold) 28%, transparent);
+}
+
+.gt-postcard-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.gt-postcard-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 52%,
+    color-mix(in oklab, var(--color-natural-card) 38%, transparent) 84%,
+    var(--gt-surface) 100%
+  );
+  pointer-events: none;
+}
+
+.gt-postcard-body {
+  padding: 14px 20px 18px;
+  text-align: center;
+}
+
+.gt-postcard-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--gt-gold);
+}
+.gt-postcard-ornament__line {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gt-gold) 65%, transparent), transparent);
+}
+.gt-postcard-ornament__star {
+  font-size: 0.72rem;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* ───────────────────── Step Content & Typography ───────────────────── */
+
+.gt-step-body {
+  animation: gt-step-fade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes gt-step-fade {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.gt-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gt-gold);
+}
+
+.gt-title {
+  margin: 4px 0 0;
+  font-family: var(--gt-display);
+  font-size: 1.62rem;
+  line-height: 1.08;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--gt-ink);
+}
+.gt-card--callout .gt-title {
+  margin-top: 2px;
+  font-size: 1.32rem;
+}
+
+.gt-copy {
+  margin: 9px 0 0;
+  font-size: 0.845rem;
+  line-height: 1.56;
+  color: var(--gt-body);
+}
+.gt-card--postcard .gt-copy {
+  max-width: 34ch;
+  margin-inline: auto;
+}
+.gt-card--callout .gt-copy {
+  margin-top: 8px;
+  font-size: 0.825rem;
+  line-height: 1.5;
+}
+
+/* Callout header with compact waving Astra avatar */
+.gt-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.gt-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in oklab, var(--gt-gold) 70%, transparent);
+  background: #141127;
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.5);
+}
+.gt-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 36%;
+  transform: scale(1.14);
+}
+
+.gt-callout-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.gt-callout-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ───────────────────── Constellation Progress Rail ───────────────────── */
+
+.gt-constellation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+.gt-card--postcard .gt-constellation {
+  margin-top: 14px;
+}
+
+.gt-star-node {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gt-ink) 22%, transparent);
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.gt-star-node.is-done {
+  background: color-mix(in oklab, var(--gt-gold) 72%, transparent);
+}
+.gt-star-node.is-current {
+  background: var(--gt-gold);
+  transform: scale(1.38);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gt-gold) 24%, transparent);
+}
+
+.gt-star-link {
+  width: 10px;
+  height: 1px;
+  background: color-mix(in oklab, var(--gt-ink) 18%, transparent);
+  transition: background-color 220ms ease;
+}
+.gt-star-link.is-done {
+  background: color-mix(in oklab, var(--gt-gold) 58%, transparent);
+}
+
+/* ───────────────────── Controls Footer ───────────────────── */
+
+.gt-footer {
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--gt-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gt-card--postcard .gt-footer {
+  margin-top: 16px;
+  padding-top: 13px;
+}
+
+.gt-footer__nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.gt-btn:active {
+  transform: scale(0.97);
+}
+.gt-btn:focus-visible {
+  outline: 2px solid var(--gt-gold);
+  outline-offset: 2px;
+}
+
+.gt-btn--skip {
+  padding-inline: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gt-muted);
+}
+.gt-btn--skip:hover {
+  color: var(--gt-ink);
+  background: color-mix(in oklab, var(--gt-ink) 6%, transparent);
+}
+
+.gt-btn--back {
+  padding-inline: 11px 12px;
+  border: 1px solid var(--gt-hair);
+  background: color-mix(in oklab, var(--color-natural-bg) 42%, transparent);
+  color: var(--gt-ink);
+}
+.gt-btn--back:hover {
+  border-color: color-mix(in oklab, var(--gt-gold) 52%, transparent);
+  background: color-mix(in oklab, var(--gt-gold) 10%, transparent);
+}
+
+.gt-btn--primary {
+  min-width: 82px;
+  padding-inline: 16px;
+  border: 1px solid color-mix(in oklab, var(--gt-btn-bg) 85%, transparent);
+  background: var(--gt-btn-bg);
+  color: var(--gt-btn-fg);
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.55);
+}
+.gt-btn--primary:hover {
+  background: color-mix(in oklab, var(--gt-btn-bg) 90%, var(--gt-gold));
+}
+
+/* ───────────────────── Compact Screens ───────────────────── */
+
+@media (max-width: 400px) {
+  .gt-postcard-media {
+    aspect-ratio: 16 / 9;
+  }
+  .gt-postcard-body {
+    padding: 12px 16px 15px;
+  }
+  .gt-card--callout {
+    padding: 12px 14px 11px;
+  }
+  .gt-btn {
+    min-height: 40px;
+    padding-inline: 11px;
+  }
+  .gt-btn--primary {
+    min-width: 74px;
+    padding-inline: 14px;
+  }
+}
+
+/* ───────────────────── Reduced Motion ───────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-scrim-full,
+  .gt-quad-layer,
+  .gt-ring-wrap,
+  .gt-card-layer[data-layout="sheet"],
+  .gt-card,
+  .gt-step-body,
+  .gt-btn,
+  .gt-star-node,
+  .gt-star-link {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gt-root[data-fx="high"] .gt-card::after {
+    display: none;
+  }
+}

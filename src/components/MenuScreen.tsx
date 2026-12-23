@@ -533,13 +533,11 @@ export default function MenuScreen(props: MenuScreenProps) {
                           },
                         },
                         {
-                          title: "Record Player",
-                          desc: "Open sound controls.",
+                          title: "Listening Room",
+                          desc: "Lessons to hear while you rest or work.",
                           icon: Volume2,
                           accent: "quiet",
-                          action: () => {
-                                              openDock("music");
-                                            },
+                          action: () => setCurrentScreen("listening-room"),
                                           },
                                           {
                                             title: "Reference Charts",

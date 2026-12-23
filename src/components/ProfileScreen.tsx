@@ -51,7 +51,8 @@ type CurrentScreen =
   | "kanji-quiz"
   | "charts"
   | "grammar-dojo"
-  | "reading-room";
+  | "reading-room"
+  | "listening-room";
 type ProfileCharSet = "hiragana" | "katakana";
 type ArchiveFilter = string;
 type CalViewDate = { year: number; month: number };

@@ -4,61 +4,74 @@
  */
 
 /**
- * Phase B2: the Study Room guided tour. A measured highlight ring (plus a light dim) and one small tip card.
+ * Study Room guided tour — A + C hybrid ("Celestial Field Guide" x "Observatory Postcard").
  *
- * - Rendered by App.tsx as a root-level sibling of the toast, OUTSIDE <main>, so the screen-flip node can never trap it.
- * - Presentational: App decides WHEN it may show (`enabled`) and owns every stored write (`onMarkSeen`, `onSkipAll`).
- * - Finds targets with `document.querySelector('[data-guide="..."]')`. Measures only while the screen is not flipping.
- * - A missing, hidden or zero-size target gives the same card, centered, with no ring (the plan's built-in fallback).
- * - An id is reported seen only after its card has actually painted and the learner presses Next. Replay never writes.
- * - The page stays tappable: the ring and the dim are pointer-transparent; only the card takes taps.
+ * - Rendered by App.tsx at root level, OUTSIDE <main>, so screen flips never trap it.
+ * - Presentational: App owns `enabled` and every stored write (`onMarkSeen`, `onSkipAll`).
+ * - Step 1 (`room`) opens as a serene centered Welcome Postcard with Astra's waving AFK-return portrait
+ *   — no sudden ring or scroll jump on first load.
+ * - Steps 2-5 glide into spotlight callouts with a 4-quad GPU cutout dim (no 100vmax box-shadow),
+ *   a CSS-pinned bottom sheet on phones (zero mid-scroll bouncing), and a one-shot smooth scroll on step change.
+ * - Pressing Back on a live tour steps backward visually without un-marking grow-only `stats.tips`.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { ArrowRight, ChevronLeft } from "lucide-react";
+import astraWavingImg from "../assets/images/astra-excited.webp";
 import { TIP_IDS, type TipId } from "../tips";
 import {
   GUIDE_STEPS,
   GUIDE_STEP_COUNT,
   RING_PAD,
   SMALL_SCREEN_MAX,
-  cardWidthFor,
   computePlacement,
-  sameBox,
+  computeScrollTargetTop,
+  isBoxVisibleInViewport,
   type Box,
 } from "../guideSteps";
+import "./guide-tour.css";
+
+export type GuideFxIntensity = "low" | "medium" | "high";
+type PanelGlassMode = "clear" | "frosted";
 
 export interface GuideTourProps {
-  /** App's gate: hydrated, on the Study Room, no modal, dock closed. False hides everything and resets the measuring. */
+  /** App's gate: hydrated, on the Study Room, no modal, dock closed. */
   enabled: boolean;
-  /** A Replay run: local step counter, and nothing here ever writes. */
+  /** A Replay run: local step counter, never writes to stats. */
   replay: boolean;
-  /** `stats.tips.seen`. Ignored while replaying. The tour resumes at the first id that is not in it. */
+  /** `stats.tips.seen`. Ignored while replaying. */
   seen: Record<string, true> | undefined;
-  /** True while the screen flips. The ring hides and nothing is measured. */
+  /** True while a screen transition is animating. Overlay hides and pauses measurement. */
   isTransitioning: boolean;
-  /** Next on a real run: the one id that was shown. */
+  /** Ties breathing glow and subtle foil sheen to the app's FX intensity setting. */
+  bgIntensity?: GuideFxIntensity;
+  /** Next on an unseen step during a real run. */
   onMarkSeen: (id: TipId) => void;
   /** Skip all or Escape on a real run. */
   onSkipAll: () => void;
-  /** Skip all, Escape or Done during a Replay. */
+  /** Skip all, Escape, or Done during a Replay. */
   onReplayDone: () => void;
 }
 
-interface Placed {
-  id: TipId;
-  box: Box | null; // null = target missing or hidden: centered card, no ring
-  smooth: boolean; // animate the ring and card to this spot (a new step), not on scroll or resize
-}
+/** Gentle pause on initial live load so the Study Room settles before the Welcome Postcard fades in. */
+const INITIAL_LIVE_DELAY_MS = 180;
+/** How long to wait for a missing target before falling back to a centered card with no ring. */
+const TARGET_WAIT_MS = 550;
+/** Mobile sheet reserve height used only for the one-shot scroll reveal on step change. */
+const DEFAULT_SHEET_RESERVE = 210;
+/** Panel glass preference key shared with the Profile screen. */
+const PANEL_GLASS_KEY = "astra_profile_panel_glass";
 
-/** How long to wait for a missing target before showing the centered card. */
-const WAIT_MS = 600;
-/** Rough height the card needs above or below a target on a wide screen. */
-const CARD_ROOM = 220;
-/** Give up waiting for a moving target to settle after this many frames and use its latest position. */
-const MAX_SETTLE_FRAMES = 40;
-
-const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-natural-clay";
+const readPanelGlass = (): PanelGlassMode => {
+  try {
+    const saved = localStorage.getItem(PANEL_GLASS_KEY);
+    if (saved === "clear" || saved === "frosted") return saved;
+  } catch {
+    /* localStorage can be unavailable in restricted contexts */
+  }
+  return "clear";
+};
 
 const readViewport = () => {
   const root = document.documentElement;
@@ -68,10 +81,17 @@ const readViewport = () => {
   };
 };
 
+const readIsSmall = () => {
+  if (typeof window === "undefined") return false;
+  if (typeof window.matchMedia === "function") {
+    return window.matchMedia(`(max-width: ${SMALL_SCREEN_MAX}px)`).matches;
+  }
+  return readViewport().w <= SMALL_SCREEN_MAX;
+};
+
 const findTarget = (name: string): HTMLElement | null =>
   document.querySelector<HTMLElement>(`[data-guide="${name}"]`);
 
-/** The target's rectangle, or null when it is missing, `display: none`, `visibility: hidden` or zero-size. */
 const readBox = (el: Element | null): Box | null => {
   if (!el) return null;
   const rect = el.getBoundingClientRect();
@@ -81,237 +101,370 @@ const readBox = (el: Element | null): Box | null => {
   return { top: rect.top, left: rect.left, width: rect.width, height: rect.height };
 };
 
-/**
- * Scroll the page (never smoothly: a settled position is what we measure) so the target sits in the upper part of
- * the screen, clear of the bottom sheet on phones. Returns true only if the page actually moved, so a page that
- * cannot scroll any further (the target is near the bottom) never keeps this loop going.
- */
-const bringIntoView = (el: Element, viewportWidth: number, viewportHeight: number): boolean => {
-  const rect = el.getBoundingClientRect();
-  const small = viewportWidth <= SMALL_SCREEN_MAX;
-  if (small) {
-    // The card is a bottom sheet: keep the target in the upper half.
-    if (rect.top >= 12 && rect.bottom <= viewportHeight * 0.5) return false;
-  } else {
-    // A floating card needs room above or below the target; a short (landscape) screen may force a scroll.
-    const clear = rect.top >= 12 && rect.bottom <= viewportHeight - 16;
-    if (clear && (rect.bottom + CARD_ROOM <= viewportHeight || rect.top >= CARD_ROOM)) return false;
-  }
-  const want = small ? Math.min(viewportHeight * 0.2, 120) : Math.min(Math.max(viewportHeight * 0.1, 16), 72);
-  const delta = rect.top - want;
-  if (Math.abs(delta) < 1) return false;
-  const before = window.scrollY;
-  window.scrollBy({ top: delta, left: 0, behavior: "auto" });
-  return window.scrollY !== before;
-};
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
+
+/** Small 5-star constellation showing progress without raw "Step N of 5" chrome. */
+function ConstellationProgress({ activeIndex }: { activeIndex: number }) {
+  return (
+    <div className="gt-constellation" aria-hidden="true">
+      {TIP_IDS.map((id, i) => (
+        <React.Fragment key={id}>
+          {i > 0 && <span className={`gt-star-link${i <= activeIndex ? " is-done" : ""}`} />}
+          <span
+            className={`gt-star-node${i < activeIndex ? " is-done" : i === activeIndex ? " is-current" : ""}`}
+          />
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
 
 export default function GuideTour({
   enabled,
   replay,
   seen,
   isTransitioning,
+  bgIntensity = "medium",
   onMarkSeen,
   onSkipAll,
   onReplayDone,
 }: GuideTourProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() ?? false;
+  const effectiveFx: GuideFxIntensity = reduceMotion ? "low" : bgIntensity;
 
+  // Step cursor: Replay owns its own counter; live runs resume at `firstUnseen` and allow local Back browsing.
   const [replayIndex, setReplayIndex] = useState(0);
+  const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const firstUnseen = TIP_IDS.findIndex((id) => !(seen && seen[id] === true));
-  const index = replay ? replayIndex : firstUnseen;
-  const currentId: TipId | null = index >= 0 && index < TIP_IDS.length ? TIP_IDS[index] : null;
+  const activeIndex = replay ? replayIndex : reviewIndex !== null ? reviewIndex : firstUnseen;
+  const currentId: TipId | null = activeIndex >= 0 && activeIndex < TIP_IDS.length ? TIP_IDS[activeIndex] : null;
   const active = enabled && currentId !== null;
+  const step = currentId ? GUIDE_STEPS[currentId] : null;
 
-  const [placed, setPlaced] = useState<Placed | null>(null);
-  const [viewport, setViewport] = useState(readViewport);
-  const [cardHeight, setCardHeight] = useState<number | null>(null);
+  const [isSmall, setIsSmall] = useState(readIsSmall);
+  const [panelGlass, setPanelGlass] = useState<PanelGlassMode>(readPanelGlass);
+  const [hasEntered, setHasEntered] = useState(false);
+  /** True once a non-centered step finished checking for its target (found, or timed out to centered fallback). */
+  const [targetState, setTargetState] = useState<{ id: TipId; mode: "spotlight" | "missing" } | null>(null);
+  const [spotlightVisible, setSpotlightVisible] = useState(false);
   const [insets, setInsets] = useState({ top: 0, bottom: 0 });
 
+  // Refs for direct GPU transform updates — zero React re-renders during scroll!
+  const cardLayerRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const primaryBtnRef = useRef<HTMLButtonElement | null>(null);
   const probeRef = useRef<HTMLDivElement | null>(null);
-  /** The id whose card has actually painted (two frames after it was placed). Next is ignored until then. */
+  const quadLayerRef = useRef<HTMLDivElement | null>(null);
+  const quadTopRef = useRef<HTMLDivElement | null>(null);
+  const quadBottomRef = useRef<HTMLDivElement | null>(null);
+  const quadLeftRef = useRef<HTMLDivElement | null>(null);
+  const quadRightRef = useRef<HTMLDivElement | null>(null);
+  const ringWrapRef = useRef<HTMLDivElement | null>(null);
+
   const paintedRef = useRef<TipId | null>(null);
-  /** The id Next was already pressed for, so a fast double tap cannot act twice (or skip a step in a Replay). */
   const actedRef = useRef<TipId | null>(null);
-  // Latest callbacks for listeners that outlive a render.
+  const lastSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+  const visibleSpotlightRef = useRef(false);
   const callbacksRef = useRef({ replay, onSkipAll, onReplayDone });
   callbacksRef.current = { replay, onSkipAll, onReplayDone };
+  const layoutModeRef = useRef<"center" | "sheet" | "floating">("center");
+  const insetsRef = useRef(insets);
+  insetsRef.current = insets;
 
-  const placedId = placed ? placed.id : null;
-  const cardMeasured = cardHeight !== null;
-  const shown = placedId !== null && cardMeasured;
+  const stepReady =
+    active &&
+    !isTransitioning &&
+    currentId !== null &&
+    (step?.centered === true || (targetState !== null && targetState.id === currentId));
+  const layout: "center" | "sheet" | "floating" =
+    !step || step.centered || (targetState?.id === currentId && targetState.mode === "missing")
+      ? "center"
+      : isSmall
+        ? "sheet"
+        : "floating";
+  layoutModeRef.current = layout;
 
-  // 1. Not active (wrong screen, dock open, modal, tour finished): drop everything so nothing is half-measured.
+  const cardShown = active && !isTransitioning && hasEntered && stepReady;
+
+  // Keep media query and panel glass preference synced.
   useEffect(() => {
-    if (!active) {
-      setPlaced(null);
-      setCardHeight(null);
-      paintedRef.current = null;
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia(`(max-width: ${SMALL_SCREEN_MAX}px)`);
+    const update = () => setIsSmall(mq.matches);
+    update();
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", update);
+      return () => mq.removeEventListener("change", update);
     }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    setPanelGlass(readPanelGlass());
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === PANEL_GLASS_KEY) setPanelGlass(readPanelGlass());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, [active]);
 
-  // 2. Find the target, scroll it into view, wait for it to stop moving, then place the card. Only while not flipping.
-  useEffect(() => {
-    if (!active || isTransitioning || currentId === null) return;
-    const id = currentId;
-    const step = GUIDE_STEPS[id];
-    let cancelled = false;
-    let raf = 0;
-    let last: Box | null = null;
-    let frames = 0;
-    let scrolls = 0;
-    const started = performance.now();
-
-    const tick = () => {
-      if (cancelled) return;
-      frames += 1;
-      const el = findTarget(step.target);
-      const box = readBox(el);
-      if (el && box) {
-        const size = readViewport();
-        if (!step.fixed && scrolls < 4 && bringIntoView(el, size.w, size.h)) {
-          scrolls += 1;
-          last = null; // the page just moved; read again next frame
-        } else if (sameBox(box, last) || frames > MAX_SETTLE_FRAMES) {
-          setViewport((prev) => (prev.w === size.w && prev.h === size.h ? prev : size));
-          setPlaced({ id, box, smooth: true });
-          return;
-        } else {
-          last = box;
-        }
-      } else {
-        last = null;
-        if (performance.now() - started > WAIT_MS) {
-          setPlaced({ id, box: null, smooth: false });
-          return;
-        }
-      }
-      raf = window.requestAnimationFrame(tick);
-    };
-
-    raf = window.requestAnimationFrame(tick);
-    return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(raf);
-    };
-  }, [active, isTransitioning, currentId]);
-
-  // 3. Keep the ring on the target: resize, orientation, visual viewport, scroll (capture, one frame at a time) and
-  //    a ResizeObserver on the target and on the page.
-  useEffect(() => {
-    if (!active || placedId === null) return;
-    const step = GUIDE_STEPS[placedId];
-    let raf = 0;
-    let correct = false;
-    const remeasure = () => {
-      if (raf) return;
-      raf = window.requestAnimationFrame(() => {
-        raf = 0;
-        const size = readViewport();
-        // After a resize or rotation the card may no longer have room: bring the target back into view once.
-        // (Never on a plain scroll: the learner is in charge of that.)
-        if (correct && !step.fixed) {
-          const el = findTarget(step.target);
-          if (el && readBox(el)) bringIntoView(el, size.w, size.h);
-        }
-        correct = false;
-        setViewport((prev) => (prev.w === size.w && prev.h === size.h ? prev : size));
-        const box = readBox(findTarget(step.target));
-        setPlaced((prev) => (prev && prev.id === placedId && !sameBox(prev.box, box) ? { id: placedId, box, smooth: false } : prev));
-      });
-    };
-    const remeasureAndCorrect = () => {
-      correct = true;
-      remeasure();
-    };
-    window.addEventListener("resize", remeasureAndCorrect);
-    window.addEventListener("orientationchange", remeasureAndCorrect);
-    window.addEventListener("scroll", remeasure, { capture: true, passive: true });
-    const visual = window.visualViewport;
-    visual?.addEventListener("resize", remeasure);
-    visual?.addEventListener("scroll", remeasure);
-    let observer: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined") {
-      observer = new ResizeObserver(remeasure);
-      observer.observe(document.documentElement);
-      const el = findTarget(step.target);
-      if (el) observer.observe(el);
-    }
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize", remeasureAndCorrect);
-      window.removeEventListener("orientationchange", remeasureAndCorrect);
-      window.removeEventListener("scroll", remeasure, { capture: true } as EventListenerOptions);
-      visual?.removeEventListener("resize", remeasure);
-      visual?.removeEventListener("scroll", remeasure);
-      observer?.disconnect();
-    };
-  }, [active, placedId]);
-
-  // 4. Measure the card (before paint) so it can be placed without a jump. It renders hidden until measured.
+  // Read safe-area insets cleanly from hidden probe.
   useLayoutEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    const update = () => {
-      const h = el.offsetHeight;
-      setCardHeight((prev) => (prev !== null && Math.abs(prev - h) < 1 ? prev : h));
-    };
-    update();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [placedId, active]);
-
-  // 5. Safe-area insets in px, read from a hidden probe that uses env(...) padding.
-  useLayoutEffect(() => {
+    if (!active) return;
     const el = probeRef.current;
     if (!el) return;
     const style = window.getComputedStyle(el);
     const top = parseFloat(style.paddingTop) || 0;
     const bottom = parseFloat(style.paddingBottom) || 0;
     setInsets((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
-  }, [active, viewport.w, viewport.h]);
+  }, [active, isSmall]);
 
-  // 6. "Painted": two frames after a card is placed and measured. Until then Next is ignored and nothing is marked seen.
+  // Reset transient state when the tour hides/finishes.
+  useEffect(() => {
+    if (!active) {
+      setHasEntered(false);
+      setTargetState(null);
+      setSpotlightVisible(false);
+      visibleSpotlightRef.current = false;
+      paintedRef.current = null;
+      actedRef.current = null;
+      lastSizeRef.current = { w: 0, h: 0 };
+      if (!replay) setReviewIndex(null);
+    }
+  }, [active, replay]);
+
+  // Calm entrance gate: gentle settle delay on first live load; snappy on Replay.
+  useEffect(() => {
+    if (!active || isTransitioning) {
+      setHasEntered(false);
+      return;
+    }
+    if (replay || reduceMotion) {
+      setHasEntered(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setHasEntered(true), INITIAL_LIVE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, isTransitioning, replay, reduceMotion]);
+
+  // Direct DOM updater for the 4 cutout quads, rounded ring frame, and desktop floating card transform.
+  const applyGeometry = useCallback((id: TipId) => {
+    const def = GUIDE_STEPS[id];
+    const mode = layoutModeRef.current;
+    if (def.centered || mode === "center") return;
+
+    const targetBox = readBox(findTarget(def.target));
+    const vp = readViewport();
+    const boxVisible = targetBox !== null && isBoxVisibleInViewport(targetBox, vp.w, vp.h, RING_PAD);
+
+    let visible = boxVisible;
+    if (mode === "floating" && cardLayerRef.current && cardRef.current) {
+      const cardH = cardRef.current.offsetHeight || 190;
+      const placement = computePlacement(
+        boxVisible ? targetBox : null,
+        cardH,
+        vp.w,
+        vp.h,
+        insetsRef.current.top,
+        insetsRef.current.bottom,
+      );
+      visible = boxVisible && placement.showRing;
+      cardLayerRef.current.style.transform = `translate3d(${Math.round(placement.left)}px, ${Math.round(placement.top)}px, 0)`;
+    }
+
+    if (visible !== visibleSpotlightRef.current) {
+      visibleSpotlightRef.current = visible;
+      setSpotlightVisible(visible);
+    }
+
+    if (visible && targetBox) {
+      const x1 = clamp(Math.round(targetBox.left - RING_PAD), 0, vp.w);
+      const y1 = clamp(Math.round(targetBox.top - RING_PAD), 0, vp.h);
+      const x2 = clamp(Math.round(targetBox.left + targetBox.width + RING_PAD), 0, vp.w);
+      const y2 = clamp(Math.round(targetBox.top + targetBox.height + RING_PAD), 0, vp.h);
+      const cw = Math.max(0, x2 - x1);
+      const ch = Math.max(0, y2 - y1);
+
+      if (quadTopRef.current) {
+        quadTopRef.current.style.transform = `translate3d(0, 0, 0) scaleY(${y1})`;
+      }
+      if (quadBottomRef.current) {
+        quadBottomRef.current.style.transform = `translate3d(0, ${y2}px, 0) scaleY(${Math.max(0, vp.h - y2)})`;
+      }
+      if (quadLeftRef.current) {
+        quadLeftRef.current.style.transform = `translate3d(0, ${y1}px, 0) scale3d(${x1}, ${ch}, 1)`;
+      }
+      if (quadRightRef.current) {
+        quadRightRef.current.style.transform = `translate3d(${x2}px, ${y1}px, 0) scale3d(${Math.max(0, vp.w - x2)}, ${ch}, 1)`;
+      }
+      if (ringWrapRef.current) {
+        ringWrapRef.current.style.transform = `translate3d(${x1}px, ${y1}px, 0)`;
+        if (lastSizeRef.current.w !== cw || lastSizeRef.current.h !== ch) {
+          lastSizeRef.current = { w: cw, h: ch };
+          ringWrapRef.current.style.width = `${cw}px`;
+          ringWrapRef.current.style.height = `${ch}px`;
+        }
+      }
+    }
+  }, []);
+
+  // Step activation: resolve target and run ONE calm smooth scroll if needed (never on resize or scroll!).
+  useEffect(() => {
+    if (!active || isTransitioning || currentId === null) return;
+    const def = GUIDE_STEPS[currentId];
+    if (def.centered) {
+      setSpotlightVisible(false);
+      visibleSpotlightRef.current = false;
+      setTargetState({ id: currentId, mode: "spotlight" });
+      return;
+    }
+
+    let cancelled = false;
+    let raf = 0;
+    const started = performance.now();
+
+    const probe = () => {
+      if (cancelled) return;
+      const el = findTarget(def.target);
+      const box = readBox(el);
+      if (el && box) {
+        setTargetState({ id: currentId, mode: "spotlight" });
+        // One-shot calm scroll ONLY for non-fixed steps on step entry.
+        if (!def.fixed) {
+          const vp = readViewport();
+          const maxScrollY = Math.max(0, document.documentElement.scrollHeight - vp.h);
+          const smallNow = readIsSmall();
+          const sheetReserve =
+            smallNow && cardRef.current && cardRef.current.offsetHeight > 40
+              ? cardRef.current.offsetHeight + 24
+              : DEFAULT_SHEET_RESERVE;
+          const dest = computeScrollTargetTop(box, window.scrollY, vp.h, maxScrollY, smallNow, sheetReserve);
+          if (dest !== null) {
+            window.scrollTo({ top: dest, behavior: reduceMotion ? "auto" : "smooth" });
+          }
+        }
+        return;
+      }
+
+      if (performance.now() - started >= TARGET_WAIT_MS) {
+        setSpotlightVisible(false);
+        visibleSpotlightRef.current = false;
+        setTargetState({ id: currentId, mode: "missing" });
+        return;
+      }
+      raf = window.requestAnimationFrame(probe);
+    };
+
+    // Hide previous spotlight briefly while resolving the new target so it glides cleanly instead of warping.
+    setSpotlightVisible(false);
+    visibleSpotlightRef.current = false;
+    raf = window.requestAnimationFrame(probe);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+    };
+  }, [active, isTransitioning, currentId, reduceMotion]);
+
+  // Measure and place right before paint on spotlight entry or layout switch.
+  useLayoutEffect(() => {
+    if (!active || isTransitioning || currentId === null || !stepReady) return;
+    if (layout === "sheet" && cardLayerRef.current) {
+      // Clear any desktop inline transform when switching down to mobile sheet.
+      cardLayerRef.current.style.transform = "";
+    }
+    if (layout === "center" && cardLayerRef.current) {
+      cardLayerRef.current.style.transform = "";
+    }
+    applyGeometry(currentId);
+  }, [active, isTransitioning, currentId, stepReady, layout, applyGeometry]);
+
+  // Passive rAF tracking on scroll / resize — updates DOM transforms directly, ZERO scrollTo calls!
+  useEffect(() => {
+    if (!active || isTransitioning || currentId === null || !stepReady || layout === "center") return;
+    let raf = 0;
+    const schedule = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        applyGeometry(currentId);
+      });
+    };
+
+    // Track scroll and desktop resize only; ignore mobile address-bar jitter so the sheet stays rock-solid.
+    window.addEventListener("scroll", schedule, { capture: true, passive: true });
+    window.addEventListener("orientationchange", schedule);
+    window.addEventListener("resize", schedule, { passive: true });
+
+    const def = GUIDE_STEPS[currentId];
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(schedule);
+      const targetEl = findTarget(def.target);
+      if (targetEl) observer.observe(targetEl);
+      if (layout === "floating" && cardRef.current) observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule, { capture: true } as EventListenerOptions);
+      window.removeEventListener("orientationchange", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+    };
+  }, [active, isTransitioning, currentId, stepReady, layout, applyGeometry]);
+
+  // Mark "painted" two frames after a card becomes visible so early/double taps can't skip steps.
   useEffect(() => {
     paintedRef.current = null;
     actedRef.current = null;
-    if (placedId === null || !cardMeasured) return;
+    if (!cardShown || currentId === null) return;
     let second = 0;
     const first = window.requestAnimationFrame(() => {
       second = window.requestAnimationFrame(() => {
-        paintedRef.current = placedId;
+        paintedRef.current = currentId;
       });
     });
     return () => {
       window.cancelAnimationFrame(first);
       window.cancelAnimationFrame(second);
     };
-  }, [placedId, cardMeasured]);
+  }, [cardShown, currentId]);
 
-  // 7. Focus moves to Next while the card is up and returns to where it was (if that is still sensible) when it goes.
+  // Save focus across the entire active session and restore cleanly when the tour closes.
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (!shown) return;
+    if (!active) return;
     const current = document.activeElement as HTMLElement | null;
-    const previous = current && current !== document.body && !cardRef.current?.contains(current) ? current : null;
-    nextRef.current?.focus({ preventScroll: true });
+    previousFocusRef.current =
+      current && current !== document.body && !cardRef.current?.contains(current) ? current : null;
     return () => {
+      const prev = previousFocusRef.current;
+      previousFocusRef.current = null;
       const now = document.activeElement;
-      if (previous && document.contains(previous) && (!now || now === document.body)) {
+      if (prev && document.contains(prev) && (!now || now === document.body)) {
         try {
-          previous.focus({ preventScroll: true });
+          prev.focus({ preventScroll: true });
         } catch {
-          /* focus can fail on a detached or disabled element */
+          /* focus may fail on detached or disabled elements */
         }
       }
     };
-  }, [shown]);
+  }, [active]);
 
-  // 8. Escape means Skip all (on a Replay: just end the replay).
+  // Move focus softly onto primary button on reveal or step change when focus isn't already inside the dialog.
   useEffect(() => {
-    if (!shown) return;
+    if (!cardShown) return;
+    const activeEl = document.activeElement;
+    if (!activeEl || activeEl === document.body || !cardRef.current?.contains(activeEl)) {
+      primaryBtnRef.current?.focus({ preventScroll: true });
+    }
+  }, [cardShown, currentId]);
+
+  // Escape skips the tour (or closes Replay).
+  useEffect(() => {
+    if (!cardShown) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
@@ -320,18 +473,44 @@ export default function GuideTour({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [shown]);
+  }, [cardShown]);
 
-  const handleNext = () => {
-    // Only the step that is on screen, and only once it has painted. A second press during the swap does nothing.
-    if (currentId === null || !placed || placed.id !== currentId || paintedRef.current !== placed.id) return;
-    if (actedRef.current === placed.id) return;
-    actedRef.current = placed.id;
+  const handleBack = () => {
+    if (currentId === null || activeIndex <= 0 || paintedRef.current !== currentId) return;
+    if (actedRef.current === currentId) return;
+    actedRef.current = currentId;
     if (replay) {
-      if (index >= TIP_IDS.length - 1) onReplayDone();
-      else setReplayIndex(index + 1);
+      setReplayIndex(Math.max(0, activeIndex - 1));
       return;
     }
+    setReviewIndex(Math.max(0, activeIndex - 1));
+  };
+
+  const handleNext = () => {
+    if (currentId === null || paintedRef.current !== currentId) return;
+    if (actedRef.current === currentId) return;
+    actedRef.current = currentId;
+
+    if (replay) {
+      if (activeIndex >= TIP_IDS.length - 1) onReplayDone();
+      else setReplayIndex(activeIndex + 1);
+      return;
+    }
+
+    // If reviewing an already-seen step after pressing Back, just step forward locally without rewriting stats.
+    if (reviewIndex !== null && seen && seen[currentId] === true) {
+      const nextIdx = activeIndex + 1;
+      if (nextIdx >= TIP_IDS.length) {
+        setReviewIndex(null);
+      } else if (firstUnseen >= 0 && nextIdx >= firstUnseen) {
+        setReviewIndex(null);
+      } else {
+        setReviewIndex(nextIdx);
+      }
+      return;
+    }
+
+    setReviewIndex(null);
     onMarkSeen(currentId);
   };
 
@@ -340,23 +519,25 @@ export default function GuideTour({
     else onSkipAll();
   };
 
-  if (!active) return null;
+  if (!active || !currentId || !step) return null;
 
-  const step = placed ? GUIDE_STEPS[placed.id] : null;
-  const stepNumber = placed ? TIP_IDS.indexOf(placed.id) + 1 : 0;
-  const isLast = placed ? placed.id === TIP_IDS[TIP_IDS.length - 1] : false;
-  const placement =
-    placed && cardHeight !== null
-      ? computePlacement(placed.box, cardHeight, viewport.w, viewport.h, insets.top, insets.bottom)
-      : null;
-  const ringBox = placement && placement.showRing && placed ? placed.box : null;
-  const smooth = !!placed && placed.smooth && !reduceMotion;
-  const labelId = "guide-tour-step";
+  const isLast = activeIndex === TIP_IDS.length - 1;
+  const isPostcard = step.centered === true;
+  const showFullScrim = cardShown && (layout === "center" || !spotlightVisible);
+  const showQuadSpotlight = cardShown && layout !== "center" && spotlightVisible;
+  const primaryLabel = step.nextLabel ?? (isLast ? "Done" : "Next");
+  const titleId = "guide-tour-title";
   const bodyId = "guide-tour-copy";
+  const stepAnnouncementId = "guide-tour-step";
 
   return (
-    <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 35 }}>
-      {/* Reads the safe-area insets as px. Never visible. */}
+    <div
+      className="gt-root"
+      data-fx={effectiveFx}
+      data-glass={panelGlass}
+      aria-hidden={isTransitioning ? true : undefined}
+    >
+      {/* Hidden safe-area probe. */}
       <div
         ref={probeRef}
         aria-hidden="true"
@@ -370,73 +551,151 @@ export default function GuideTour({
         }}
       />
 
-      {ringBox && (
-        <div
-          aria-hidden="true"
-          className="guide-ring absolute pointer-events-none"
-          style={{
-            top: ringBox.top - RING_PAD,
-            left: ringBox.left - RING_PAD,
-            width: ringBox.width + RING_PAD * 2,
-            height: ringBox.height + RING_PAD * 2,
-            boxSizing: "border-box",
-            opacity: isTransitioning ? 0 : 1,
-            transition: smooth
-              ? "top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease, opacity 0.15s linear"
-              : "opacity 0.15s linear",
-          }}
-        />
-      )}
+      {/* Full dusk scrim for Step 1 Welcome Postcard, missing target, or target scrolled out of view. */}
+      <div
+        aria-hidden="true"
+        className={`gt-scrim-full${showFullScrim ? (layout === "center" ? " is-visible" : " is-soft") : ""}`}
+      />
 
-      {placed && step && (
+      {/* 4 GPU-positioned scrim strips carving a clean spotlight cutout around the active target. */}
+      <div
+        ref={quadLayerRef}
+        aria-hidden="true"
+        className={`gt-quad-layer${showQuadSpotlight ? " is-visible" : ""}`}
+      >
+        <div ref={quadTopRef} className="gt-quad gt-quad--h" />
+        <div ref={quadBottomRef} className="gt-quad gt-quad--h" />
+        <div ref={quadLeftRef} className="gt-quad" />
+        <div ref={quadRightRef} className="gt-quad" />
+      </div>
+
+      {/* Rounded cutout corners + luminous gold spotlight ring. */}
+      <div
+        ref={ringWrapRef}
+        aria-hidden="true"
+        className={`gt-ring-wrap${showQuadSpotlight ? " is-visible" : ""}`}
+      >
+        <div className="gt-ring-corners" />
+        <div className="gt-ring-frame" />
+        <span className="gt-bracket gt-bracket--tl" />
+        <span className="gt-bracket gt-bracket--tr" />
+        <span className="gt-bracket gt-bracket--bl" />
+        <span className="gt-bracket gt-bracket--br" />
+      </div>
+
+      {/* Tour Card Layer: flex-centered (Welcome), CSS-pinned bottom sheet (mobile), or GPU-positioned floating (desktop). */}
+      <div
+        ref={cardLayerRef}
+        className="gt-card-layer"
+        data-layout={layout}
+        data-clear-dock={layout === "sheet" && step.clearDockOnPhone ? "true" : undefined}
+      >
         <div
           ref={cardRef}
           role="dialog"
           aria-modal="false"
-          aria-labelledby={labelId}
-          aria-describedby={bodyId}
-          className="absolute pointer-events-auto rounded-2xl border border-natural-clay/40 bg-natural-card p-4 shadow-xl"
-          style={{
-            top: placement ? placement.top : 0,
-            left: placement ? placement.left : 0,
-            width: placement ? placement.width : cardWidthFor(viewport.w),
-            boxSizing: "border-box",
-            visibility: placement ? "visible" : "hidden",
-            transition: smooth ? "top 0.22s ease, left 0.22s ease" : "none",
-          }}
+          aria-labelledby={titleId}
+          aria-describedby={`${stepAnnouncementId} ${bodyId}`}
+          className={`gt-card ${isPostcard ? "gt-card--postcard" : "gt-card--callout"}${cardShown ? " is-visible" : " is-hidden"}`}
         >
-          <motion.div
-            key={placed.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduceMotion ? 0.12 : 0.2 }}
-          >
-            <p id={labelId} className="text-[10px] font-mono font-extrabold uppercase tracking-[0.22em] text-natural-clay">
-              Step {stepNumber} of {GUIDE_STEP_COUNT}
-            </p>
-            <p id={bodyId} className="mt-2 text-sm font-serif leading-relaxed text-natural-forest">
-              {step.copy}
-            </p>
-          </motion.div>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={handleSkip}
-              className={`min-h-11 px-3 rounded-xl text-xs font-mono font-bold text-natural-forest-light hover:text-natural-forest transition cursor-pointer ${FOCUS_RING}`}
-            >
-              Skip all
-            </button>
-            <button
-              ref={nextRef}
-              type="button"
-              onClick={handleNext}
-              className={`min-h-11 min-w-20 px-5 rounded-xl bg-natural-forest text-natural-bg text-xs font-serif font-extrabold tracking-wide shadow-sm hover:bg-natural-forest/90 transition cursor-pointer ${FOCUS_RING}`}
-            >
-              {isLast ? "Done" : "Next"}
-            </button>
-          </div>
+          <span id={stepAnnouncementId} className="sr-only">
+            Step {activeIndex + 1} of {GUIDE_STEP_COUNT}.
+          </span>
+
+          {isPostcard ? (
+            <>
+              <div className="gt-postcard-media">
+                <img src={astraWavingImg} alt="Astra waving warmly from her Study Room desk" decoding="async" />
+              </div>
+              <div className="gt-postcard-body">
+                <div key={currentId} className="gt-step-body">
+                  <div className="gt-postcard-ornament" aria-hidden="true">
+                    <span className="gt-postcard-ornament__line" />
+                    <span className="gt-postcard-ornament__star">✦</span>
+                    <span className="gt-postcard-ornament__line" />
+                  </div>
+                  <p className="gt-eyebrow">{step.eyebrow}</p>
+                  <h2 id={titleId} className="gt-title">
+                    {step.title}
+                  </h2>
+                  <p id={bodyId} className="gt-copy">
+                    {step.copy}
+                  </p>
+                </div>
+
+                <ConstellationProgress activeIndex={activeIndex} />
+
+                <div className="gt-footer">
+                  <button type="button" onClick={handleSkip} className="gt-btn gt-btn--skip">
+                    Skip all
+                  </button>
+                  <div className="gt-footer__nav">
+                    <button
+                      ref={primaryBtnRef}
+                      type="button"
+                      onClick={handleNext}
+                      className="gt-btn gt-btn--primary"
+                    >
+                      <span>{primaryLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div key={currentId} className="gt-step-body">
+                <div className="gt-callout-head">
+                  <div className="gt-avatar" aria-hidden="true">
+                    <img src={astraWavingImg} alt="" decoding="async" />
+                  </div>
+                  <div className="gt-callout-meta">
+                    <div className="gt-callout-top">
+                      <p className="gt-eyebrow">{step.eyebrow}</p>
+                      <ConstellationProgress activeIndex={activeIndex} />
+                    </div>
+                    <h2 id={titleId} className="gt-title">
+                      {step.title}
+                    </h2>
+                  </div>
+                </div>
+                <p id={bodyId} className="gt-copy">
+                  {step.copy}
+                </p>
+              </div>
+
+              <div className="gt-footer">
+                <button type="button" onClick={handleSkip} className="gt-btn gt-btn--skip">
+                  Skip all
+                </button>
+                <div className="gt-footer__nav">
+                  {activeIndex > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleBack}
+                      className="gt-btn gt-btn--back"
+                      aria-label="Previous step"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Back</span>
+                    </button>
+                  )}
+                  <button
+                    ref={primaryBtnRef}
+                    type="button"
+                    onClick={handleNext}
+                    className="gt-btn gt-btn--primary"
+                  >
+                    <span>{primaryLabel}</span>
+                    {!isLast && <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
