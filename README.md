@@ -16,7 +16,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · spaced repetition · practice quizzes and friendly duels · 6 app themes and 4 study appearances · English and Japanese interface
+**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (Lesson 1 live, more coming) · spaced repetition · practice quizzes and friendly duels · 6 app themes and 4 study appearances · English and Japanese interface
 
 ![Astra-chan's Study Room — the atmospheric home screen](docs/study-room.png)
 
@@ -66,10 +66,15 @@ The home screen is Astra-chan's room, and each object is a destination:
 - **Star Window** — friendly online duels
 - **Mirror** — profile, stats and progress
 - **Review Box** — your spaced-repetition deck, with a summary of today's session
-- **Record Player** — music and atmosphere controls, available from every screen
+- **Listening Room** — pre-recorded audio lessons with synced kinetic subtitles and a challenge pause
 - **Reference Charts**, **Grammar Dojo** and **Reading Room**
+- **Sound & Atmosphere dock** — floating music, background, blur and font controls on every screen
 
-**Today's Spell** suggests the next thing to do, and a five-step tour introduces the room on a first visit. Opening Practice plays a short scroll-driven room entrance, with a still-image fallback and reduced-motion support.
+**Today's Spell** suggests the next thing to do, and a redesigned five-step guided tour introduces the room on a first visit — opening as a calm welcome postcard with Astra waving, then gliding into spotlight callouts with a mobile-stable bottom sheet (and replayable anytime from the Profile menu). Opening Practice plays a short scroll-driven room entrance, with a still-image fallback and reduced-motion support.
+
+<p align="center">
+  <img src="docs/tour-guide.png" alt="First-run guided tour welcome postcard with Astra waving over the Study Room" width="72%" />
+</p>
 
 ### Learn
 
@@ -158,6 +163,21 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
   <img src="docs/reading-room.png" alt="Reading Room — the open-book layout with the story index, tap-to-explore words and Astra beside the page" width="100%" />
 </p>
 
+### Listening Room
+
+A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — currently shipping with **Lesson 1: Nice to meet you** (`はじめまして`, ~3 minutes), with more lessons on the way.
+
+- **Synced kinetic subtitles** — English narration flows as soft serif captions while Japanese study phrases glow in the center with romaji and meaning underneath, plus a subtle timing underline.
+- **Listening modes** — switch between **Full** (Japanese + romaji/meaning), **Script** (Japanese/text only) and **Ear** (softly veiled lines you tap to peek), plus an **A / A+** size toggle.
+- **Shadowing & playback** — Previous/Next line, ±10 s skip, **Loop line** repeat, `0.75× / 0.9× / 1×` speed, smart pause when you scroll manually, keyboard shortcuts (`Space`, `←`/`→`, `R`, `M`), and automatic resume saving.
+- **Challenge & hint flow** — optional **Challenge pause** stops so you can try answering first, keeps challenge meanings veiled behind a *tap to peek* chip until the answer plays, lets you replay the challenge clip or play Astra's separate hint audio, and finishes on a celebration screen with a per-lesson note.
+- **Shared glass toggle** — switch between **Clear Glass** and **Frosted Blur** (shared with Profile), with zero AI API calls required.
+
+<p align="center">
+  <img src="docs/listening-shelf.png" alt="Listening Room shelf featuring Lesson 1 with Astra's portrait, resume progress and Frosted Blur glass" width="49%" />
+  <img src="docs/listening-room.png" alt="Listening Room player showing synced glowing Japanese subtitles, subtitle modes and floating playback deck" width="49%" />
+</p>
+
 ### Review Deck (spaced repetition)
 
 - **Personal deck** — add any word or kanji, or words saved in the Reading Room. A kanji and a word that share a character (like 山) are separate cards.
@@ -172,12 +192,17 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 ### Profile and accounts
 
-- **Profile** — a hero with **Astra Mirror**: she responds when you click her, and the greeting and sky change with the time of day. Her greeting can mention your study status and streak, in English or Japanese. Below it are your standing and a monthly study calendar with streaks and XP.
-- **Badges, backup and history** — 10 unlockable badges, JSON backup and restore of stats, decks and milestones, recent duel results, and a friend-request inbox.
+- **Celestial Sanctuary profile** — an open-stage editorial hero with **Astra Mirror** framed in a right-side observatory arch (gazing inward toward your greeting). The sky, dialogue, rotating EN/JA phrase banks, and portraits shift with the time of day — including sleepy deep-night and morning-tea portraits — and Astra reacts when you tap her.
+- **Standing strip & tabbed workspace** — interactive constellation rank tooltips, quick Hiragana and Badges jumps, and four clean tabs (**Overview**, **Mastery**, **Social**, **Account**), alongside a compact slide-out **Settings** drawer featuring an independent **Panel Transparency** toggle (**Clear Glass** / **Frosted Blur**, shared with the Listening Room).
+- **Badges, backup and history** — 10 unlockable badges, JSON backup and restore of stats, decks and milestones (also in the top-right Profile popover), recent duel results, friend-request inbox, and guided-tour replay.
 - **Optional cloud account** — email/password or Google. Your anonymous identity is upgraded without changing your friend code where possible. XP, streaks, mastery, review cards and limits, reading notes and tour progress sync to a private Firebase record, along with most preferences. Password reset works without visiting the Firebase Console.
 - **Offline-friendly** — local browser storage keeps working when you are signed out or offline.
 - **Voices** — use your browser's Japanese voice for free offline playback, or pick one of Astra's fixed Gemini voices. If Gemini is unavailable or out of quota, Astra falls back to the browser voice.
 - **Language** — switch the whole interface between English and Japanese.
+
+<p align="center">
+  <img src="docs/profile.png" alt="Redesigned Celestial Sanctuary Profile with Astra Mirror on the right, rotating Japanese phrase card and constellation rank strip" width="100%" />
+</p>
 
 ### Look and atmosphere
 
@@ -214,6 +239,7 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 - **Astra's own code and content** are covered by the [LICENSE](LICENSE) in this repository (All Rights Reserved — personal use permitted).
 - Astra-chan's artwork was generated with Gemini.
+- Pre-recorded **Listening Room** lesson narration was generated with [ElevenLabs](https://elevenlabs.io) text-to-speech.
 
 ### Third-party data and attribution
 
@@ -325,11 +351,14 @@ Recently shipped:
 - [x] Practice home and setup rebuilt, with friendly duels in the same studio style
 - [x] Open-book Reading Room — 15 stories, bookmarks, timed rereads and saved-word notes
 - [x] Separate app theme and study appearance, plus renamed background scenes
-- [x] Profile redesign with Astra Mirror
+- [x] Profile redesign (*Celestial Sanctuary*) with Astra Mirror, time-of-day portraits, compact settings drawer, and Clear Glass / Frosted Blur toggle
+- [x] Guided Tour remake with waving welcome postcard, smooth spotlight transitions, and stable mobile bottom sheet
+- [x] Listening Room (*Starlight Lyric Stage*) launched with Lesson 1, synced kinetic subtitles, spoiler-safe challenges, and completion screen
 - [x] Scroll-driven Practice entrance with loading readiness and a still fallback
 
 Still open:
 
+- [ ] More Listening Room lessons (and optional custom lesson cover art)
 - [ ] N4 vocabulary expansion
 - [ ] Mobile app version
 - [ ] Independent Japanese-language review of the 60-word *In words* kanji quiz pool
