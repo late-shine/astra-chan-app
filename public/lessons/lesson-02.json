@@ -1,0 +1,429 @@
+{
+ "title": "Lesson 2: Yes or no? · elevenlabs.io",
+ "main": {
+  "file": "lesson-02.mp3",
+  "duration": 264.38,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんにちは, scholar. Welcome back.",
+    "sub": ""
+   },
+   {
+    "start": 3.11,
+    "text": "This is lesson two: asking questions, and saying no.",
+    "sub": ""
+   },
+   {
+    "start": 8.38,
+    "text": "First, a quick memory check.",
+    "sub": ""
+   },
+   {
+    "start": 10.6,
+    "text": "How do you say, “I am a student”?",
+    "sub": ""
+   },
+   {
+    "start": 18.38,
+    "text": "わたしは、学生です。",
+    "sub": "watashi wa gakusei desu · I am a student."
+   },
+   {
+    "start": 22.24,
+    "text": "Lovely. Next one.",
+    "sub": ""
+   },
+   {
+    "start": 24.29,
+    "text": "How do you say, “a teacher of the stars”?",
+    "sub": ""
+   },
+   {
+    "start": 32.53,
+    "text": "星の先生。",
+    "sub": "hoshi no sensei · a teacher of the stars"
+   },
+   {
+    "start": 35.4,
+    "text": "You remembered!",
+    "sub": ""
+   },
+   {
+    "start": 37.22,
+    "text": "Now, Yuki has some questions for me. Just listen. It’s fine to miss a few words.",
+    "sub": ""
+   },
+   {
+    "start": 43.71,
+    "text": "アストラさんは、学生ですか。",
+    "sub": "Asutora-san wa gakusei desu ka · Are you a student, Astra?"
+   },
+   {
+    "start": 46.96,
+    "text": "いいえ、学生じゃないです。",
+    "sub": "iie, gakusei janai desu · No, I’m not a student."
+   },
+   {
+    "start": 50.98,
+    "text": "先生ですか。",
+    "sub": "sensei desu ka · Are you a teacher?"
+   },
+   {
+    "start": 53.07,
+    "text": "はい、先生です。",
+    "sub": "hai, sensei desu · Yes, I’m a teacher."
+   },
+   {
+    "start": 56.28,
+    "text": "ねこの先生ですか。",
+    "sub": "neko no sensei desu ka · Are you a cat teacher?"
+   },
+   {
+    "start": 58.65,
+    "text": "いいえ！ねこの先生じゃないです。星の先生です。",
+    "sub": "iie! neko no sensei janai desu. hoshi no sensei desu · No! Not a cat teacher. A star teacher."
+   },
+   {
+    "start": 65.73,
+    "text": "A cat teacher? Me? Let’s untangle that.",
+    "sub": ""
+   },
+   {
+    "start": 69.94,
+    "text": "はい",
+    "sub": "hai · yes"
+   },
+   {
+    "start": 72.76,
+    "text": "いいえ",
+    "sub": "iie · no"
+   },
+   {
+    "start": 75.66,
+    "text": "ねこ",
+    "sub": "neko · cat"
+   },
+   {
+    "start": 77.78,
+    "text": "さん",
+    "sub": "-san · a polite ending for names. Never for your own."
+   },
+   {
+    "start": 85.05,
+    "text": "Now the magic part.",
+    "sub": ""
+   },
+   {
+    "start": 86.99,
+    "text": "Add the little sound か to the end, and a statement becomes a question.",
+    "sub": ""
+   },
+   {
+    "start": 93.02,
+    "text": "学生です。",
+    "sub": "gakusei desu · I am a student."
+   },
+   {
+    "start": 95.07,
+    "text": "I am a student.",
+    "sub": ""
+   },
+   {
+    "start": 96.76,
+    "text": "学生ですか。",
+    "sub": "gakusei desu ka · Are you a student?"
+   },
+   {
+    "start": 98.28,
+    "text": "Are you a student?",
+    "sub": ""
+   },
+   {
+    "start": 99.87,
+    "text": "The words stay in the same order. Nothing jumps around.",
+    "sub": ""
+   },
+   {
+    "start": 104.55,
+    "text": "Next, saying no.",
+    "sub": ""
+   },
+   {
+    "start": 106.41,
+    "text": "Take away です, and put じゃないです in its place.",
+    "sub": ""
+   },
+   {
+    "start": 110.65,
+    "text": "先生です。",
+    "sub": "sensei desu · I am a teacher."
+   },
+   {
+    "start": 113.64,
+    "text": "先生じゃないです。",
+    "sub": "sensei janai desu · I am not a teacher."
+   },
+   {
+    "start": 118.02,
+    "text": "When you want to sound very polite, you may hear ではありません. It means the same thing.",
+    "sub": ""
+   },
+   {
+    "start": 125.28,
+    "text": "Your voice now. Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 128.82,
+    "text": "学生ですか。",
+    "sub": "gakusei desu ka · Are you a student?"
+   },
+   {
+    "start": 132.29,
+    "text": "はい、学生です。",
+    "sub": "hai, gakusei desu · Yes, I am a student."
+   },
+   {
+    "start": 136.57,
+    "text": "いいえ、学生じゃないです。",
+    "sub": "iie, gakusei janai desu · No, I’m not a student."
+   },
+   {
+    "start": 142.09,
+    "text": "わたしは、ねこじゃないです。",
+    "sub": "watashi wa neko janai desu · I am not a cat."
+   },
+   {
+    "start": 147.63,
+    "text": "Now I’ll ask, and you answer. Start with はい or いいえ, and tell me the truth.",
+    "sub": ""
+   },
+   {
+    "start": 154.37,
+    "text": "学生ですか。",
+    "sub": "gakusei desu ka · Are you a student?"
+   },
+   {
+    "start": 162.81,
+    "text": "先生ですか。",
+    "sub": "sensei desu ka · Are you a teacher?"
+   },
+   {
+    "start": 171.29,
+    "text": "ねこですか。",
+    "sub": "neko desu ka · Are you a cat?"
+   },
+   {
+    "start": 177.69,
+    "text": "I had to check.",
+    "sub": ""
+   },
+   {
+    "start": 181.04,
+    "text": "Challenge time, scholar!",
+    "sub": ""
+   },
+   {
+    "start": 183.35,
+    "text": "Yuki has a friend called ソラ. I want to know all about them.",
+    "sub": ""
+   },
+   {
+    "start": 188.07,
+    "text": "Listen for three things. Is Sora a student or a teacher? In which city?",
+    "sub": ""
+   },
+   {
+    "start": 193.89,
+    "text": "And there is a surprise at the end.",
+    "sub": ""
+   },
+   {
+    "start": 197.8,
+    "text": "ソラさんは、学生ですか。",
+    "sub": "Sora-san wa gakusei desu ka · Is Sora a student?"
+   },
+   {
+    "start": 200.96,
+    "text": "いいえ、学生じゃないです。",
+    "sub": "iie, gakusei janai desu · No, not a student."
+   },
+   {
+    "start": 204.5,
+    "text": "先生ですか。",
+    "sub": "sensei desu ka · A teacher?"
+   },
+   {
+    "start": 206.85,
+    "text": "はい、先生です。",
+    "sub": "hai, sensei desu · Yes, a teacher."
+   },
+   {
+    "start": 209.72,
+    "text": "東京の先生ですか。",
+    "sub": "Tōkyō no sensei desu ka · A teacher in Tokyo?"
+   },
+   {
+    "start": 212.49,
+    "text": "いいえ、東京じゃないです。",
+    "sub": "iie, Tōkyō janai desu · No, not Tokyo."
+   },
+   {
+    "start": 214.63,
+    "text": "京都の先生です。",
+    "sub": "Kyōto no sensei desu · A teacher in Kyoto."
+   },
+   {
+    "start": 217.42,
+    "text": "星の先生ですか。",
+    "sub": "hoshi no sensei desu ka · A star teacher?"
+   },
+   {
+    "start": 220.1,
+    "text": "いいえ。星の先生じゃないです。",
+    "sub": "iie. hoshi no sensei janai desu · No, not a star teacher."
+   },
+   {
+    "start": 223.06,
+    "text": "ソラさんは… ねこです！",
+    "sub": "Sora-san wa… neko desu · Sora is… a cat!"
+   },
+   {
+    "start": 235.21,
+    "text": "And the answer is…",
+    "sub": ""
+   },
+   {
+    "start": 236.94,
+    "text": "Sora is not a student. Sora is a teacher, in Kyoto.",
+    "sub": ""
+   },
+   {
+    "start": 241.96,
+    "text": "And Sora is… a cat!",
+    "sub": ""
+   },
+   {
+    "start": 247.22,
+    "text": "東京じゃないです。京都の先生です。",
+    "sub": "Tōkyō janai desu. Kyōto no sensei desu · Not Tokyo. A teacher in Kyoto."
+   },
+   {
+    "start": 250.57,
+    "text": "First she said no to Tokyo. Then she gave the right city.",
+    "sub": ""
+   },
+   {
+    "start": 255.95,
+    "text": "Today you learned to ask with か, and to say no with じゃないです.",
+    "sub": ""
+   },
+   {
+    "start": 261.29,
+    "text": "You did beautifully, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 263.72,
+    "text": "またね。",
+    "sub": ""
+   }
+  ],
+  "challengeRanges": [
+   [
+    197.55,
+    224.96
+   ]
+  ],
+  "challengePauseAt": 224.96,
+  "answerAt": 234.96
+ },
+ "hint": {
+  "file": "lesson-02-hint.mp3",
+  "duration": 42.44,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "Psst. Here is a little hint.",
+    "sub": ""
+   },
+   {
+    "start": 3.21,
+    "text": "京都 is a city in Japan: Kyoto.",
+    "sub": ""
+   },
+   {
+    "start": 6.51,
+    "text": "じゃないです means something is not true.",
+    "sub": ""
+   },
+   {
+    "start": 10.01,
+    "text": "And listen closely to the very last word.",
+    "sub": ""
+   },
+   {
+    "start": 13.18,
+    "text": "Once more.",
+    "sub": ""
+   },
+   {
+    "start": 15.29,
+    "text": "ソラさんは、学生ですか。",
+    "sub": "Sora-san wa gakusei desu ka · Is Sora a student?"
+   },
+   {
+    "start": 18.45,
+    "text": "いいえ、学生じゃないです。",
+    "sub": "iie, gakusei janai desu · No, not a student."
+   },
+   {
+    "start": 21.98,
+    "text": "先生ですか。",
+    "sub": "sensei desu ka · A teacher?"
+   },
+   {
+    "start": 24.33,
+    "text": "はい、先生です。",
+    "sub": "hai, sensei desu · Yes, a teacher."
+   },
+   {
+    "start": 27.2,
+    "text": "東京の先生ですか。",
+    "sub": "Tōkyō no sensei desu ka · A teacher in Tokyo?"
+   },
+   {
+    "start": 29.98,
+    "text": "いいえ、東京じゃないです。",
+    "sub": "iie, Tōkyō janai desu · No, not Tokyo."
+   },
+   {
+    "start": 32.11,
+    "text": "京都の先生です。",
+    "sub": "Kyōto no sensei desu · A teacher in Kyoto."
+   },
+   {
+    "start": 34.9,
+    "text": "星の先生ですか。",
+    "sub": "hoshi no sensei desu ka · A star teacher?"
+   },
+   {
+    "start": 37.59,
+    "text": "いいえ。星の先生じゃないです。",
+    "sub": "iie. hoshi no sensei janai desu · No, not a star teacher."
+   },
+   {
+    "start": 40.55,
+    "text": "ソラさんは… ねこです！",
+    "sub": "Sora-san wa… neko desu · Sora is… a cat!"
+   }
+  ],
+  "challengeRanges": [
+   [
+    15.04,
+    42.44
+   ]
+  ]
+ }
+}

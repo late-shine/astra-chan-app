@@ -79,6 +79,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can introduce yourself politely in Japanese now — はじめまして, わたしは…です. Replay anytime and let the rhythm settle in.",
     challengePrompt: "What is her name, and what does she do?",
   },
+  {
+    id: "lesson-02",
+    jsonPath: "/lessons/lesson-02.json",
+    title: "Lesson 2: Yes or no?",
+    jpSubtitle: "ですか",
+    description: "Ask polite questions, say what something is not, and find out who Sora really is.",
+    durationSec: 264.38,
+    durationLabel: "4 min",
+    saveKey: "astra_listening_lesson02",
+    completedKey: "astra_listening_done_lesson02",
+    completeMessage:
+      "You can ask with ですか and say no with じゃないです now. Replay anytime and answer Yuki before she does.",
+    challengePrompt: "Is Sora a student or a teacher? In which city? And what is the surprise?",
+  },
 ];
 
 export const PLAYBACK_RATES = [0.75, 0.9, 1] as const;

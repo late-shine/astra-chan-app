@@ -1,0 +1,177 @@
+{
+ "id": "lesson-01",
+ "title": "Lesson 1: Nice to meet you · elevenlabs.io",
+ "sources": {
+  "A": {
+   "file": "ElevenLabs_2026-12-22T22_46_12_Amuro_-__Cute___Mature_pvc_s50_sim75_v4.mp3"
+  },
+  "B": {
+   "file": "ElevenLabs_2026-12-22T22_57_53_Amuro_-__Cute___Mature_pvc_s50_sim75_v4.mp3"
+  },
+  "Y": {
+   "file": "ElevenLabs_2026-12-22T23_02_52_Yuki_pvc_s50_sim75_v4.mp3",
+   "gain_db": 6.2
+  }
+ },
+ "clips": {
+  "01": {
+   "source": "A",
+   "phrases": [0, 4],
+   "silence_after": 1,
+   "captions": [
+    [0, 0, "こんにちは, scholar."],
+    [1, 2, "This is lesson one: introducing yourself."],
+    [3, 3, "By the end, you’ll be able to say who you are, politely, in Japanese."],
+    [4, 4, "First, just listen. You don’t need to catch every word."]
+   ]
+  },
+  "02": {
+   "source": "A",
+   "phrases": [5, 8],
+   "silence_after": 2,
+   "captions": [
+    [5, 5, "はじめまして。", "hajimemashite · Nice to meet you."],
+    [6, 6, "わたしはアストラです。", "watashi wa Asutora desu · I am Astra."],
+    [7, 7, "わたしは星の先生です。", "watashi wa hoshi no sensei desu · I am a teacher of the stars."],
+    [8, 8, "よろしくお願いします。", "yoroshiku onegai shimasu · Please treat me well."]
+   ]
+  },
+  "03": {
+   "source": "A",
+   "phrases": [9, 20],
+   "silence_after": 1,
+   "captions": [
+    [9, 9, "Did that sound like a lot? Don’t worry. We’ll untangle it slowly."],
+    [10, 12, "はじめまして。", "Nice to meet you. You say it the first time you meet someone."],
+    [13, 14, "わたし", "watashi · I, or me"],
+    [15, 16, "ほし", "hoshi · star"],
+    [17, 18, "せんせい", "sensei · teacher"],
+    [19, 20, "よろしくお願いします。", "This ends an introduction: “please treat me well.”"]
+   ]
+  },
+  "04": {
+   "source": "A",
+   "phrases": [21, 34],
+   "silence_after": 1,
+   "captions": [
+    [21, 21, "Now let’s see how the sentence fits together."],
+    [22, 22, "わたしはアストラです。", "watashi wa Asutora desu · I am Astra."],
+    [23, 23, "After わたし comes a tiny word: わ."],
+    [24, 25, "It tells us what we’re talking about. Written “ha” (は), it sounds like “wa” here."],
+    [26, 27, "At the end comes です. It works a bit like “am” or “is”, and keeps things polite."],
+    [28, 29, "One more: ほしのせんせい"],
+    [30, 32, "の joins two nouns, and the first describes the second: a teacher of the stars."],
+    [33, 34, "Now say it with me. I’ll read each line slowly, then leave you room to repeat it."]
+   ]
+  },
+  "05": {
+   "source": "A",
+   "phrases": [35, 35],
+   "silence_after": 1.5,
+   "captions": [
+    [35, 35, "はじめまして。", "hajimemashite · Nice to meet you."]
+   ]
+  },
+  "06": {
+   "source": "A",
+   "phrases": [36, 36],
+   "silence_after": 2,
+   "captions": [
+    [36, 36, "わたしはアストラです。", "watashi wa Asutora desu · I am Astra."]
+   ]
+  },
+  "07": {
+   "source": "A",
+   "phrases": [37, 37],
+   "silence_after": 2.2,
+   "captions": [
+    [37, 37, "わたしは星の先生です。", "watashi wa hoshi no sensei desu · I am a teacher of the stars."]
+   ]
+  },
+  "08": {
+   "source": "A",
+   "phrases": [38, 38],
+   "silence_after": 1.8,
+   "captions": [
+    [38, 38, "よろしくお願いします。", "yoroshiku onegai shimasu · Please treat me well."]
+   ]
+  },
+  "09": {
+   "source": "A",
+   "phrases": [39, 40],
+   "silence_after": 8,
+   "captions": [
+    [39, 40, "Now you. Say わたしは, then your own name, then です."]
+   ]
+  },
+  "10": {
+   "source": "B",
+   "phrases": [0, 5],
+   "silence_after": 1,
+   "captions": [
+    [0, 0, "Challenge time, scholar!"],
+    [1, 1, "Someone new has just walked into our study room."],
+    [2, 4, "Listen carefully. What is her name? And what does she do?"],
+    [5, 5, "I’ll tell you afterwards. No peeking!"]
+   ]
+  },
+  "11": {
+   "source": "Y",
+   "phrases": [0, 3],
+   "silence_after": 10,
+   "captions": [
+    [0, 0, "はじめまして。", "hajimemashite · Nice to meet you."],
+    [1, 1, "わたしはユキです。", "watashi wa Yuki desu · I am Yuki."],
+    [2, 2, "東京の学生です。", "Tōkyō no gakusei desu · A student in Tokyo."],
+    [3, 3, "よろしくお願いします。", "yoroshiku onegai shimasu · Please treat me well."]
+   ]
+  },
+  "12": {
+   "source": "B",
+   "phrases": [11, 18],
+   "silence_after": 1,
+   "captions": [
+    [11, 12, "Psst… here is a little hint."],
+    [13, 14, "とうきょう means Tokyo."],
+    [15, 16, "がくせい means student."],
+    [17, 17, "And do you remember our little friend の?"],
+    [18, 18, "Now listen once more."]
+   ]
+  },
+  "13": {
+   "source": "B",
+   "phrases": [19, 29],
+   "silence_after": 0,
+   "captions": [
+    [19, 19, "And the answer is…"],
+    [20, 20, "Her name is ユキ, and she is a student in Tokyo!"],
+    [21, 21, "とうきょうの、がくせい。Did you notice?"],
+    [22, 22, "She didn’t say わたしは the second time."],
+    [23, 23, "Once it’s clear who you mean, Japanese often leaves it out."],
+    [24, 26, "Today you met わ, です and の."],
+    [27, 28, "Replay this any time. We can take it slow, scholar."],
+    [29, 29, "またね。"]
+   ]
+  }
+ },
+ "main": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "13"
+ ],
+ "hint": [
+  "12",
+  "11"
+ ],
+ "pause_after": "11",
+ "answer_at": "13"
+}

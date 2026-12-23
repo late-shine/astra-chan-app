@@ -312,6 +312,7 @@ export default function ListeningRoomScreen({
       }
 
       setActiveEntry(entry);
+      setLesson(null); // a failed load must not leave the last lesson's audio under this title
       setLoadPct(0);
       setLoadError(false);
       abortRef.current?.abort();

@@ -1,0 +1,880 @@
+{
+ "id": "lesson-02",
+ "title": "Lesson 2: Yes or no? · elevenlabs.io",
+ "sources": {
+  "A": {
+   "file": "ElevenLabs_2026-12-23T02_43_22_Amuro_-__Cute___Mature_pvc_s50_sim75_v4.mp3"
+  },
+  "B": {
+   "file": "ElevenLabs_2026-12-23T02_47_57_Amuro_-__Cute___Mature_pvc_s50_sim75_v4.mp3"
+  },
+  "Y": {
+   "file": "ElevenLabs_2026-12-23T02_51_13_Yuki_pvc_s50_sim75_v4.mp3",
+   "gain_db": 6.2
+  },
+  "F": {
+   "file": "ElevenLabs_2026-12-23T03_12_19_Amuro_-__Cute___Mature_pvc_s50_sim75_v4.mp3"
+  }
+ },
+ "clips": {
+  "intro": {
+   "source": "A",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "こんにちは, scholar. Welcome back."
+    ],
+    [
+     1,
+     2,
+     "This is lesson two: asking questions, and saying no."
+    ]
+   ]
+  },
+  "recall1q": {
+   "source": "A",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     3,
+     3,
+     "First, a quick memory check."
+    ],
+    [
+     4,
+     4,
+     "How do you say, “I am a student”?"
+    ]
+   ]
+  },
+  "recall1a": {
+   "source": "A",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     6,
+     "わたしは、学生です。",
+     "watashi wa gakusei desu · I am a student."
+    ]
+   ]
+  },
+  "recall2q": {
+   "source": "A",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     7,
+     7,
+     "Lovely. Next one."
+    ],
+    [
+     8,
+     8,
+     "How do you say, “a teacher of the stars”?"
+    ]
+   ]
+  },
+  "recall2a": {
+   "source": "A",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     9,
+     "星の先生。",
+     "hoshi no sensei · a teacher of the stars"
+    ]
+   ]
+  },
+  "setup": {
+   "source": "A",
+   "phrases": [
+    10,
+    11
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     10,
+     10,
+     "You remembered!"
+    ],
+    [
+     11,
+     11,
+     "Now, Yuki has some questions for me. Just listen. It’s fine to miss a few words."
+    ]
+   ]
+  },
+  "y1": {
+   "source": "Y",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     0,
+     0,
+     "アストラさんは、学生ですか。",
+     "Asutora-san wa gakusei desu ka · Are you a student, Astra?"
+    ]
+   ]
+  },
+  "a1": {
+   "source": "A",
+   "phrases": [
+    12,
+    13
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     12,
+     13,
+     "いいえ、学生じゃないです。",
+     "iie, gakusei janai desu · No, I’m not a student."
+    ]
+   ]
+  },
+  "y2": {
+   "source": "Y",
+   "phrases": [
+    1,
+    1
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     1,
+     1,
+     "先生ですか。",
+     "sensei desu ka · Are you a teacher?"
+    ]
+   ]
+  },
+  "a2": {
+   "source": "A",
+   "phrases": [
+    14,
+    15
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     14,
+     15,
+     "はい、先生です。",
+     "hai, sensei desu · Yes, I’m a teacher."
+    ]
+   ]
+  },
+  "y3": {
+   "source": "Y",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     2,
+     2,
+     "ねこの先生ですか。",
+     "neko no sensei desu ka · Are you a cat teacher?"
+    ]
+   ]
+  },
+  "a3": {
+   "source": "A",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     16,
+     16,
+     "いいえ！ねこの先生じゃないです。星の先生です。",
+     "iie! neko no sensei janai desu. hoshi no sensei desu · No! Not a cat teacher. A star teacher."
+    ]
+   ]
+  },
+  "words": {
+   "source": "A",
+   "phrases": [
+    17,
+    27
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     17,
+     19,
+     "A cat teacher? Me? Let’s untangle that."
+    ],
+    [
+     20,
+     21,
+     "はい",
+     "hai · yes"
+    ],
+    [
+     22,
+     23,
+     "いいえ",
+     "iie · no"
+    ],
+    [
+     24,
+     25,
+     "ねこ",
+     "neko · cat"
+    ],
+    [
+     26,
+     27,
+     "さん",
+     "-san · a polite ending for names. Never for your own."
+    ]
+   ]
+  },
+  "ka": {
+   "source": "F",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Now the magic part."
+    ],
+    [
+     1,
+     1,
+     "Add the little sound か to the end, and a statement becomes a question."
+    ]
+   ]
+  },
+  "ka1": {
+   "source": "A",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 0.5,
+   "captions": [
+    [
+     6,
+     6,
+     "学生です。",
+     "gakusei desu · I am a student."
+    ]
+   ]
+  },
+  "ka2": {
+   "source": "A",
+   "phrases": [
+    30,
+    33
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     30,
+     30,
+     "I am a student."
+    ],
+    [
+     31,
+     31,
+     "学生ですか。",
+     "gakusei desu ka · Are you a student?"
+    ],
+    [
+     32,
+     32,
+     "Are you a student?"
+    ],
+    [
+     33,
+     33,
+     "The words stay in the same order. Nothing jumps around."
+    ]
+   ]
+  },
+  "no": {
+   "source": "A",
+   "phrases": [
+    34,
+    39
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     34,
+     34,
+     "Next, saying no."
+    ],
+    [
+     35,
+     35,
+     "Take away です, and put じゃないです in its place."
+    ],
+    [
+     36,
+     37,
+     "先生です。",
+     "sensei desu · I am a teacher."
+    ],
+    [
+     38,
+     39,
+     "先生じゃないです。",
+     "sensei janai desu · I am not a teacher."
+    ]
+   ]
+  },
+  "rep": {
+   "source": "A",
+   "phrases": [
+    42,
+    42
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     42,
+     42,
+     "Your voice now. Repeat after me."
+    ]
+   ]
+  },
+  "r1": {
+   "source": "A",
+   "phrases": [
+    43,
+    43
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     43,
+     43,
+     "学生ですか。",
+     "gakusei desu ka · Are you a student?"
+    ]
+   ]
+  },
+  "r2": {
+   "source": "A",
+   "phrases": [
+    44,
+    45
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     44,
+     45,
+     "はい、学生です。",
+     "hai, gakusei desu · Yes, I am a student."
+    ]
+   ]
+  },
+  "r3": {
+   "source": "A",
+   "phrases": [
+    46,
+    47
+   ],
+   "silence_after": 2.8,
+   "captions": [
+    [
+     46,
+     47,
+     "いいえ、学生じゃないです。",
+     "iie, gakusei janai desu · No, I’m not a student."
+    ]
+   ]
+  },
+  "r4": {
+   "source": "A",
+   "phrases": [
+    48,
+    48
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     48,
+     48,
+     "わたしは、ねこじゃないです。",
+     "watashi wa neko janai desu · I am not a cat."
+    ]
+   ]
+  },
+  "turn": {
+   "source": "A",
+   "phrases": [
+    49,
+    49
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     49,
+     49,
+     "Now I’ll ask, and you answer. Start with はい or いいえ, and tell me the truth."
+    ]
+   ]
+  },
+  "t1": {
+   "source": "A",
+   "phrases": [
+    50,
+    50
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     50,
+     50,
+     "学生ですか。",
+     "gakusei desu ka · Are you a student?"
+    ]
+   ]
+  },
+  "t2": {
+   "source": "A",
+   "phrases": [
+    51,
+    51
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     51,
+     51,
+     "先生ですか。",
+     "sensei desu ka · Are you a teacher?"
+    ]
+   ]
+  },
+  "t3": {
+   "source": "A",
+   "phrases": [
+    52,
+    52
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     52,
+     52,
+     "ねこですか。",
+     "neko desu ka · Are you a cat?"
+    ]
+   ]
+  },
+  "check": {
+   "source": "A",
+   "phrases": [
+    53,
+    53
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     53,
+     53,
+     "I had to check."
+    ]
+   ]
+  },
+  "chal": {
+   "source": "B",
+   "phrases": [
+    0,
+    6
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     0,
+     "Challenge time, scholar!"
+    ],
+    [
+     1,
+     2,
+     "Yuki has a friend called ソラ. I want to know all about them."
+    ],
+    [
+     3,
+     5,
+     "Listen for three things. Is Sora a student or a teacher? In which city?"
+    ],
+    [
+     6,
+     6,
+     "And there is a surprise at the end."
+    ]
+   ]
+  },
+  "q1": {
+   "source": "B",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     7,
+     "ソラさんは、学生ですか。",
+     "Sora-san wa gakusei desu ka · Is Sora a student?"
+    ]
+   ]
+  },
+  "s1": {
+   "source": "Y",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     3,
+     3,
+     "いいえ、学生じゃないです。",
+     "iie, gakusei janai desu · No, not a student."
+    ]
+   ]
+  },
+  "q2": {
+   "source": "B",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     8,
+     8,
+     "先生ですか。",
+     "sensei desu ka · A teacher?"
+    ]
+   ]
+  },
+  "s2": {
+   "source": "Y",
+   "phrases": [
+    4,
+    4
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     4,
+     4,
+     "はい、先生です。",
+     "hai, sensei desu · Yes, a teacher."
+    ]
+   ]
+  },
+  "q3": {
+   "source": "B",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     9,
+     9,
+     "東京の先生ですか。",
+     "Tōkyō no sensei desu ka · A teacher in Tokyo?"
+    ]
+   ]
+  },
+  "s3": {
+   "source": "Y",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     5,
+     5,
+     "いいえ、東京じゃないです。",
+     "iie, Tōkyō janai desu · No, not Tokyo."
+    ],
+    [
+     6,
+     6,
+     "京都の先生です。",
+     "Kyōto no sensei desu · A teacher in Kyoto."
+    ]
+   ]
+  },
+  "q4": {
+   "source": "B",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     10,
+     10,
+     "星の先生ですか。",
+     "hoshi no sensei desu ka · A star teacher?"
+    ]
+   ]
+  },
+  "s4": {
+   "source": "Y",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     7,
+     7,
+     "いいえ。星の先生じゃないです。",
+     "iie. hoshi no sensei janai desu · No, not a star teacher."
+    ],
+    [
+     8,
+     8,
+     "ソラさんは… ねこです！",
+     "Sora-san wa… neko desu · Sora is… a cat!"
+    ]
+   ]
+  },
+  "hint": {
+   "source": "B",
+   "phrases": [
+    11,
+    16
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     11,
+     12,
+     "Psst. Here is a little hint."
+    ],
+    [
+     13,
+     13,
+     "京都 is a city in Japan: Kyoto."
+    ],
+    [
+     14,
+     14,
+     "じゃないです means something is not true."
+    ],
+    [
+     15,
+     15,
+     "And listen closely to the very last word."
+    ],
+    [
+     16,
+     16,
+     "Once more."
+    ]
+   ],
+   "remove": [
+    [
+     31.47,
+     31.87
+    ]
+   ]
+  },
+  "ans": {
+   "source": "B",
+   "phrases": [
+    17,
+    20
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     17,
+     17,
+     "And the answer is…"
+    ],
+    [
+     18,
+     19,
+     "Sora is not a student. Sora is a teacher, in Kyoto."
+    ],
+    [
+     20,
+     20,
+     "And Sora is… a cat!"
+    ]
+   ]
+  },
+  "why": {
+   "source": "B",
+   "phrases": [
+    21,
+    24
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     22,
+     "東京じゃないです。京都の先生です。",
+     "Tōkyō janai desu. Kyōto no sensei desu · Not Tokyo. A teacher in Kyoto."
+    ],
+    [
+     23,
+     24,
+     "First she said no to Tokyo. Then she gave the right city."
+    ]
+   ]
+  },
+  "bye": {
+   "source": "B",
+   "phrases": [
+    25,
+    28
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     25,
+     26,
+     "Today you learned to ask with か, and to say no with じゃないです."
+    ],
+    [
+     27,
+     27,
+     "You did beautifully, scholar."
+    ],
+    [
+     28,
+     28,
+     "またね。"
+    ]
+   ]
+  },
+  "no2": {
+   "source": "F",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     2,
+     3,
+     "When you want to sound very polite, you may hear ではありません. It means the same thing."
+    ]
+   ]
+  }
+ },
+ "main": [
+  "intro",
+  "recall1q",
+  "recall1a",
+  "recall2q",
+  "recall2a",
+  "setup",
+  "y1",
+  "a1",
+  "y2",
+  "a2",
+  "y3",
+  "a3",
+  "words",
+  "ka",
+  "ka1",
+  "ka2",
+  "no",
+  "no2",
+  "rep",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "turn",
+  "t1",
+  "t2",
+  "t3",
+  "check",
+  "chal",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4",
+  "ans",
+  "why",
+  "bye"
+ ],
+ "hint": [
+  "hint",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4"
+ ],
+ "challenge": [
+  "q1",
+  "s4"
+ ],
+ "pause_after": "s4",
+ "answer_at": "ans"
+}
