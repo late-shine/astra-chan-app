@@ -17,9 +17,10 @@ for(const theme of THEME_IDS){
   writePreferencesEnvelope({values:{theme},updatedAt:100});
   check(readPreferencesEnvelope()?.values.theme===theme,`${theme} backup envelope`);
   check(sanitizePreferenceValues({theme}).theme===theme,`${theme} valid`);
-  const resolved=resolvePreferences({local:{values:{theme:'dark'},updatedAt:1},cloud:{values:{theme},updatedAt:2},snapshot:DEFAULT_PREFERENCES,now:3});
+  const resolved=resolvePreferences({local:{values:{theme:'dark-cosmic'},updatedAt:1},cloud:{values:{theme},updatedAt:2},snapshot:DEFAULT_PREFERENCES,now:3});
   check(resolved.apply?.theme===theme,`${theme} account sync`);
 }
+check(sanitizePreferenceValues({theme:'dark'}).theme==='dark-cosmic','retired Classic Dark migrates to Cosmic Witch');
 check(sanitizePreferenceValues({theme:'unknown'}).theme===undefined,'unknown theme rejected');
 check(studyTheme('unknown')==='rainy-atelier','unknown room fallback');
 check(studyTheme('dark-maple')==='rainy-atelier','legacy room fallback');

@@ -93,6 +93,16 @@ import MascotCompanion from "./components/MascotCompanion";
 import AtmosphereCanvas from "./components/AtmosphereCanvas";
 import SoundAtmosphereDock, { MUSIC_TRACKS, type DockPanelId, type MusicTrackId } from "./components/SoundAtmosphereDock";
 import GuideTour from "./components/GuideTour";
+import ReleaseNudge from "./components/ReleaseNudge";
+import {
+  ACTIVE_RELEASE_NUDGE,
+  createDismissedState,
+  createSnoozedState,
+  readNudgeState,
+  shouldShowReleaseNudge,
+  writeNudgeState,
+  type ReleaseNudgeState,
+} from "./components/announcements/releaseNudge";
 import { useMouseParallax } from "./hooks/useMouseParallax";
 import ReferenceCharts, { type ChartsTabId } from "./components/ReferenceCharts";
 import InteractiveWorkbench, { type SandboxMode } from "./components/InteractiveWorkbench";
@@ -1669,6 +1679,64 @@ export default function App() {
     !showProfilePanel &&
     (tourReplay || (tourDecided && tourPending));
 
+  // ── Gentle release nudge (Listening Room announcement) ───────────────────────
+  // Presentational postcard in ReleaseNudge.tsx; App.tsx owns gating and localStorage writes.
+  const [nudgeState, setNudgeState] = useState<ReleaseNudgeState | null>(() =>
+    readNudgeState(ACTIVE_RELEASE_NUDGE.id)
+  );
+  const [nudgeWaitForNextVisit, setNudgeWaitForNextVisit] = useState(false);
+
+  useEffect(() => {
+    if (tourVisible) {
+      setNudgeWaitForNextVisit(true);
+    } else if (currentScreen !== "menu" || !showStudyRoom) {
+      setNudgeWaitForNextVisit(false);
+    }
+  }, [tourVisible, currentScreen, showStudyRoom]);
+
+  const dismissReleaseNudge = useCallback(() => {
+    const dismissed = createDismissedState();
+    writeNudgeState(ACTIVE_RELEASE_NUDGE.id, dismissed);
+    setNudgeState(dismissed);
+  }, []);
+
+  const snoozeReleaseNudge = useCallback(() => {
+    const snoozed = createSnoozedState(Date.now(), ACTIVE_RELEASE_NUDGE.snoozeMs);
+    writeNudgeState(ACTIVE_RELEASE_NUDGE.id, snoozed);
+    setNudgeState(snoozed);
+  }, []);
+
+  const openReleaseNudgeTarget = useCallback(() => {
+    dismissReleaseNudge();
+    setShowProfilePanel(false);
+    setDockPanel(null);
+    setCurrentScreen(ACTIVE_RELEASE_NUDGE.action);
+  }, [dismissReleaseNudge]);
+
+  // If the learner discovers the target room on their own, retire the nudge quietly.
+  useEffect(() => {
+    if (currentScreen === ACTIVE_RELEASE_NUDGE.action && nudgeState?.status !== "dismissed") {
+      dismissReleaseNudge();
+    }
+  }, [currentScreen, nudgeState, dismissReleaseNudge]);
+
+  const releaseNudgeEnabled = shouldShowReleaseNudge({
+    hydrated: statsHydrated && cloudStatsHydrated,
+    tourDecided,
+    tourPending,
+    tourReplay,
+    tourVisible,
+    nudgeWaitForNextVisit,
+    currentScreen,
+    showStudyRoom,
+    entrancePhase,
+    dockPanel,
+    showProfilePanel,
+    isTransitioning,
+    state: nudgeState,
+    now: Date.now(),
+  });
+
   const normalizeImportedStats = (input: any): StudentStats | null => {
     const imported = input?.stats ?? input;
     if (!imported || typeof imported !== "object" || Array.isArray(imported)) return null;
@@ -3219,6 +3287,15 @@ export default function App() {
         />
       </React.Fragment>
 
+      <ReleaseNudge
+        config={ACTIVE_RELEASE_NUDGE}
+        enabled={releaseNudgeEnabled}
+        bgIntensity={bgIntensity}
+        onPrimary={openReleaseNudgeTarget}
+        onSnooze={snoozeReleaseNudge}
+        onDismiss={dismissReleaseNudge}
+      />
+
       {/* Global Toast Notification (Polish C3: the container is a persistent polite live region,
           so a toast that appears inside it is announced; the toast itself is unchanged) */}
       <div role="status" aria-live="polite" aria-atomic="true">
@@ -3826,7 +3903,12 @@ export default function App() {
 
           {/* ================= SCREEN: GRAMMAR DOJO ================= */}
           {currentScreen === "grammar-dojo" && (
-            <GrammarDojo onBack={() => setCurrentScreen("menu")} onAwardXP={(xp) => awardXPAndIncrementAttempt(true, xp)} speakJapanese={speakJapanese} />
+            <GrammarDojo
+              bgIntensity={bgIntensity}
+              onBack={() => setCurrentScreen("menu")}
+              onAwardXP={(xp) => awardXPAndIncrementAttempt(true, xp)}
+              speakJapanese={speakJapanese}
+            />
           )}
 
           {currentScreen === "listening-room" && (

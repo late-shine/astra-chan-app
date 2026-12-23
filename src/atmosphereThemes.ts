@@ -30,18 +30,6 @@ export const THEME_PARTICLE_PALETTES: Record<ThemeId, ThemeParticlePalette> = {
     rainHighlight: "rgba(232, 185, 138, 0.24)",
     runes: ["#E8B98A", "#F5F0E8", "#F0967A", "#C8BFB4", "#DDD5C8"],
   },
-  dark: {
-    id: "dark",
-    snow: ["#EEF2FF", "#D8DCF0", "#C9B8FF", "#FFFFFF"],
-    snowGlow: "rgba(201, 184, 255, 0.38)",
-    petalStyle: "sakura",
-    petals: ["#E2DBFF", "#F2CBE4", "#D3C8FA", "#FCE7F3", "#C9B8FF"],
-    sparkles: ["#F4F2FF", "#C9B8FF", "#A7B4E8", "#FFF7D6", "#E2E8F0"],
-    rainPrimary: "rgba(180, 194, 238, 0.34)",
-    rainSecondary: "rgba(148, 163, 184, 0.18)",
-    rainHighlight: "rgba(201, 184, 255, 0.26)",
-    runes: ["#C9B8FF", "#A788FF", "#E2E8F0", "#94A3B8", "#DF9BFF"],
-  },
   "dark-cosmic": {
     id: "dark-cosmic",
     snow: ["#F3EEFF", "#DFD4FF", "#EBD6FF", "#FFFFFF"],

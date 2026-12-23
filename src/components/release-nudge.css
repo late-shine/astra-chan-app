@@ -1,0 +1,428 @@
+/* Gentle Release Nudge — Direction A: Anchored Bottom-Left Postcard + Mobile Bottom Sheet.
+   Uses the exact shared glass recipe from Profile (Celestial Sanctuary) & Listening Room (Starlight Lyric Stage):
+   - Clear Glass: 42% card surface / 44%→34% hero gradient, zero backdrop-filter.
+   - Frosted Blur: 58% card surface / 66%→52% hero gradient + blur(12px) saturate(128%) on resting panel only.
+   Colors derive strictly from --color-natural-* CSS variables so all 5 app themes stay cohesive. */
+
+.rn-root {
+  --rn-display: "Cormorant Garamond", var(--font-serif), Georgia, serif;
+  --rn-ink: var(--color-natural-forest);
+  --rn-body: color-mix(in oklab, var(--color-natural-charcoal) 88%, transparent);
+  --rn-soft: color-mix(in oklab, var(--color-natural-charcoal) 64%, transparent);
+  --rn-gold: var(--color-natural-clay);
+  --rn-glow: color-mix(in oklab, var(--color-natural-clay) 55%, var(--color-natural-forest));
+  --rn-surface: color-mix(in oklab, var(--color-natural-card) 42%, transparent);
+  --rn-hero-border: color-mix(in oklab, var(--rn-gold) 22%, rgb(255 255 255 / 0.14));
+  --rn-btn-bg: var(--color-natural-forest);
+  --rn-btn-fg: var(--color-natural-bg);
+
+  position: fixed;
+  z-index: 34; /* Above dock launchers (30), below GuideTour (35), modals (40) and toasts/invites (50). */
+  left: max(20px, env(safe-area-inset-left, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: min(348px, calc(100vw - 140px));
+  pointer-events: none;
+  contain: layout style;
+}
+
+.rn-root[data-glass="frosted"] {
+  --rn-surface: color-mix(in oklab, var(--color-natural-card) 58%, transparent);
+}
+
+.rn-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid var(--rn-hero-border);
+  background:
+    radial-gradient(62% 110% at 88% 58%, color-mix(in oklab, var(--rn-glow) 25%, transparent), transparent 68%),
+    radial-gradient(50% 80% at 10% 10%, color-mix(in oklab, var(--rn-gold) 9%, transparent), transparent 72%),
+    linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-natural-card) 44%, transparent),
+      color-mix(in oklab, var(--color-natural-bg) 34%, transparent)
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 26px 64px -26px rgb(0 0 0 / 0.78),
+    0 6px 20px -10px rgb(0 0 0 / 0.48);
+  color: var(--rn-body);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.rn-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.rn-root[data-glass="frosted"] .rn-card {
+  background:
+    radial-gradient(62% 110% at 88% 58%, color-mix(in oklab, var(--rn-glow) 28%, transparent), transparent 68%),
+    radial-gradient(50% 80% at 10% 10%, color-mix(in oklab, var(--rn-gold) 10%, transparent), transparent 72%),
+    linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-natural-card) 66%, transparent),
+      color-mix(in oklab, var(--color-natural-bg) 52%, transparent)
+    );
+  backdrop-filter: blur(12px) saturate(128%);
+  -webkit-backdrop-filter: blur(12px) saturate(128%);
+}
+
+/* Subtle GPU-composited breathing glow halo on medium/high FX only. */
+.rn-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--rn-gold) 38%, transparent),
+    0 0 28px -8px color-mix(in oklab, var(--rn-glow) 42%, transparent);
+}
+
+.rn-root[data-fx="medium"] .rn-card.is-visible .rn-card-glow {
+  opacity: 0.45;
+}
+
+.rn-root[data-fx="high"] .rn-card.is-visible .rn-card-glow {
+  animation: rn-glow-breathe 4.4s ease-in-out infinite;
+}
+
+@keyframes rn-glow-breathe {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Signature 2.1s diagonal foil sheen at high FX (fine pointer hover only). */
+.rn-root[data-fx="high"] .rn-card::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgb(255 255 255 / 0.04) 44%,
+    rgb(255 255 255 / 0.11) 50%,
+    rgb(255 255 255 / 0.04) 56%,
+    transparent 66%
+  );
+  transform: translate3d(-68%, 0, 0);
+  transition: transform 2.1s cubic-bezier(0.35, 0, 0.25, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rn-root[data-fx="high"] .rn-card:hover::after {
+    transform: translate3d(68%, 0, 0);
+  }
+}
+
+/* ───────────────────── Banner Media ───────────────────── */
+
+.rn-media {
+  position: relative;
+  width: 100%;
+  height: 132px;
+  overflow: hidden;
+  border-radius: 25px 25px 0 0;
+  background: color-mix(in oklab, var(--color-natural-bg) 82%, black);
+}
+
+.rn-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  opacity: 0.94;
+}
+
+.rn-media-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(10 8 15 / 0.26) 0%, transparent 32%),
+    linear-gradient(
+      180deg,
+      transparent 40%,
+      color-mix(in oklab, var(--color-natural-bg) 52%, transparent) 84%,
+      color-mix(in oklab, var(--color-natural-bg) 74%, transparent) 100%
+    );
+}
+
+/* Quiet floating audio shimmer badge in the corner of the preview */
+.rn-media-chip {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(14 11 20 / 0.56);
+  color: color-mix(in oklab, var(--color-natural-charcoal) 94%, white);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.rn-media-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--rn-gold);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--rn-gold) 75%, transparent);
+}
+
+/* Calm faint close button with generous invisible hit area */
+.rn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(14 11 20 / 0.44);
+  color: rgb(255 255 255 / 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 180ms ease, color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.rn-close::after {
+  content: "";
+  position: absolute;
+  inset: -7px; /* Expands touch target to 44x44px */
+}
+
+.rn-close:hover {
+  color: rgb(255 255 255 / 0.96);
+  background: rgb(14 11 20 / 0.68);
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.rn-close:focus-visible,
+.rn-btn-primary:focus-visible,
+.rn-btn-snooze:focus-visible {
+  outline: 2px solid var(--rn-gold);
+  outline-offset: 2px;
+}
+
+/* ───────────────────── Body & Actions ───────────────────── */
+
+.rn-body {
+  position: relative;
+  z-index: 1;
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rn-gold);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
+}
+
+.rn-title {
+  margin: 0;
+  font-family: var(--rn-display);
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--rn-ink);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.42);
+}
+
+.rn-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--rn-body);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.48);
+}
+
+.rn-actions {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rn-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in oklab, var(--rn-btn-bg) 80%, white 20%);
+  background: var(--rn-btn-bg);
+  color: var(--rn-btn-fg);
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.65);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rn-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.rn-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.rn-btn-snooze {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rn-soft);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.rn-btn-snooze:hover {
+  color: var(--rn-ink);
+  background: color-mix(in oklab, var(--rn-ink) 8%, transparent);
+}
+
+/* Fallback layout if an announcement omits imageSrc */
+.rn-body--no-media {
+  padding-top: 20px;
+  padding-right: 48px;
+}
+
+/* ───────────────────── Mobile Bottom Sheet (<= 640px) ───────────────────── */
+
+@media (max-width: 640px) {
+  .rn-root {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    /* Clears bottom-right Music & Atmosphere dock launcher (12px + 44px + 14px breathing room). */
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .rn-card {
+    max-height: calc(100svh - 110px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  .rn-media {
+    height: 116px;
+    border-radius: 23px 23px 0 0;
+  }
+
+  .rn-body {
+    padding: 15px 18px 16px;
+    gap: 8px;
+  }
+
+  .rn-title {
+    font-size: 1.42rem;
+  }
+
+  .rn-actions {
+    margin-top: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .rn-btn-primary {
+    min-height: 44px;
+    width: 100%;
+    font-size: 0.875rem;
+  }
+
+  .rn-btn-snooze {
+    min-height: 42px;
+    width: 100%;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Very short viewports (e.g. mobile landscape) keep the sheet airy and never clipped */
+@media (max-height: 520px) {
+  .rn-media {
+    height: 82px;
+  }
+  .rn-body {
+    padding: 12px 16px 14px;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-card {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+  .rn-card.is-visible {
+    transform: none;
+  }
+  .rn-root[data-fx="high"] .rn-card.is-visible .rn-card-glow {
+    animation: none;
+    opacity: 0.45;
+  }
+  .rn-root[data-fx="high"] .rn-card::after {
+    display: none;
+  }
+  .rn-btn-primary:active {
+    transform: none;
+  }
+}

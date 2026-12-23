@@ -80,7 +80,6 @@ body {
 }
 
 /* Cosmic Witch Dark Mode Theme Variables */
-[data-theme="dark"],
 [data-theme="dark-cosmic"] {
   --color-natural-bg: #120E1B;
   --color-natural-card: #1D1829;
@@ -210,7 +209,6 @@ input, select, textarea, button {
   --glass-inner-glow: rgba(255, 255, 255, 0.06);
 }
 
-[data-theme="dark"],
 [data-theme="dark-cosmic"] {
   --glass-tint: rgba(29, 24, 41, 0.55);
   --glass-tint-strong: rgba(29, 24, 41, 0.7);

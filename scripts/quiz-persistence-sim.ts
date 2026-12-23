@@ -32,7 +32,7 @@ const stats = (): StudentStats => ({
   masteredChars: ['あ'], characterProgress: { 日: { total: 1, correct: 1 } }, vocabularyProgress: { 猫: true },
   favoriteCategory: 'basic', srsCards: { 'kanji:日': { level: 2, nextReview: T0 + 100, itemKey: '日', type: 'kanji' } },
   srsSettings: { dailyReviewCap: 25, dailyNewCap: 3, updatedAt: T0 - 100 }, survivalBestScore: 4, srsReviewedTotal: 3,
-  preferences: { updatedAt: T0, values: { theme: 'dark', quizAutoNext: false, quizLength: 20 } },
+  preferences: { updatedAt: T0, values: { theme: 'dark-cosmic', quizAutoNext: false, quizLength: 20 } },
   tips: { seen: { desk: true } },
 });
 let passed = 0;

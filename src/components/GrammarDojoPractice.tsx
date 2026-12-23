@@ -1,21 +1,23 @@
 // src/components/GrammarDojoPractice.tsx
 // ─────────────────────────────────────────────────────────────────────────────
-// Dedicated Grammar Dojo Practice Arena (Phase 5)
-// Supports chapter/studied scope filtering, Fill-in-the-Blank Cloze, and
-// Tap-to-Arrange Sentence Word-Order Tiles with independent Show Romaji & Hint.
+// Grammar Dojo Practice Stage — Calm centered glass stage matching
+// "Ink & Starlight Folio" & "Starlight Lyric Stage".
+// Supports chapter / studied / weak / single-pattern scopes, Cloze & Sentence
+// Tiles, keyboard shortcuts (1-4, H, R, Enter), post-submit role underlines,
+// and a missed-pattern review list with one-tap retry.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  Volume2,
+  ArrowRight,
+  BookOpen,
+  Check,
   Lightbulb,
   RotateCcw,
-  Check,
-  BookOpen,
-  ArrowRight,
+  Sparkles,
+  Volume2,
 } from "lucide-react";
-import companionImg from "../assets/images/astra-companion.webp";
 import {
   GRAMMAR_CHAPTERS,
   type PracticeFormatId,
@@ -27,20 +29,43 @@ import {
   resolvePracticeScopePatterns,
   type PracticeClozeQuestion,
   type PracticeQuestion,
-  type PracticeTileQuestion,
   type ShuffledTileInstance,
 } from "../grammar/grammarCurriculum";
+
+const ASTRA_CELEBRATE = "/assets/quiz/atelier/astra-celebrate-420.webp";
 
 export interface GrammarDojoPracticeProps {
   initialScope: PracticeScopeId;
   initialPatternId?: string | null;
+  initialPatternIds?: readonly string[] | null;
   studiedIds: ReadonlySet<string>;
+  weakIds?: ReadonlySet<string>;
+  showKana: boolean;
   showRomaji: boolean;
   speakJapanese: (phrase: string) => void;
   onAwardXP: (amount: number) => void;
   onMarkPatternStudied: (patternId: string) => void;
+  onRecordAttempt?: (patternId: string, isCorrect: boolean) => void;
   onInspectPattern: (patternId: string) => void;
   onExitToStudy: () => void;
+}
+
+interface MissedEntry {
+  questionId: string;
+  patternId: string;
+  patternLabel: string;
+  english: string;
+  solvedSentence: string;
+}
+
+function getSolvedSentence(q: PracticeQuestion): string {
+  return q.kind === "cloze" ? q.sentence.replace("＿＿＿", q.blank) : q.japanese;
+}
+
+function getSolvedRomaji(q: PracticeQuestion): string {
+  return q.kind === "cloze"
+    ? q.sentenceRomaji.replace("___", q.choiceRomaji[q.blank] ?? q.blank)
+    : q.romaji;
 }
 
 function ClozeSentenceDisplay({
@@ -61,16 +86,12 @@ function ClozeSentenceDisplay({
       : null;
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="font-serif text-xl sm:text-3xl leading-relaxed tracking-wide text-natural-charcoal select-text">
+    <div style={{ position: "relative", zIndex: 2 }} className="flex flex-col gap-2">
+      <p className="gd-cloze-sentence select-text">
         {parts[0]}
         <span
-          className={`inline-flex items-center justify-center min-w-[3.5rem] sm:min-w-[4.25rem] px-2.5 sm:px-3.5 py-0.5 mx-1 sm:mx-1.5 rounded-xl border-2 text-center font-bold align-middle transition-colors duration-200 ${
-            answeredChoice === null
-              ? "border-dashed border-natural-charcoal/35 bg-natural-bg/60 text-transparent min-h-[2.5rem]"
-              : isCorrect
-              ? "border-natural-forest bg-natural-forest/15 text-natural-forest"
-              : "border-natural-terracotta bg-natural-terracotta/15 text-natural-terracotta"
+          className={`gd-cloze-blank${
+            answeredChoice === null ? "" : isCorrect ? " is-correct" : " is-wrong"
           }`}
         >
           {answeredChoice ?? "　　"}
@@ -79,17 +100,17 @@ function ClozeSentenceDisplay({
       </p>
 
       {showRomaji && (
-        <p className="font-mono text-xs sm:text-sm text-natural-charcoal/65 tracking-wide select-text">
+        <p className="gd-ex-romaji select-text">
           {romajiParts[0]}
           {answeredRomaji === null ? (
-            <span className="inline-block min-w-[2.5rem] mx-1 border-b border-dashed border-natural-charcoal/40 text-center text-natural-charcoal/45">
-              ___
-            </span>
+            <span style={{ opacity: 0.65, paddingInline: 4 }}>___</span>
           ) : (
             <span
-              className={`font-bold px-1 rounded ${
-                isCorrect ? "text-natural-forest" : "text-natural-terracotta"
-              }`}
+              style={{
+                fontWeight: 700,
+                paddingInline: 4,
+                color: isCorrect ? "var(--gd-ink)" : "var(--gd-err)",
+              }}
             >
               {answeredRomaji}
             </span>
@@ -104,11 +125,15 @@ function ClozeSentenceDisplay({
 export default function GrammarDojoPractice({
   initialScope,
   initialPatternId = null,
+  initialPatternIds = null,
   studiedIds,
+  weakIds = new Set(),
+  showKana,
   showRomaji,
   speakJapanese,
   onAwardXP,
   onMarkPatternStudied,
+  onRecordAttempt,
   onInspectPattern,
   onExitToStudy,
 }: GrammarDojoPracticeProps) {
@@ -116,6 +141,9 @@ export default function GrammarDojoPractice({
 
   const [scope, setScope] = useState<PracticeScopeId>(initialScope);
   const [focusedPatternId, setFocusedPatternId] = useState<string | null>(initialPatternId);
+  const [focusedPatternIds, setFocusedPatternIds] = useState<readonly string[] | null>(
+    initialPatternIds
+  );
   const [format, setFormat] = useState<PracticeFormatId>("mixed");
 
   const [questions, setQuestions] = useState<PracticeQuestion[]>(() =>
@@ -123,35 +151,24 @@ export default function GrammarDojoPractice({
       scope: initialScope,
       format: "mixed",
       studiedIds,
+      weakIds,
       singlePatternId: initialPatternId,
+      patternIds: initialPatternIds,
     })
   );
   const [qIdx, setQIdx] = useState(0);
   const [showHint, setShowHint] = useState(false);
 
-  // Cloze state
   const [clozeAnswered, setClozeAnswered] = useState<string | null>(null);
-
-  // Tile builder state
   const [placedTiles, setPlacedTiles] = useState<ShuffledTileInstance[]>([]);
   const [tileSubmitted, setTileSubmitted] = useState(false);
 
-  // Session score state
   const [score, setScore] = useState(0);
   const scoreRef = useRef(0);
+  const [missed, setMissed] = useState<MissedEntry[]>([]);
   const [quizDone, setQuizDone] = useState(false);
 
-  // Keep initial props synchronized if parent launches a specific chapter/pattern
-  useEffect(() => {
-    setScope(initialScope);
-    setFocusedPatternId(initialPatternId);
-    const nextQuestions = buildPracticeSession({
-      scope: initialScope,
-      format,
-      studiedIds,
-      singlePatternId: initialPatternId,
-    });
-    setQuestions(nextQuestions);
+  const resetRound = useCallback(() => {
     setQIdx(0);
     setShowHint(false);
     setClozeAnswered(null);
@@ -159,35 +176,51 @@ export default function GrammarDojoPractice({
     setTileSubmitted(false);
     setScore(0);
     scoreRef.current = 0;
+    setMissed([]);
     setQuizDone(false);
-    // Intentionally re-seed only when parent changes target scope or focused pattern
+  }, []);
+
+  // Re-seed when parent explicitly relaunches a target scope/pattern.
+  useEffect(() => {
+    setScope(initialScope);
+    setFocusedPatternId(initialPatternId);
+    setFocusedPatternIds(initialPatternIds);
+    setQuestions(
+      buildPracticeSession({
+        scope: initialScope,
+        format,
+        studiedIds,
+        weakIds,
+        singlePatternId: initialPatternId,
+        patternIds: initialPatternIds,
+      })
+    );
+    resetRound();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialScope, initialPatternId]);
+  }, [initialScope, initialPatternId, initialPatternIds]);
 
   const startNewSession = (
     nextScope: PracticeScopeId,
     nextFormat: PracticeFormatId,
-    nextPatternId: string | null = null
+    options?: { singlePatternId?: string | null; patternIds?: readonly string[] | null }
   ) => {
+    const nextSingle = options?.singlePatternId ?? null;
+    const nextIds = options?.patternIds ?? null;
     setScope(nextScope);
     setFormat(nextFormat);
-    setFocusedPatternId(nextPatternId);
-
-    const nextQuestions = buildPracticeSession({
-      scope: nextScope,
-      format: nextFormat,
-      studiedIds,
-      singlePatternId: nextPatternId,
-    });
-    setQuestions(nextQuestions);
-    setQIdx(0);
-    setShowHint(false);
-    setClozeAnswered(null);
-    setPlacedTiles([]);
-    setTileSubmitted(false);
-    setScore(0);
-    scoreRef.current = 0;
-    setQuizDone(false);
+    setFocusedPatternId(nextSingle);
+    setFocusedPatternIds(nextIds);
+    setQuestions(
+      buildPracticeSession({
+        scope: nextScope,
+        format: nextFormat,
+        studiedIds,
+        weakIds,
+        singlePatternId: nextSingle,
+        patternIds: nextIds,
+      })
+    );
+    resetRound();
   };
 
   const currentQ = questions[qIdx] ?? null;
@@ -197,25 +230,41 @@ export default function GrammarDojoPractice({
     currentQ?.kind === "cloze"
       ? clozeAnswered !== null
       : currentQ?.kind === "tiles"
-      ? tileSubmitted
-      : false;
+        ? tileSubmitted
+        : false;
 
   const isCurrentCorrect =
     currentQ?.kind === "cloze"
       ? clozeAnswered !== null && clozeAnswered === currentQ.blank
       : currentQ?.kind === "tiles"
-      ? tileSubmitted && isTileSubmissionCorrect(currentQ, placedTiles)
-      : false;
+        ? tileSubmitted && isTileSubmissionCorrect(currentQ, placedTiles)
+        : false;
 
-  const handleSelectCloze = (choice: string) => {
-    if (!currentQ || currentQ.kind !== "cloze" || clozeAnswered !== null) return;
-    setClozeAnswered(choice);
-    if (choice === currentQ.blank) {
-      scoreRef.current += 1;
-      setScore(scoreRef.current);
-      onMarkPatternStudied(currentQ.patternId);
-    }
-  };
+  const handleSelectCloze = useCallback(
+    (choice: string) => {
+      if (!currentQ || currentQ.kind !== "cloze" || clozeAnswered !== null) return;
+      setClozeAnswered(choice);
+      const ok = choice === currentQ.blank;
+      onRecordAttempt?.(currentQ.patternId, ok);
+      if (ok) {
+        scoreRef.current += 1;
+        setScore(scoreRef.current);
+        onMarkPatternStudied(currentQ.patternId);
+      } else {
+        setMissed((prev) => [
+          ...prev,
+          {
+            questionId: currentQ.id,
+            patternId: currentQ.patternId,
+            patternLabel: currentQ.patternLabel,
+            english: currentQ.english,
+            solvedSentence: getSolvedSentence(currentQ),
+          },
+        ]);
+      }
+    },
+    [currentQ, clozeAnswered, onRecordAttempt, onMarkPatternStudied]
+  );
 
   const handlePlaceTile = (tile: ShuffledTileInstance) => {
     if (!currentQ || currentQ.kind !== "tiles" || tileSubmitted) return;
@@ -228,26 +277,33 @@ export default function GrammarDojoPractice({
     setPlacedTiles((prev) => prev.filter((t) => t.instanceId !== instanceId));
   };
 
-  const handleResetTiles = () => {
-    if (tileSubmitted) return;
-    setPlacedTiles([]);
-  };
-
-  const handleSubmitTiles = () => {
+  const handleSubmitTiles = useCallback(() => {
     if (!currentQ || currentQ.kind !== "tiles" || tileSubmitted) return;
     if (placedTiles.length !== currentQ.bankTiles.length) return;
     setTileSubmitted(true);
-    if (isTileSubmissionCorrect(currentQ, placedTiles)) {
+    const ok = isTileSubmissionCorrect(currentQ, placedTiles);
+    onRecordAttempt?.(currentQ.patternId, ok);
+    if (ok) {
       scoreRef.current += 1;
       setScore(scoreRef.current);
       onMarkPatternStudied(currentQ.patternId);
+    } else {
+      setMissed((prev) => [
+        ...prev,
+        {
+          questionId: currentQ.id,
+          patternId: currentQ.patternId,
+          patternLabel: currentQ.patternLabel,
+          english: currentQ.english,
+          solvedSentence: getSolvedSentence(currentQ),
+        },
+      ]);
     }
-  };
+  }, [currentQ, tileSubmitted, placedTiles, onRecordAttempt, onMarkPatternStudied]);
 
-  const handleAdvance = () => {
+  const handleAdvance = useCallback(() => {
     if (qIdx + 1 >= questions.length) {
-      const earnedXP =
-        scoreRef.current * 8 + (questions.length - scoreRef.current) * 2;
+      const earnedXP = scoreRef.current * 8 + (questions.length - scoreRef.current) * 2;
       onAwardXP(earnedXP);
       setQuizDone(true);
       return;
@@ -257,477 +313,486 @@ export default function GrammarDojoPractice({
     setClozeAnswered(null);
     setPlacedTiles([]);
     setTileSubmitted(false);
-  };
+  }, [qIdx, questions.length, onAwardXP]);
 
-  const solvedSentence =
-    currentQ?.kind === "cloze"
-      ? currentQ.sentence.replace("＿＿＿", currentQ.blank)
-      : currentQ?.kind === "tiles"
-      ? currentQ.japanese
-      : "";
+  const solvedSentence = currentQ ? getSolvedSentence(currentQ) : "";
+  const solvedRomaji = currentQ ? getSolvedRomaji(currentQ) : "";
+  const scopeInfo = resolvePracticeScopePatterns(scope, studiedIds, weakIds);
+  const uniqueMissedPatternIds = useMemo(
+    () => Array.from(new Set(missed.map((m) => m.patternId))),
+    [missed]
+  );
 
-  const solvedRomaji =
-    currentQ?.kind === "cloze"
-      ? currentQ.sentenceRomaji.replace(
-          "___",
-          currentQ.choiceRomaji[currentQ.blank] ?? currentQ.blank
-        )
-      : currentQ?.kind === "tiles"
-      ? currentQ.romaji
-      : "";
+  // Calm keyboard shortcuts: 1-4 (cloze), H (hint), R (audio after answer), Enter (check/next)
+  useEffect(() => {
+    if (quizDone || !currentQ) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) {
+        return;
+      }
 
-  const scopeInfo = resolvePracticeScopePatterns(scope, studiedIds);
+      if (event.key === "h" || event.key === "H") {
+        event.preventDefault();
+        setShowHint((v) => !v);
+        return;
+      }
+      if ((event.key === "r" || event.key === "R") && isAnswered && solvedSentence) {
+        event.preventDefault();
+        speakJapanese(solvedSentence);
+        return;
+      }
+      if (currentQ.kind === "cloze" && !isAnswered && ["1", "2", "3", "4"].includes(event.key)) {
+        const idx = Number(event.key) - 1;
+        const choice = currentQ.choices[idx];
+        if (choice !== undefined) {
+          event.preventDefault();
+          handleSelectCloze(choice);
+        }
+        return;
+      }
+      if (event.key === "Enter" && tag !== "BUTTON") {
+        if (isAnswered) {
+          event.preventDefault();
+          handleAdvance();
+        } else if (
+          currentQ.kind === "tiles" &&
+          placedTiles.length === currentQ.bankTiles.length
+        ) {
+          event.preventDefault();
+          handleSubmitTiles();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    quizDone,
+    currentQ,
+    isAnswered,
+    solvedSentence,
+    placedTiles.length,
+    speakJapanese,
+    handleSelectCloze,
+    handleAdvance,
+    handleSubmitTiles,
+  ]);
+
+  const progressRatio = questions.length > 0 ? (qIdx + (isAnswered ? 1 : 0)) / questions.length : 0;
 
   return (
-    <div className="flex flex-col gap-5 pb-8">
-      {/* ─── SCOPE & EXERCISE FORMAT CONTROL BAR ───────────────────────────── */}
-      <div className="bg-natural-card/65 border border-natural-border/70 rounded-2xl p-4 flex flex-col gap-3">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          {/* Scope Selector */}
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-sans font-semibold text-natural-charcoal/65">
-              Practice Scope
-              {focusedPatternId ? " · Focused Pattern" : ""}
+    <div className="flex flex-col gap-4 pb-4">
+      {/* Scope & Format Bar */}
+      <div className="gd-glass-card gd-practice-bar">
+        <div className="gd-scope-strip" role="group" aria-label="Practice scope">
+          {(
+            [
+              { id: "all" as PracticeScopeId, label: "All N5" },
+              { id: "studied" as PracticeScopeId, label: `Studied (${studiedIds.size})` },
+              ...(weakIds.size > 0
+                ? [{ id: "weak" as PracticeScopeId, label: `Weak (${weakIds.size})` }]
+                : []),
+              ...GRAMMAR_CHAPTERS.map((ch) => ({
+                id: ch.id as PracticeScopeId,
+                label: `Ch ${ch.number}`,
+              })),
+            ] as const
+          ).map((opt) => {
+            const active = !focusedPatternId && !focusedPatternIds && scope === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                className={`gd-filter-pill${opt.id === "weak" ? " is-weak" : ""}${active ? " is-active" : ""}`}
+                onClick={() => startNewSession(opt.id, format)}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+          {focusedPatternId && (
+            <span className="gd-filter-pill is-active" style={{ cursor: "default" }}>
+              Focused Pattern
             </span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: "all" as PracticeScopeId, label: "All N5" },
-                  {
-                    id: "studied" as PracticeScopeId,
-                    label: `Studied (${studiedIds.size})`,
-                  },
-                  ...GRAMMAR_CHAPTERS.map((ch) => ({
-                    id: ch.id as PracticeScopeId,
-                    label: `Ch ${ch.number}`,
-                  })),
-                ] as const
-              ).map((opt) => {
-                const isActive = !focusedPatternId && scope === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => startNewSession(opt.id, format, null)}
-                    className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-sans font-semibold border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                      isActive
-                        ? "bg-natural-forest border-natural-forest text-natural-bg"
-                        : "bg-natural-bg/65 border-natural-border/70 text-natural-charcoal/75 hover:border-natural-forest/50 hover:text-natural-forest"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          )}
+          {focusedPatternIds && focusedPatternIds.length > 0 && (
+            <span className="gd-filter-pill is-weak is-active" style={{ cursor: "default" }}>
+              Missed Retry ({focusedPatternIds.length})
+            </span>
+          )}
+        </div>
 
-          {/* Exercise Format Selector */}
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-sans font-semibold text-natural-charcoal/65">
-              Exercise Format
-            </span>
-            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-natural-bg/70 border border-natural-border/60">
-              {(
-                [
-                  { id: "mixed", label: "Mixed" },
-                  { id: "cloze", label: "Fill-in-Blank" },
-                  { id: "tiles", label: "Sentence Tiles" },
-                ] as const
-              ).map((fmt) => {
-                const active = format === fmt.id;
-                return (
-                  <button
-                    key={fmt.id}
-                    type="button"
-                    onClick={() => startNewSession(scope, fmt.id, focusedPatternId)}
-                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-sans font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                      active
-                        ? "bg-natural-clay text-natural-bg"
-                        : "text-natural-charcoal/70 hover:text-natural-charcoal"
-                    }`}
-                  >
-                    {fmt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <div className="gd-seg" role="group" aria-label="Exercise format">
+          {(
+            [
+              { id: "mixed", label: "Mixed" },
+              { id: "cloze", label: "Cloze" },
+              { id: "tiles", label: "Tiles" },
+            ] as const
+          ).map((fmt) => (
+            <button
+              key={fmt.id}
+              type="button"
+              className={`gd-toggle-btn is-gold${format === fmt.id ? " is-active" : ""}`}
+              onClick={() =>
+                startNewSession(scope, fmt.id, {
+                  singlePatternId: focusedPatternId,
+                  patternIds: focusedPatternIds,
+                })
+              }
+            >
+              {fmt.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* ─── EMPTY STUDIED SET RECOVERY ────────────────────────────────────── */}
+      {/* Empty Pool State */}
       {questions.length === 0 ? (
-        <div className="bg-natural-card border border-natural-border rounded-3xl p-8 text-center flex flex-col items-center gap-4">
-          <BookOpen className="w-10 h-10 text-natural-forest/60" />
-          <div className="max-w-md">
-            <h3 className="font-serif font-bold text-lg text-natural-charcoal">
-              No Studied Patterns Marked Yet
-            </h3>
-            <p className="text-sm font-sans text-natural-charcoal/70 mt-1.5 leading-relaxed">
-              Mark grammar patterns as studied on the Study Desk—or answer questions in any chapter—to build your personal review pool.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
+        <section className="gd-glass-hero gd-summary-hero">
+          <BookOpen size={34} style={{ color: "var(--gd-ink)", opacity: 0.72 }} aria-hidden="true" />
+          <h2 className="gd-atlas-title" style={{ fontSize: "1.9rem" }}>
+            {scope === "weak" ? "No weak patterns right now." : "No studied patterns marked yet."}
+          </h2>
+          <p className="gd-atlas-sub" style={{ maxWidth: "28rem" }}>
+            {scope === "weak"
+              ? "Every pattern you have practiced is at 75% or better. Try another chapter or review all N5."
+              : "Mark patterns studied in the Lesson Desk — or start a chapter drill to build your deck."}
+          </p>
+          <div className="gd-atlas-actions">
             <button
               type="button"
-              onClick={() => startNewSession("ch1-identity", format, null)}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-natural-forest text-natural-bg text-sm font-sans font-semibold cursor-pointer hover:opacity-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest"
+              className="gd-btn-primary"
+              onClick={() => startNewSession("ch1-identity", format)}
             >
-              Start Chapter 01 Practice
+              Start Chapter 01
             </button>
-            <button
-              type="button"
-              onClick={onExitToStudy}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-natural-bg border border-natural-border text-natural-charcoal text-sm font-sans font-semibold cursor-pointer hover:border-natural-forest/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest"
-            >
-              Open Study Desk
+            <button type="button" className="gd-btn-ghost" onClick={onExitToStudy}>
+              Return to Lessons
             </button>
           </div>
-        </div>
+        </section>
       ) : quizDone ? (
-        /* ─── COMPLETION CERTIFICATE ────────────────────────────────────────── */
-        <div className="flex flex-col items-center gap-5 py-2">
-          <motion.div
-            initial={prefersReducedMotion ? false : { scale: 0.97, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.22 }}
-            className="relative w-full max-w-xl rounded-3xl border-2 border-natural-clay/60 bg-natural-card p-6 sm:p-8 text-center shadow-md"
+        /* Completion Celebration Stage */
+        <div className="flex flex-col gap-4">
+          <motion.section
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="gd-glass-hero gd-sheen gd-summary-hero"
           >
-            <p className="text-xs font-mono text-natural-charcoal/60 uppercase tracking-widest">
-              修了証 · Grammar Dojo Practice Complete
-            </p>
+            <div className="gd-panel-bg" aria-hidden="true">
+              <div className="gd-aurora gd-aurora--center gd-aurora--breathe" />
+              <div className="gd-watermark">完</div>
+            </div>
 
-            <h3 className="font-serif font-black text-2xl sm:text-3xl text-natural-forest mt-2">
+            <div className="gd-summary-art" aria-hidden="true">
+              <img src={ASTRA_CELEBRATE} alt="" decoding="async" />
+            </div>
+
+            <span className="gd-eyebrow" style={{ position: "relative", zIndex: 2 }}>
+              Practice Complete ·{" "}
+              {focusedPatternIds ? "Missed Patterns Retry" : scopeInfo.scopeLabel}
+            </span>
+
+            <h2 className="gd-atlas-title" style={{ position: "relative", zIndex: 2, fontSize: "clamp(1.8rem, 3.6vw, 2.5rem)" }}>
               {score >= Math.ceil(questions.length * 0.8)
-                ? "素晴らしい！ Splendid Mastery"
+                ? "素晴らしい — Clean mastery."
                 : score >= Math.ceil(questions.length * 0.5)
-                ? "合格！ Steady Progress"
-                : "継続は力なり！ Keep Going"}
-            </h3>
+                  ? "Steady rhythm — keep going."
+                  : "Good warm-up — review the misses below."}
+            </h2>
 
-            <p className="text-xs font-sans text-natural-charcoal/65 mt-1">
-              {scopeInfo.scopeLabel}
-            </p>
-
-            <div className="my-6 inline-flex flex-col items-center justify-center w-28 h-28 rounded-full border-2 border-natural-clay/50 bg-natural-card-light">
-              <span className="font-mono font-bold text-3xl text-natural-clay leading-none">
-                {score}/{questions.length}
-              </span>
-              <span className="text-[11px] font-sans text-natural-charcoal/60 mt-1">
-                Correct
-              </span>
+            <div className="gd-summary-score">
+              {score} / {questions.length}
             </div>
 
-            <div className="w-full bg-natural-bg/60 border border-natural-border/70 rounded-2xl p-4 flex flex-col gap-2 text-left">
-              <div className="flex justify-between text-xs font-sans">
-                <span className="text-natural-charcoal/70">
-                  Correct Answers ({score} × 8 XP)
-                </span>
-                <span className="font-mono font-bold text-natural-forest">
-                  +{score * 8} XP
-                </span>
+            <div className="gd-xp-row">
+              <div className="gd-xp-line">
+                <span>Correct answers ({score} × 8 XP)</span>
+                <strong>+{score * 8} XP</strong>
               </div>
-              <div className="flex justify-between text-xs font-sans">
-                <span className="text-natural-charcoal/70">
-                  Practice Effort ({questions.length - score} × 2 XP)
-                </span>
-                <span className="font-mono font-bold text-natural-charcoal/60">
-                  +{(questions.length - score) * 2} XP
-                </span>
+              <div className="gd-xp-line">
+                <span>Practice effort ({questions.length - score} × 2 XP)</span>
+                <strong>+{(questions.length - score) * 2} XP</strong>
               </div>
-              <div className="border-t border-natural-border/60 pt-2 flex justify-between text-sm font-sans font-bold">
-                <span>Total Dojo XP Earned</span>
-                <span className="font-mono text-natural-forest">
-                  +{score * 8 + (questions.length - score) * 2} XP
-                </span>
+              <div
+                className="gd-xp-line"
+                style={{
+                  paddingTop: 6,
+                  borderTop: "1px solid var(--gd-hair)",
+                  color: "var(--color-natural-charcoal)",
+                  fontWeight: 700,
+                }}
+              >
+                <span>Total Dojo XP</span>
+                <strong>+{score * 8 + (questions.length - score) * 2} XP</strong>
               </div>
             </div>
-          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
-            <button
-              type="button"
-              onClick={() => startNewSession(scope, format, focusedPatternId)}
-              className="min-h-[46px] py-3 px-5 rounded-2xl bg-natural-clay text-natural-bg font-sans font-bold text-sm cursor-pointer hover:opacity-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-clay"
-            >
-              Practice Again
-            </button>
-            <button
-              type="button"
-              onClick={onExitToStudy}
-              className="min-h-[46px] py-3 px-5 rounded-2xl bg-natural-card border border-natural-border text-natural-charcoal hover:border-natural-forest/50 hover:text-natural-forest font-sans font-bold text-sm cursor-pointer transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest"
-            >
-              Return to Study Desk
-            </button>
-          </div>
+            <div className="gd-atlas-actions" style={{ position: "relative", zIndex: 2, justifyContent: "center" }}>
+              {uniqueMissedPatternIds.length > 0 && (
+                <button
+                  type="button"
+                  className="gd-btn-primary gd-btn-primary--gold"
+                  onClick={() =>
+                    startNewSession(scope, format, { patternIds: uniqueMissedPatternIds })
+                  }
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                  <span>Retry Missed ({uniqueMissedPatternIds.length})</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="gd-btn-primary"
+                onClick={() =>
+                  startNewSession(scope, format, {
+                    singlePatternId: focusedPatternId,
+                    patternIds: focusedPatternIds,
+                  })
+                }
+              >
+                <Sparkles size={14} aria-hidden="true" />
+                <span>Practice Again</span>
+              </button>
+              <button type="button" className="gd-btn-ghost" onClick={onExitToStudy}>
+                Back to Lessons
+              </button>
+            </div>
+          </motion.section>
+
+          {missed.length > 0 && (
+            <section className="gd-glass-card gd-missed-card">
+              <span className="gd-eyebrow">Review Your Misses</span>
+              <div>
+                {missed.map((entry, idx) => (
+                  <div
+                    key={`${entry.questionId}-${idx}`}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3"
+                    style={{
+                      borderBottom: idx < missed.length - 1 ? "1px solid var(--gd-hair)" : "none",
+                    }}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <span
+                        className="font-mono text-[10.5px]"
+                        style={{ color: "var(--gd-gold)" }}
+                      >
+                        {entry.patternLabel}
+                      </span>
+                      <p
+                        className="font-serif font-bold text-base select-text"
+                        style={{ color: "var(--color-natural-charcoal)", margin: "2px 0" }}
+                      >
+                        {entry.solvedSentence}
+                      </p>
+                      <p className="text-xs" style={{ color: "var(--gd-soft)", margin: 0 }}>
+                        {entry.english}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        className="gd-icon-btn"
+                        style={{ width: 34, height: 34 }}
+                        onClick={() => speakJapanese(entry.solvedSentence)}
+                        aria-label={`Listen to ${entry.solvedSentence}`}
+                      >
+                        <Volume2 size={14} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        className="gd-btn-ghost"
+                        style={{ minHeight: 34, padding: "0 12px", fontSize: "0.74rem" }}
+                        onClick={() => onInspectPattern(entry.patternId)}
+                      >
+                        Open lesson →
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       ) : (
-        /* ─── ACTIVE QUESTION STAGE ─────────────────────────────────────────── */
+        /* Active Question Stage */
         currentQ && (
           <div className="flex flex-col gap-4">
-            {/* Progress Bar & Clean Unboxed Metadata */}
-            <div className="flex flex-col gap-2">
-              <div className="w-full bg-natural-border/45 rounded-full h-2 overflow-hidden">
-                <motion.div
-                  className="h-full bg-natural-forest rounded-full"
-                  initial={false}
-                  animate={{
-                    width: `${((qIdx + (isAnswered ? 1 : 0)) / questions.length) * 100}%`,
-                  }}
-                  transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+            <div className="flex flex-col gap-2" style={{ maxWidth: "52rem", width: "100%", marginInline: "auto" }}>
+              <div className="gd-progress-track" aria-hidden="true">
+                <div
+                  className="gd-progress-fill"
+                  style={{ transform: `scaleX(${Math.max(0.02, progressRatio)})` }}
                 />
               </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-natural-charcoal/65 font-sans">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span>Chapter {currentQ.chapterNumber}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-serif font-bold text-natural-forest">
-                    {currentQ.patternLabel}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    {currentQ.kind === "cloze"
-                      ? "Fill in the Blank"
-                      : "Sentence Word Order"}
-                  </span>
-                </div>
-
-                <div className="font-mono">
-                  <span>
-                    Question {qIdx + 1} of {questions.length}
-                  </span>
-                  <span className="mx-1.5" aria-hidden="true">
-                    ·
-                  </span>
-                  <span>
-                    Score{" "}
-                    <strong className="text-natural-forest">{score}</strong>
-                  </span>
-                </div>
+              <div className="gd-stage-meta">
+                <span>
+                  Ch {currentQ.chapterNumber} · <strong>{currentQ.patternLabel}</strong> ·{" "}
+                  {currentQ.kind === "cloze" ? "Fill in the Blank" : "Sentence Tiles"}
+                </span>
+                <span className="font-mono">
+                  {qIdx + 1} / {questions.length} · Score <strong>{score}</strong>
+                </span>
               </div>
             </div>
 
-            {/* Question Card */}
             <AnimatePresence mode="wait">
-              <motion.div
-                key={currentQ.id + "-" + qIdx}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              <motion.section
+                key={`${currentQ.id}-${qIdx}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.18 }}
-                className="bg-natural-card border border-natural-border/80 rounded-3xl p-4 sm:p-7 flex flex-col gap-4 sm:gap-5 shadow-sm"
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="gd-glass-hero gd-stage-card"
               >
-                {/* Prompt & English Meaning */}
-                <div className="flex flex-col gap-1 border-b border-natural-border/50 pb-4">
-                  <span className="text-xs font-sans font-semibold text-natural-charcoal/60">
-                    {currentQ.kind === "cloze"
-                      ? "Choose the particle or form that completes this sentence:"
-                      : "Tap the blocks in order to build this Japanese sentence:"}
-                  </span>
-                  <p className="font-sans text-base sm:text-lg font-bold text-natural-charcoal">
-                    “{currentQ.english}”
-                  </p>
+                <div className="gd-panel-bg" aria-hidden="true">
+                  <div className="gd-aurora gd-aurora--center" />
+                  <div className="gd-watermark">練</div>
                 </div>
 
-                {/* ── FORMAT A: CLOZE QUESTION ─────────────────────────────── */}
-                {currentQ.kind === "cloze" && (
+                <div className="gd-stage-prompt">
+                  <span className="gd-eyebrow">
+                    {currentQ.kind === "cloze"
+                      ? "Choose the fitting form"
+                      : "Arrange the blocks in order"}
+                  </span>
+                  <p className="gd-stage-en">“{currentQ.english}”</p>
+                </div>
+
+                {currentQ.kind === "cloze" ? (
                   <>
-                    <div className="py-1">
-                      <ClozeSentenceDisplay
-                        question={currentQ}
-                        answeredChoice={clozeAnswered}
-                        showRomaji={showRomaji}
-                      />
-                    </div>
+                    <ClozeSentenceDisplay
+                      question={currentQ}
+                      answeredChoice={clozeAnswered}
+                      showRomaji={showRomaji}
+                    />
 
-                    {/* Independent Per-Question Hint Toggle */}
-                    <div className="flex flex-col gap-2">
-                      <div>
-                        <button
-                          type="button"
-                          onClick={() => setShowHint((v) => !v)}
-                          aria-expanded={showHint}
-                          className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-sans font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                            showHint
-                              ? "bg-natural-clay/15 border-natural-clay/50 text-natural-clay"
-                              : "bg-natural-bg/65 border-natural-border/70 text-natural-charcoal/70 hover:border-natural-clay/45 hover:text-natural-clay"
-                          }`}
-                        >
-                          <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-                          <span>{showHint ? "Hide Hint" : "Show Hint"}</span>
-                        </button>
-                      </div>
-
-                      {showHint && (
-                        <div className="flex gap-2 text-xs text-natural-charcoal/80 bg-natural-bg/60 border border-natural-border/50 p-3 rounded-xl">
-                          <Lightbulb className="w-3.5 h-3.5 text-natural-clay shrink-0 mt-0.5" />
-                          <span>{currentQ.hint}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 4 Choice Buttons */}
-                    <div className="grid grid-cols-2 gap-3">
-                      {currentQ.choices.map((choice) => {
+                    <div className="gd-choice-grid">
+                      {currentQ.choices.map((choice, idx) => {
                         const isChosen = clozeAnswered === choice;
                         const isRight = choice === currentQ.blank;
-                        const choiceRomaji = currentQ.choiceRomaji[choice];
-
-                        let btnCls =
-                          "min-h-[54px] py-3 px-4 rounded-2xl border-2 font-serif text-base font-bold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ";
-
-                        if (clozeAnswered === null) {
-                          btnCls +=
-                            "bg-natural-card-light border-natural-border text-natural-charcoal hover:border-natural-forest hover:bg-natural-forest/5";
-                        } else if (isRight) {
-                          btnCls +=
-                            "bg-natural-forest border-natural-forest text-natural-bg shadow-sm";
-                        } else if (isChosen) {
-                          btnCls +=
-                            "bg-natural-terracotta border-natural-terracotta text-natural-bg";
-                        } else {
-                          btnCls +=
-                            "bg-natural-bg/40 border-natural-border/35 text-natural-charcoal/30 cursor-default";
+                        let cls = "gd-choice-btn";
+                        if (clozeAnswered !== null) {
+                          if (isRight) cls += " is-correct";
+                          else if (isChosen) cls += " is-wrong";
+                          else cls += " is-muted";
                         }
-
                         return (
                           <button
                             key={choice}
                             type="button"
-                            onClick={() => handleSelectCloze(choice)}
+                            className={cls}
                             disabled={clozeAnswered !== null}
-                            className={btnCls}
+                            onClick={() => handleSelectCloze(choice)}
                           >
-                            <span className="block leading-tight">{choice}</span>
-                            {showRomaji && choiceRomaji && (
-                              <span
-                                className={`block font-mono text-[11px] font-medium mt-0.5 tracking-wide ${
-                                  clozeAnswered === null
-                                    ? "text-natural-charcoal/60"
-                                    : isRight || isChosen
-                                    ? "text-natural-bg/85"
-                                    : "text-natural-charcoal/25"
-                                }`}
-                              >
-                                {choiceRomaji}
+                            <span className="gd-choice-key" aria-hidden="true">
+                              {idx + 1}
+                            </span>
+                            <span>{choice}</span>
+                            {showRomaji && currentQ.choiceRomaji[choice] && (
+                              <span className="gd-choice-romaji">
+                                {currentQ.choiceRomaji[choice]}
                               </span>
                             )}
                           </button>
                         );
                       })}
                     </div>
-                  </>
-                )}
 
-                {/* ── FORMAT B: SENTENCE WORD-ORDER TILE BUILDER ───────────── */}
-                {currentQ.kind === "tiles" && (
+                    <div style={{ position: "relative", zIndex: 2 }} className="flex flex-col gap-2">
+                      <div>
+                        <button
+                          type="button"
+                          className="gd-btn-ghost"
+                          style={{ minHeight: 36, padding: "0 13px", fontSize: "0.75rem" }}
+                          onClick={() => setShowHint((v) => !v)}
+                          aria-expanded={showHint}
+                        >
+                          <Lightbulb size={13} aria-hidden="true" />
+                          <span>{showHint ? "Hide Hint" : "Hint (H)"}</span>
+                        </button>
+                      </div>
+                      {showHint && (
+                        <div className="gd-hint-box">
+                          <Lightbulb size={14} style={{ color: "var(--gd-gold)", flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+                          <span>{currentQ.hint}</span>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                ) : (
                   <>
-                    {/* Answer Assembly Tray */}
-                    <div className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-sans font-semibold text-natural-charcoal/60">
+                    <div style={{ position: "relative", zIndex: 2 }} className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="gd-eyebrow" style={{ color: "var(--gd-soft)" }}>
                           Your Sentence
                         </span>
                         {!tileSubmitted && placedTiles.length > 0 && (
                           <button
                             type="button"
-                            onClick={handleResetTiles}
-                            className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-natural-charcoal/65 hover:text-natural-terracotta transition cursor-pointer"
+                            className="gd-text-btn"
+                            onClick={() => setPlacedTiles([])}
                           >
-                            <RotateCcw className="w-3.5 h-3.5" />
-                            <span>Reset Tiles</span>
+                            <RotateCcw size={12} aria-hidden="true" />
+                            <span>Reset</span>
                           </button>
                         )}
                       </div>
 
                       <div
-                        className={`min-h-[4.5rem] rounded-2xl border-2 p-3 flex flex-wrap items-center gap-2 transition-colors ${
-                          !tileSubmitted
-                            ? "border-dashed border-natural-border bg-natural-bg/55"
-                            : isCurrentCorrect
-                            ? "border-natural-forest bg-natural-forest/10"
-                            : "border-natural-terracotta bg-natural-terracotta/10"
+                        className={`gd-tile-tray${
+                          !tileSubmitted ? "" : isCurrentCorrect ? " is-correct" : " is-wrong"
                         }`}
                       >
                         {placedTiles.length === 0 ? (
-                          <span className="text-xs font-sans text-natural-charcoal/45 px-1">
-                            Tap Japanese blocks below in sentence order...
+                          <span style={{ fontSize: "0.8rem", color: "var(--gd-faint)" }}>
+                            Tap blocks below in Japanese word order…
                           </span>
                         ) : (
-                          placedTiles.map((tile: ShuffledTileInstance) => (
-                            <button
+                          placedTiles.map((tile) => (
+                            <motion.button
                               key={tile.instanceId}
+                              layout={!prefersReducedMotion}
                               type="button"
                               disabled={tileSubmitted}
+                              data-role={tile.role ?? "plain"}
+                              className={`gd-tile-btn${tileSubmitted ? " is-revealed" : ""}`}
                               onClick={() => handleRemovePlacedTile(tile.instanceId)}
-                              className={`min-h-[44px] px-3.5 py-1.5 rounded-xl border text-left transition ${
-                                tileSubmitted
-                                  ? isCurrentCorrect
-                                    ? "bg-natural-forest text-natural-bg border-natural-forest cursor-default"
-                                    : "bg-natural-terracotta text-natural-bg border-natural-terracotta cursor-default"
-                                  : "bg-natural-card-light border-natural-forest/60 text-natural-charcoal hover:border-natural-terracotta cursor-pointer shadow-xs"
-                              }`}
-                              title={tileSubmitted ? undefined : "Tap to remove block"}
+                              title={tileSubmitted ? undefined : "Tap to remove"}
                             >
-                              <span className="block font-serif font-bold text-base leading-tight">
-                                {tile.text}
-                              </span>
+                              <span className="gd-tile-btn__jp">{tile.text}</span>
                               {showRomaji && (
-                                <span
-                                  className={`block font-mono text-[10px] mt-0.5 ${
-                                    tileSubmitted
-                                      ? "text-natural-bg/85"
-                                      : "text-natural-charcoal/60"
-                                  }`}
-                                >
-                                  {tile.romaji}
-                                </span>
+                                <span className="gd-tile-btn__ro">{tile.romaji}</span>
                               )}
-                            </button>
+                            </motion.button>
                           ))
                         )}
                       </div>
                     </div>
 
-                    {/* Available Tile Bank */}
-                    <div className="flex flex-col gap-2">
-                      <span className="text-xs font-sans font-semibold text-natural-charcoal/60">
-                        Available Blocks
+                    <div style={{ position: "relative", zIndex: 2 }} className="flex flex-col gap-2">
+                      <span className="gd-eyebrow" style={{ color: "var(--gd-soft)" }}>
+                        Blocks
                       </span>
-                      <div className="flex flex-wrap gap-2.5">
+                      <div className="gd-tile-bank">
                         {currentQ.bankTiles.map((tile) => {
-                          const isPlaced = placedTiles.some(
-                            (p) => p.instanceId === tile.instanceId
-                          );
+                          const isPlaced = placedTiles.some((p) => p.instanceId === tile.instanceId);
                           return (
                             <button
                               key={tile.instanceId}
                               type="button"
                               disabled={isPlaced || tileSubmitted}
+                              data-role={tile.role ?? "plain"}
+                              className={`gd-tile-btn${isPlaced ? " is-placed" : ""}${tileSubmitted && !isPlaced ? " is-revealed" : ""}`}
                               onClick={() => handlePlaceTile(tile)}
-                              className={`min-h-[46px] px-3.5 py-2 rounded-xl border-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                                isPlaced
-                                  ? "bg-natural-bg/30 border-dashed border-natural-border/40 text-transparent select-none cursor-default"
-                                  : tileSubmitted
-                                  ? "bg-natural-bg/40 border-natural-border/40 text-natural-charcoal/35 cursor-default"
-                                  : "bg-natural-card-light border-natural-border text-natural-charcoal hover:border-natural-forest hover:bg-natural-forest/5 cursor-pointer shadow-xs"
-                              }`}
                             >
-                              <span className="block font-serif font-bold text-base leading-tight">
-                                {tile.text}
-                              </span>
+                              <span className="gd-tile-btn__jp">{tile.text}</span>
                               {showRomaji && (
-                                <span
-                                  className={`block font-mono text-[10px] mt-0.5 ${
-                                    isPlaced
-                                      ? "text-transparent"
-                                      : "text-natural-charcoal/60"
-                                  }`}
-                                >
-                                  {tile.romaji}
-                                </span>
+                                <span className="gd-tile-btn__ro">{tile.romaji}</span>
                               )}
                             </button>
                           );
@@ -735,43 +800,35 @@ export default function GrammarDojoPractice({
                       </div>
                     </div>
 
-                    {/* Hint + Check Sentence Row */}
-                    <div className="flex flex-col gap-2 pt-1">
+                    <div style={{ position: "relative", zIndex: 2 }} className="flex flex-col gap-2">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"
+                          className="gd-btn-ghost"
+                          style={{ minHeight: 38, padding: "0 13px", fontSize: "0.76rem" }}
                           onClick={() => setShowHint((v) => !v)}
                           aria-expanded={showHint}
-                          className={`min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-sans font-semibold transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                            showHint
-                              ? "bg-natural-clay/15 border-natural-clay/50 text-natural-clay"
-                              : "bg-natural-bg/65 border-natural-border/70 text-natural-charcoal/70 hover:border-natural-clay/45 hover:text-natural-clay"
-                          }`}
                         >
-                          <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-                          <span>{showHint ? "Hide Hint" : "Show Hint"}</span>
+                          <Lightbulb size={13} aria-hidden="true" />
+                          <span>{showHint ? "Hide Hint" : "Hint (H)"}</span>
                         </button>
 
                         {!tileSubmitted && (
                           <button
                             type="button"
+                            className="gd-btn-primary"
                             disabled={placedTiles.length !== currentQ.bankTiles.length}
                             onClick={handleSubmitTiles}
-                            className={`min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-sans font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest ${
-                              placedTiles.length === currentQ.bankTiles.length
-                                ? "bg-natural-forest text-natural-bg cursor-pointer hover:opacity-95 shadow-xs"
-                                : "bg-natural-border/40 text-natural-charcoal/40 cursor-not-allowed"
-                            }`}
                           >
-                            <Check className="w-4 h-4" />
+                            <Check size={15} aria-hidden="true" />
                             <span>Check Sentence</span>
                           </button>
                         )}
                       </div>
 
                       {showHint && (
-                        <div className="flex gap-2 text-xs text-natural-charcoal/80 bg-natural-bg/60 border border-natural-border/50 p-3 rounded-xl">
-                          <Lightbulb className="w-3.5 h-3.5 text-natural-clay shrink-0 mt-0.5" />
+                        <div className="gd-hint-box">
+                          <Lightbulb size={14} style={{ color: "var(--gd-gold)", flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                           <span>{currentQ.hint}</span>
                         </div>
                       )}
@@ -779,7 +836,6 @@ export default function GrammarDojoPractice({
                   </>
                 )}
 
-                {/* ── POST-ANSWER FEEDBACK & AUDIO PANEL ───────────────────── */}
                 <AnimatePresence>
                   {isAnswered && (
                     <motion.div
@@ -787,104 +843,85 @@ export default function GrammarDojoPractice({
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReducedMotion ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.18 }}
-                      className="border-t border-natural-border/60 pt-4 flex flex-col gap-4"
+                      className="gd-feedback-panel"
                     >
-                      <div
-                        className={`flex flex-col sm:flex-row gap-3.5 rounded-2xl p-4 border ${
-                          isCurrentCorrect
-                            ? "bg-natural-forest/10 border-natural-forest/35"
-                            : "bg-natural-terracotta/10 border-natural-terracotta/35"
-                        }`}
-                      >
-                        <div className="flex sm:flex-col items-center sm:justify-center gap-2 shrink-0">
-                          <span
-                            className={`text-2xl font-serif font-black border-2 px-2.5 py-0.5 rounded-lg ${
-                              isCurrentCorrect
-                                ? "border-natural-forest text-natural-forest"
-                                : "border-natural-terracotta text-natural-terracotta"
-                            }`}
+                      <div className="gd-feedback-row">
+                        <span
+                          className={`gd-seal${isCurrentCorrect ? "" : " is-wrong"}`}
+                          aria-label={isCurrentCorrect ? "Correct" : "Review"}
+                        >
+                          {isCurrentCorrect ? "正" : "誤"}
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: "0.84rem",
+                              fontWeight: 600,
+                              color: isCurrentCorrect ? "var(--gd-ink)" : "var(--gd-err)",
+                            }}
                           >
-                            {isCurrentCorrect ? "正" : "誤"}
-                          </span>
-                          <span
-                            className={`text-[11px] font-sans font-bold uppercase tracking-wider ${
-                              isCurrentCorrect
-                                ? "text-natural-forest"
-                                : "text-natural-terracotta"
-                            }`}
-                          >
-                            {isCurrentCorrect ? "Correct" : "Review"}
-                          </span>
-                        </div>
-
-                        <div className="flex-1 flex gap-3 items-start min-w-0">
-                          <div className="w-9 h-9 rounded-full border border-natural-forest/25 bg-natural-bg overflow-hidden shrink-0">
-                            <img
-                              src={companionImg}
-                              alt="Astra-chan"
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover scale-105"
-                            />
-                          </div>
-
-                          <div className="flex-1 min-w-0 text-xs text-natural-charcoal">
-                            <p className="font-sans font-medium leading-relaxed">
-                              {isCurrentCorrect
-                                ? "素晴らしい！ Clean sentence structure—marked as studied in your Dojo progress."
-                                : `Almost! Compare your answer with the natural pattern for ${currentQ.patternLabel} below:`}
-                            </p>
-
-                            <div className="mt-2.5 bg-natural-bg/80 border border-natural-border/60 p-3 rounded-xl flex items-center justify-between gap-3">
-                              <div className="min-w-0">
-                                <p className="font-serif font-bold text-base text-natural-charcoal select-text">
-                                  {solvedSentence}
-                                </p>
-                                {showRomaji && (
-                                  <p className="font-mono text-[11px] text-natural-charcoal/65 mt-0.5 select-text">
-                                    {solvedRomaji}
-                                  </p>
+                            {isCurrentCorrect
+                              ? "Clean structure — marked as studied."
+                              : `Natural form for ${currentQ.patternLabel}:`}
+                          </p>
+                          <div className="flex items-center justify-between gap-3 mt-1.5">
+                            <div className="min-w-0">
+                              <p
+                                className="font-serif font-bold text-lg select-text"
+                                style={{ color: "var(--color-natural-charcoal)", margin: 0 }}
+                              >
+                                {solvedSentence}
+                              </p>
+                              {showKana &&
+                                currentQ.kind === "tiles" &&
+                                currentQ.reading !== currentQ.japanese && (
+                                  <p className="gd-ex-kana select-text">{currentQ.reading}</p>
                                 )}
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={() => speakJapanese(solvedSentence)}
-                                className="min-h-[40px] min-w-[40px] p-2 bg-natural-card border border-natural-border hover:border-natural-forest text-natural-forest rounded-xl transition cursor-pointer shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest"
-                                title="Listen to full sentence"
-                                aria-label="Listen to full sentence"
-                              >
-                                <Volume2 className="w-4 h-4" />
-                              </button>
+                              {showRomaji && (
+                                <p className="gd-ex-romaji select-text">{solvedRomaji}</p>
+                              )}
                             </div>
 
-                            <div className="mt-2 flex items-center">
-                              <button
-                                type="button"
-                                onClick={() => onInspectPattern(currentQ.patternId)}
-                                className="text-xs font-sans font-semibold text-natural-forest hover:underline cursor-pointer"
-                              >
-                                Open lesson for {currentQ.patternLabel} →
-                              </button>
-                            </div>
+                            <button
+                              type="button"
+                              className="gd-icon-btn"
+                              onClick={() => speakJapanese(solvedSentence)}
+                              title="Listen (R)"
+                              aria-label="Listen to solved sentence"
+                            >
+                              <Volume2 size={15} aria-hidden="true" />
+                            </button>
                           </div>
+
+                          <button
+                            type="button"
+                            className="gd-text-btn"
+                            style={{ paddingLeft: 0, marginTop: 4, color: "var(--gd-gold)" }}
+                            onClick={() => onInspectPattern(currentQ.patternId)}
+                          >
+                            Open lesson for {currentQ.patternLabel} →
+                          </button>
                         </div>
                       </div>
 
                       <button
                         type="button"
+                        className="gd-btn-primary"
+                        style={{ width: "100%" }}
                         onClick={handleAdvance}
-                        className="min-h-[46px] w-full py-3 px-5 rounded-2xl bg-natural-forest hover:opacity-95 text-natural-bg font-sans font-bold text-sm cursor-pointer transition flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-natural-forest"
                       >
-                        <span>
-                          {isLastQ ? "View Practice Summary" : "Next Question"}
-                        </span>
-                        <ArrowRight className="w-4 h-4" />
+                        <span>{isLastQ ? "View Summary" : "Next Question"}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
                       </button>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </motion.section>
             </AnimatePresence>
+
+            <p className="gd-kbd-hint">1–4 choose · H hint · R listen · Enter continue</p>
           </div>
         )
       )}

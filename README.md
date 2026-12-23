@@ -16,7 +16,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (Lesson 1 live, more coming) · spaced repetition · practice quizzes and friendly duels · 6 app themes and 4 study appearances · English and Japanese interface
+**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (Lessons 1–2 live, Lesson 3 on the way) · spaced repetition · practice quizzes and friendly duels · 5 app themes and 4 study appearances · English and Japanese interface
 
 ![Astra-chan's Study Room — the atmospheric home screen](docs/study-room.png)
 
@@ -82,7 +82,7 @@ The home screen is Astra-chan's room, and each object is a destination:
 - **Kanji** — 145 N5-level cards with meanings, readings, stroke counts and example sentences. A Digital / Written / Compare specimen shows a kanji in a clean font and a handwriting-style font, and a recall mode hides the answers so you can test yourself.
 - **Kanji Practice Station** — Watch, Trace, Write and Review, using real stroke paths ([KanjiVG](#credits-and-licenses)), reduced-motion controls, and optional AI feedback on your drawing. A Word Family panel groups curated vocabulary by reading (13 kanji so far).
 - **N5 vocabulary** — 900 words across 12 categories.
-- **Grammar Dojo** — 28 N5 patterns in 5 chapters, with audio, search and filters, a romaji toggle, and fill-in-the-blank practice.
+- **Grammar Dojo (*Ink & Starlight Folio*)** — 28 N5 patterns across 5 open-glass chapters with a searchable curriculum atlas, interactive sentence blueprint that highlights matching word roles across examples, kana/romaji/English recall toggles, contrast notes, inline quick checks, weak-spot review, and a keyboard-friendly cloze and sentence-tile practice stage.
 - **Reference Charts** — numbers, counters, time, verb groups, adjectives and particles, plus 50+ natural conversation phrases with register labels (casual, polite, slang), usage notes and short dialogues.
 - **Interactive Mastery Sandbox** — a counter builder, a live verb-conjugation worksheet and a 31-day ledger of irregular date readings.
 
@@ -91,12 +91,15 @@ The home screen is Astra-chan's room, and each object is a destination:
   <img src="docs/kanji-panel.png" alt="Kanji study panel — digital and written forms, readings, example words and tracing practice" width="49%" />
 </p>
 <p align="center">
-  <img src="docs/grammar-dojo.png" alt="Grammar Dojo — an N5 grammar pattern with structure blueprint and example sentences" width="49%" />
-  <img src="docs/reference-charts.png" alt="Reference Charts — Time and Date tab with days of the week and calendar months" width="49%" />
+  <img src="docs/grammar-dojo.png" alt="Grammar Dojo — Ink & Starlight Folio curriculum atlas with progress bar, search, and chapter bands in Washi Parchment" width="49%" />
+  <img src="docs/grammar-dojo-practice.png" alt="Grammar Dojo Practice — calm centered sentence-tile drill with scope filters and keyboard shortcuts" width="49%" />
 </p>
 <p align="center">
+  <img src="docs/reference-charts.png" alt="Reference Charts — Time and Date tab with days of the week and calendar months" width="49%" />
   <img src="docs/mastery-sandbox.png" alt="Interactive Mastery Sandbox — building a custom counter quantity in real time" width="49%" />
-  <img src="docs/character-grid.png" alt="The Learn screen with the Atmosphere panel open — scene, look, particles and background controls" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/character-grid.png" alt="The Learn screen with the Atmosphere panel open — scene, look, particles and background controls" width="60%" />
 </p>
 
 ### Practice — Astra's atelier
@@ -165,7 +168,7 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 ### Listening Room
 
-A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — currently shipping with **Lesson 1: Nice to meet you** (`はじめまして`, ~3 minutes), with more lessons on the way.
+A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — currently shipping with **Lesson 1: Nice to meet you** (`はじめまして`, ~3 min) and **Lesson 2: Yes or no?** (`ですか`, ~4 min), with **Lesson 3** on the way.
 
 - **Synced kinetic subtitles** — English narration flows as soft serif captions while Japanese study phrases glow in the center with romaji and meaning underneath, plus a subtle timing underline.
 - **Listening modes** — switch between **Full** (Japanese + romaji/meaning), **Script** (Japanese/text only) and **Ear** (softly veiled lines you tap to peek), plus an **A / A+** size toggle.
@@ -174,8 +177,8 @@ A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm
 - **Shared glass toggle** — switch between **Clear Glass** and **Frosted Blur** (shared with Profile), with zero AI API calls required.
 
 <p align="center">
-  <img src="docs/listening-shelf.png" alt="Listening Room shelf featuring Lesson 1 with Astra's portrait, resume progress and Frosted Blur glass" width="49%" />
-  <img src="docs/listening-room.png" alt="Listening Room player showing synced glowing Japanese subtitles, subtitle modes and floating playback deck" width="49%" />
+  <img src="docs/listening-shelf.png" alt="Listening Room shelf in Washi Parchment featuring Lessons 1 and 2 with Astra's portrait, resume progress and Clear Glass" width="49%" />
+  <img src="docs/listening-room.png" alt="Listening Room player in Washi Parchment showing synced glowing Japanese subtitles, subtitle modes and floating playback deck" width="49%" />
 </p>
 
 ### Review Deck (spaced repetition)
@@ -201,12 +204,12 @@ A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm
 - **Language** — switch the whole interface between English and Japanese.
 
 <p align="center">
-  <img src="docs/profile.png" alt="Redesigned Celestial Sanctuary Profile with Astra Mirror on the right, rotating Japanese phrase card and constellation rank strip" width="100%" />
+  <img src="docs/profile.png" alt="Celestial Sanctuary Profile in Washi Parchment with late-night sleepy Astra Mirror, rotating Japanese phrase card and constellation rank strip" width="100%" />
 </p>
 
 ### Look and atmosphere
 
-- **Two separate appearance choices.** The **app theme** has six options: Washi Parchment, Classic Dark, Cosmic Witch, Emerald Jade, Autumn Maple and Cyber Tokyo, each with a matching shift in Astra's dialogue. The **study appearance** (Practice, quizzes and duels) has four: Rainy Atelier, Forgotten Railway, Morning Lilies and Quiet Afternoon. Older saved choices are migrated.
+- **Two separate appearance choices.** The **app theme** has five options: Washi Parchment, Cosmic Witch, Emerald Jade, Autumn Maple and Cyber Tokyo, each with a matching shift in Astra's dialogue. The **study appearance** (Practice, quizzes and duels) has four: Rainy Atelier, Forgotten Railway, Morning Lilies and Quiet Afternoon. Older saved choices (including the retired Classic Dark, which shared Cosmic Witch's palette) are migrated.
 - **Study Room scenes.** Four background scenes, named by slot (Scene 1–4) so any image can be swapped without a name becoming wrong, with optional auto-cycle, blur, opacity and intensity controls. The Reading Room window can follow the active scene.
 - **Particles.** Snow, sakura and maple petals, sparkles, rain and floating Japanese characters, with theme-specific palettes and smooth crossfades between effects.
 - **Music and fonts.** Five music tracks, and a choice of Noto Sans JP or Klee One.
@@ -353,12 +356,13 @@ Recently shipped:
 - [x] Separate app theme and study appearance, plus renamed background scenes
 - [x] Profile redesign (*Celestial Sanctuary*) with Astra Mirror, time-of-day portraits, compact settings drawer, and Clear Glass / Frosted Blur toggle
 - [x] Guided Tour remake with waving welcome postcard, smooth spotlight transitions, and stable mobile bottom sheet
-- [x] Listening Room (*Starlight Lyric Stage*) launched with Lesson 1, synced kinetic subtitles, spoiler-safe challenges, and completion screen
+- [x] Listening Room (*Starlight Lyric Stage*) launched with Lessons 1–2, synced kinetic subtitles, spoiler-safe challenges, and completion screen
+- [x] Grammar Dojo remake (*Ink & Starlight Folio*) with curriculum atlas, interactive sentence blueprint, weak-spot review, and keyboard-friendly practice stage
 - [x] Scroll-driven Practice entrance with loading readiness and a still fallback
 
 Still open:
 
-- [ ] More Listening Room lessons (and optional custom lesson cover art)
+- [ ] More Listening Room lessons (Lesson 3 on the way, plus optional custom lesson cover art)
 - [ ] N4 vocabulary expansion
 - [ ] Mobile app version
 - [ ] Independent Japanese-language review of the 60-word *In words* kanji quiz pool

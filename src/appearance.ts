@@ -29,7 +29,7 @@ export function appearanceLabel(theme: string): string {
 export const LEGACY_THEMES: {id:ThemeId; title:string}[] = [
   {id:'light',title:'Washi Parchment'}, {id:'dark-cosmic',title:'Cosmic Witch'},
   {id:'dark-emerald',title:'Emerald Jade'}, {id:'dark-maple',title:'Autumn Maple'},
-  {id:'dark-cyber',title:'Cyber Tokyo'}, {id:'dark',title:'Classic Dark'},
+  {id:'dark-cyber',title:'Cyber Tokyo'},
 ];
 export function studyTokens(theme: string | undefined, phase?: string): Record<string,string> {
   const p = STUDY_PALETTES[studyTheme(theme)];

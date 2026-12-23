@@ -109,7 +109,7 @@ export interface GrammarPattern {
   tileItems: GrammarTileItem[];
 }
 
-export type PracticeScopeId = "all" | "studied" | GrammarChapterId;
+export type PracticeScopeId = "all" | "studied" | "weak" | GrammarChapterId;
 export type PracticeFormatId = "mixed" | "cloze" | "tiles";
 
 export const GRAMMAR_CHAPTERS: GrammarChapterMeta[] = [

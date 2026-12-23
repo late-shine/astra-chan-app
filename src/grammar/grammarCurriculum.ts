@@ -202,7 +202,8 @@ function createClozeQuestion(
 
 export function resolvePracticeScopePatterns(
   scope: PracticeScopeId,
-  studiedIds: ReadonlySet<string>
+  studiedIds: ReadonlySet<string>,
+  weakIds: ReadonlySet<string> = new Set()
 ): { patterns: GrammarPattern[]; scopeLabel: string } {
   if (scope === "all") {
     return { patterns: GRAMMAR_PATTERNS, scopeLabel: "All N5 Chapters (28 Patterns)" };
@@ -212,6 +213,13 @@ export function resolvePracticeScopePatterns(
     return {
       patterns: studied,
       scopeLabel: `Studied Patterns (${studied.length})`,
+    };
+  }
+  if (scope === "weak") {
+    const weak = GRAMMAR_PATTERNS.filter((p) => weakIds.has(p.id));
+    return {
+      patterns: weak,
+      scopeLabel: `Needs Review (${weak.length})`,
     };
   }
   const chapter = GRAMMAR_CHAPTER_BY_ID[scope];
@@ -228,14 +236,29 @@ export function buildPracticeSession(options: {
   scope: PracticeScopeId;
   format: PracticeFormatId;
   studiedIds: ReadonlySet<string>;
+  weakIds?: ReadonlySet<string>;
   singlePatternId?: string | null;
+  patternIds?: readonly string[] | null;
   maxQuestions?: number;
 }): PracticeQuestion[] {
-  const { scope, format, studiedIds, singlePatternId = null, maxQuestions = 10 } = options;
+  const {
+    scope,
+    format,
+    studiedIds,
+    weakIds = new Set(),
+    singlePatternId = null,
+    patternIds = null,
+    maxQuestions = 10,
+  } = options;
 
-  const targetPatterns = singlePatternId && GRAMMAR_PATTERN_BY_ID[singlePatternId]
-    ? [GRAMMAR_PATTERN_BY_ID[singlePatternId]]
-    : resolvePracticeScopePatterns(scope, studiedIds).patterns;
+  const targetPatterns =
+    patternIds && patternIds.length > 0
+      ? patternIds
+          .map((id) => GRAMMAR_PATTERN_BY_ID[id])
+          .filter((pattern): pattern is GrammarPattern => Boolean(pattern))
+      : singlePatternId && GRAMMAR_PATTERN_BY_ID[singlePatternId]
+        ? [GRAMMAR_PATTERN_BY_ID[singlePatternId]]
+        : resolvePracticeScopePatterns(scope, studiedIds, weakIds).patterns;
 
   if (targetPatterns.length === 0) return [];
 

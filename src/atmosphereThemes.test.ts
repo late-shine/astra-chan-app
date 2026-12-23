@@ -31,7 +31,7 @@ test("every app theme has a complete particle palette", () => {
 test("getThemeParticlePalette falls back gracefully for unknown themes", () => {
   const fallback = getThemeParticlePalette("unknown-theme");
   assert.equal(fallback.id, "dark-cosmic");
-  assert.equal(getThemeParticlePalette("dark").id, "dark");
+  assert.equal(getThemeParticlePalette("dark").id, "dark-cosmic");
 });
 
 test("resolveEffectiveParticles maps auto, both, none, and explicit modes", () => {

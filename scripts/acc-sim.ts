@@ -107,7 +107,7 @@ check("defaults are self-consistent (sanitize keeps every key)",
   PREFERENCE_KEYS.every((key) => key in sanitizePreferenceValues(DEFAULT_PREFERENCES)));
 check("every preference has a storage key", PREFERENCE_KEYS.every((key) => !!PREFERENCE_STORAGE_KEYS[key]));
 check("storage keys are unique", new Set(Object.values(PREFERENCE_STORAGE_KEYS)).size === PREFERENCE_KEYS.length);
-check("six app palettes independent of quiz appearance", THEME_IDS.length === 6);
+check("five app palettes independent of quiz appearance", THEME_IDS.length === 5);
 
 const garbage = sanitizePreferenceValues({
   theme: "neon", fontStyle: 5, language: "fr", showRomaji: "yes", bgBlur: 99, bgOpacity: null,
@@ -120,11 +120,13 @@ check("sanitize tolerates non-objects",
 check("bgBlur bounds are inclusive", sanitizePreferenceValues({ bgBlur: 0 }).bgBlur === 0 && sanitizePreferenceValues({ bgBlur: 20 }).bgBlur === 20);
 check("bgBlur rejects NaN/Infinity",
   !("bgBlur" in sanitizePreferenceValues({ bgBlur: NaN })) && !("bgBlur" in sanitizePreferenceValues({ bgBlur: Infinity })));
+check("retired Classic Dark migrates to Cosmic Witch",
+  sanitizePreferenceValues({ theme: "dark" }).theme === "dark-cosmic");
 check("completePreferences fills gaps from defaults",
-  completePreferences({ theme: "dark" }).language === "en" && completePreferences({ theme: "dark" }).theme === "dark");
+  completePreferences({ theme: "dark-cosmic" }).language === "en" && completePreferences({ theme: "dark-cosmic" }).theme === "dark-cosmic");
 
 check("quiz defaults preserve the existing envelope and scalar defaults",
-  completePreferences({ theme: "dark" }).quizLength === 10 && DEFAULT_PREFERENCES.quizAutoNext &&
+  completePreferences({ theme: "dark-cosmic" }).quizLength === 10 && DEFAULT_PREFERENCES.quizAutoNext &&
   DEFAULT_PREFERENCES.quizKanaStagesMask === 1 && DEFAULT_PREFERENCES.quizSubject === "kana");
 check("invalid quiz values are omitted and category IDs are validated",
   JSON.stringify(sanitizePreferenceValues({ quizLength: "20", quizAutoNext: 0, quizKanaStagesMask: 0,
@@ -156,13 +158,13 @@ check("invalid quiz values are omitted and category IDs are validated",
     resolved.envelope.values.quizLength === 20 && resolved.envelope.values.quizKanaStagesMask === 1);
 }
 
-check("envelope: rejects missing updatedAt", sanitizeEnvelope({ values: { theme: "dark" } }) === null);
+check("envelope: rejects missing updatedAt", sanitizeEnvelope({ values: { theme: "dark-cosmic" } }) === null);
 check("envelope: rejects non-finite / non-positive updatedAt",
-  sanitizeEnvelope({ values: { theme: "dark" }, updatedAt: NaN }) === null &&
-  sanitizeEnvelope({ values: { theme: "dark" }, updatedAt: 0 }) === null &&
-  sanitizeEnvelope({ values: { theme: "dark" }, updatedAt: "123" }) === null);
+  sanitizeEnvelope({ values: { theme: "dark-cosmic" }, updatedAt: NaN }) === null &&
+  sanitizeEnvelope({ values: { theme: "dark-cosmic" }, updatedAt: 0 }) === null &&
+  sanitizeEnvelope({ values: { theme: "dark-cosmic" }, updatedAt: "123" }) === null);
 check("envelope: rejects all-invalid values", sanitizeEnvelope({ values: { theme: "nope" }, updatedAt: T0 }) === null);
-check("envelope: accepts partial values", sanitizeEnvelope({ values: { theme: "dark" }, updatedAt: T0 })?.values.theme === "dark");
+check("envelope: accepts partial values", sanitizeEnvelope({ values: { theme: "dark-cosmic" }, updatedAt: T0 })?.values.theme === "dark-cosmic");
 
 // ─── 2. localStorage mapping keeps the pre-ACC-1 formats ────────────────────
 
@@ -240,9 +242,9 @@ section("Preferences: localStorage mapping");
 }
 {
   const data = installFakeStorage();
-  const envelope: SyncedPreferences = { values: withValues({ theme: "dark" }), updatedAt: T0 };
+  const envelope: SyncedPreferences = { values: withValues({ theme: "dark-cosmic" }), updatedAt: T0 };
   writePreferencesEnvelope(envelope);
-  check("envelope round-trips through its own key", readPreferencesEnvelope()?.updatedAt === T0 && readPreferencesEnvelope()?.values.theme === "dark");
+  check("envelope round-trips through its own key", readPreferencesEnvelope()?.updatedAt === T0 && readPreferencesEnvelope()?.values.theme === "dark-cosmic");
   data.set(PREFERENCES_ENVELOPE_KEY, "{not json");
   check("a corrupt envelope reads as null, not an exception", readPreferencesEnvelope() === null);
 }
@@ -266,8 +268,8 @@ const cloudEnv = (updatedAt: number, patch: Partial<UserPreferences>): SyncedPre
     serializePreferences(completePreferences(r.envelope!.values)) === serializePreferences(customised));
 }
 {
-  const local = cloudEnv(T0 - 5, { theme: "dark" });
-  const r = resolvePreferences({ local, cloud: null, snapshot: withValues({ theme: "dark" }), now: T0 });
+  const local = cloudEnv(T0 - 5, { theme: "dark-cosmic" });
+  const r = resolvePreferences({ local, cloud: null, snapshot: withValues({ theme: "dark-cosmic" }), now: T0 });
   check("no cloud, stamped local → local kept as-is", r.source === "local" && r.envelope === local && r.apply === null);
 }
 {
@@ -284,19 +286,19 @@ const cloudEnv = (updatedAt: number, patch: Partial<UserPreferences>): SyncedPre
   check("…and un-synced local keys are kept in the stored copy", r.envelope?.values.theme === "dark-emerald");
 }
 {
-  const local = cloudEnv(T0 + 10, { theme: "dark" });
+  const local = cloudEnv(T0 + 10, { theme: "dark-cosmic" });
   const cloud = cloudEnv(T0, { theme: "light", language: "ja" });
   const r = resolvePreferences({ local, cloud, snapshot: local.values as UserPreferences, now: T0 + 20 });
   check("both stamped, local newer → local wins, nothing applied", r.source === "local" && r.apply === null && r.envelope === local);
 }
 {
-  const local = cloudEnv(T0, { theme: "dark" });
+  const local = cloudEnv(T0, { theme: "dark-cosmic" });
   const cloud = cloudEnv(T0 + 10, { theme: "light", language: "ja" });
   const r = resolvePreferences({ local, cloud, snapshot: local.values as UserPreferences, now: T0 + 20 });
   check("both stamped, cloud newer → cloud wins", r.source === "cloud" && r.apply?.language === "ja");
 }
 {
-  const local = cloudEnv(T0, { theme: "dark" });
+  const local = cloudEnv(T0, { theme: "dark-cosmic" });
   const cloud = cloudEnv(T0, { theme: "light" });
   const r = resolvePreferences({ local, cloud, snapshot: local.values as UserPreferences, now: T0 + 20 });
   check("tie → local wins (no needless re-apply)", r.source === "local" && r.apply === null);
@@ -313,10 +315,10 @@ const cloudEnv = (updatedAt: number, patch: Partial<UserPreferences>): SyncedPre
 }
 {
   // Partial cloud copy (older/newer client): missing keys keep this device's value.
-  const cloud: SyncedPreferences = { values: { theme: "dark" }, updatedAt: T0 };
+  const cloud: SyncedPreferences = { values: { theme: "dark-cosmic" }, updatedAt: T0 };
   const r = resolvePreferences({ local: null, cloud, snapshot: withValues({ language: "ja" }), now: T0 + 1 });
   check("partial cloud copy does not reset the other settings",
-    r.envelope?.values.language === "ja" && r.envelope?.values.theme === "dark" && r.apply?.language === undefined);
+    r.envelope?.values.language === "ja" && r.envelope?.values.theme === "dark-cosmic" && r.apply?.language === undefined);
 }
 {
   const bad = sanitizeEnvelope({ values: { theme: "nope" }, updatedAt: T0 });
