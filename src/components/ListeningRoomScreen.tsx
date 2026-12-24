@@ -35,6 +35,7 @@ import astraListenImg from "../assets/images/astra-deep-afk.webp";
 import astraHintImg from "../assets/images/astra-wondering.webp";
 import {
   LESSON_CATALOG,
+  LESSON_UNITS,
   PLAYBACK_RATES,
   clampTime,
   cleanLessonTitle,
@@ -640,7 +641,11 @@ export default function ListeningRoomScreen({
     startPlayback("main", 0, true);
   };
 
-  const featured = LESSON_CATALOG[0];
+  // Big card: a half-heard lesson first, else the first unheard one, else the latest
+  const featured =
+    LESSON_CATALOG.find((item) => readSavedSeconds(item.saveKey) > 0) ??
+    LESSON_CATALOG.find((item) => !readCompleted(item.completedKey)) ??
+    LESSON_CATALOG[LESSON_CATALOG.length - 1];
   const featuredSaved = useMemo(() => readSavedSeconds(featured.saveKey), [featured.saveKey, progressRev]);
   const featuredDone = useMemo(() => readCompleted(featured.completedKey), [featured.completedKey, progressRev]);
   const featuredPct = getProgressPercent(featuredSaved, featured.durationSec);
@@ -782,35 +787,55 @@ export default function ListeningRoomScreen({
               </div>
             </div>
 
-            {LESSON_CATALOG.length > 1 && (
-              <div className="lr-catalog-grid">
-                {LESSON_CATALOG.slice(1).map((item) => {
-                  const saved = readSavedSeconds(item.saveKey);
-                  const done = readCompleted(item.completedKey);
-                  return (
-                    <motion.button
-                      key={item.id}
-                      type="button"
-                      whileTap={tapScale}
-                      className="lr-glass-card lr-shelf-card"
-                      onClick={() => openLesson(item, false)}
-                    >
-                      <div className="lr-eyebrow-row">
-                        <span className="lr-chip">{item.durationLabel}</span>
-                        {done && (
-                          <span className="lr-chip lr-chip--done">
-                            <Check className="w-3 h-3" aria-hidden="true" /> Listened
-                          </span>
-                        )}
-                        {!done && saved > 0 && <span className="lr-chip">{formatClock(saved)}</span>}
-                      </div>
-                      <strong className="font-serif text-base text-natural-forest">{item.title}</strong>
-                      <span className="text-xs text-natural-clay font-serif font-bold">{item.jpSubtitle}</span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            )}
+            {LESSON_UNITS.map((unit) => {
+              const lessons = LESSON_CATALOG.filter((item) => unit.lessonIds.includes(item.id));
+              const heard = lessons.filter((item) => readCompleted(item.completedKey)).length;
+              return (
+                <section key={unit.id} className="lr-glass-card lr-unit" aria-labelledby={`${unit.id}-title`}>
+                  <header className="lr-unit__head">
+                    <div>
+                      <h3 id={`${unit.id}-title`} className="lr-unit__title">{unit.title}</h3>
+                      <p className="lr-unit__summary">{unit.summary}</p>
+                    </div>
+                    {/* One star per lesson; it lights once that lesson has been heard */}
+                    <div className="lr-unit__stars" role="img" aria-label={`${heard} of ${lessons.length} lessons heard`}>
+                      {lessons.map((item) => (
+                        <span key={item.id} className={readCompleted(item.completedKey) ? "is-lit" : ""} aria-hidden="true">★</span>
+                      ))}
+                    </div>
+                  </header>
+
+                  <ol className="lr-unit__list">
+                    {lessons.map((item) => {
+                      const saved = readSavedSeconds(item.saveKey);
+                      const done = readCompleted(item.completedKey);
+                      const loading = loadPct !== null && activeEntry.id === item.id;
+                      const [number, name] = item.title.split(": ");
+                      return (
+                        <li key={item.id}>
+                          <motion.button
+                            type="button"
+                            whileTap={tapScale}
+                            className={`lr-unit__row${item.id === featured.id ? " is-next" : ""}`}
+                            onClick={() => openLesson(item, false)}
+                          >
+                            <span className="lr-unit__num" aria-label={number}>{number.replace("Lesson ", "")}</span>
+                            <span className="lr-unit__name">
+                              <strong>{name}</strong>
+                              <span>{item.jpSubtitle}</span>
+                            </span>
+                            <span className="lr-unit__meta">
+                              {done && <Check className="w-3.5 h-3.5 lr-unit__check" aria-label="Listened" />}
+                              {loading ? `${loadPct}%` : !done && saved > 0 ? `at ${formatClock(saved)}` : item.durationLabel}
+                            </span>
+                          </motion.button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              );
+            })}
 
             <p className="lr-shelf-credit">Voices crafted with ElevenLabs</p>
           </motion.section>

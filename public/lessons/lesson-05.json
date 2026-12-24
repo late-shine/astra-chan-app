@@ -1,0 +1,544 @@
+{
+ "title": "Lesson 5: The night Sora woke up · elevenlabs.io",
+ "main": {
+  "file": "lesson-05.mp3",
+  "duration": 424.89,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんにちは, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 2.02,
+    "text": "This is lesson five, the last lesson of Unit One.",
+    "sub": ""
+   },
+   {
+    "start": 6.08,
+    "text": "No new grammar today. Just one big story, and everything you already know.",
+    "sub": ""
+   },
+   {
+    "start": 12.85,
+    "text": "But first, something strange.",
+    "sub": ""
+   },
+   {
+    "start": 15.5,
+    "text": "My telescope remembers voices.",
+    "sub": ""
+   },
+   {
+    "start": 18.21,
+    "text": "Listen to each one, then answer me.",
+    "sub": ""
+   },
+   {
+    "start": 21.6,
+    "text": "はじめまして。",
+    "sub": "hajimemashite"
+   },
+   {
+    "start": 23.87,
+    "text": "わたしはユキです。",
+    "sub": "watashi wa Yuki desu"
+   },
+   {
+    "start": 26.49,
+    "text": "東京の学生です。",
+    "sub": "Tōkyō no gakusei desu"
+   },
+   {
+    "start": 28.91,
+    "text": "よろしくお願いします。",
+    "sub": "yoroshiku onegaishimasu"
+   },
+   {
+    "start": 31.77,
+    "text": "Who was that, and what does she do?",
+    "sub": ""
+   },
+   {
+    "start": 39.5,
+    "text": "Yuki, a student in Tokyo.",
+    "sub": ""
+   },
+   {
+    "start": 43.41,
+    "text": "いいえ、東京じゃないです。",
+    "sub": "iie, Tōkyō janai desu"
+   },
+   {
+    "start": 45.54,
+    "text": "京都の先生です。",
+    "sub": "Kyōto no sensei desu"
+   },
+   {
+    "start": 48.15,
+    "text": "Next one. Where is this teacher?",
+    "sub": ""
+   },
+   {
+    "start": 56.04,
+    "text": "Not in Tokyo. In Kyoto.",
+    "sub": ""
+   },
+   {
+    "start": 60.04,
+    "text": "いいえ。ねこの本です。",
+    "sub": "iie. neko no hon desu"
+   },
+   {
+    "start": 63.32,
+    "text": "Next. What kind of book is it?",
+    "sub": ""
+   },
+   {
+    "start": 71.09,
+    "text": "A book about cats.",
+    "sub": ""
+   },
+   {
+    "start": 74.34,
+    "text": "アストラさんのぼうしです！",
+    "sub": "Asutora-san no boushi desu"
+   },
+   {
+    "start": 78.08,
+    "text": "And the last one. Whose hat is it?",
+    "sub": ""
+   },
+   {
+    "start": 85.55,
+    "text": "Mine. It was mine.",
+    "sub": ""
+   },
+   {
+    "start": 89.15,
+    "text": "Moving on.",
+    "sub": ""
+   },
+   {
+    "start": 91.48,
+    "text": "Story time. Chapter one, the hat that breathes.",
+    "sub": ""
+   },
+   {
+    "start": 96.4,
+    "text": "It is very late. Yuki points up at my telescope.",
+    "sub": ""
+   },
+   {
+    "start": 101.43,
+    "text": "アストラさん、あれは、なんですか。",
+    "sub": "Asutora-san, are wa nan desu ka · Astra, what is that up there?"
+   },
+   {
+    "start": 105.44,
+    "text": "あれは、わたしのぼうしです。",
+    "sub": "are wa watashi no boushi desu · That is my hat."
+   },
+   {
+    "start": 109.58,
+    "text": "あれは… ねこですか。",
+    "sub": "are wa… neko desu ka · Is that… a cat?"
+   },
+   {
+    "start": 112.72,
+    "text": "ソラさん？ソラさんですか。",
+    "sub": "Sora-san? Sora-san desu ka · Sora? Is that you?"
+   },
+   {
+    "start": 116.01,
+    "text": "いいえ… わたしは、ぼうしです。",
+    "sub": "iie… watashi wa boushi desu · No… I am a hat."
+   },
+   {
+    "start": 121.76,
+    "text": "ソラさんは、ぼうしじゃないです！",
+    "sub": "Sora-san wa boushi janai desu · Sora, you are not a hat!"
+   },
+   {
+    "start": 125.87,
+    "text": "Quick question. What did Sora claim to be?",
+    "sub": ""
+   },
+   {
+    "start": 133.17,
+    "text": "A hat. Sora said, “I am a hat.” It was not convincing.",
+    "sub": ""
+   },
+   {
+    "start": 140.28,
+    "text": "Chapter two. The cat comes down, and starts touching everything.",
+    "sub": ""
+   },
+   {
+    "start": 146.16,
+    "text": "にゃあ… これは、だれのペンですか。",
+    "sub": "nyaa… kore wa dare no pen desu ka · Meow… whose pen is this?"
+   },
+   {
+    "start": 150.95,
+    "text": "それは、わたしのペンです。",
+    "sub": "sore wa watashi no pen desu · That is my pen."
+   },
+   {
+    "start": 154.48,
+    "text": "それは、なんですか。",
+    "sub": "sore wa nan desu ka · What is that?"
+   },
+   {
+    "start": 157.37,
+    "text": "これは、かさです。ソラさんのかさです。",
+    "sub": "kore wa kasa desu. Sora-san no kasa desu · This is an umbrella. It is yours."
+   },
+   {
+    "start": 162.03,
+    "text": "それは、ソラさんのとけいですか。",
+    "sub": "sore wa Sora-san no tokei desu ka · Is that your watch?"
+   },
+   {
+    "start": 165.76,
+    "text": "はい。これは、わたしのとけいです。",
+    "sub": "hai. kore wa watashi no tokei desu · Yes. This is my watch."
+   },
+   {
+    "start": 170.39,
+    "text": "Quick question. Whose pen did Sora find?",
+    "sub": ""
+   },
+   {
+    "start": 177.71,
+    "text": "It was Yuki’s pen. Yuki would like it back.",
+    "sub": ""
+   },
+   {
+    "start": 182.22,
+    "text": "Chapter three. After three lessons of being talked about, Sora finally says hello properly.",
+    "sub": ""
+   },
+   {
+    "start": 189.76,
+    "text": "はじめまして。わたしはソラです。",
+    "sub": "hajimemashite. watashi wa Sora desu · Nice to meet you. I am Sora."
+   },
+   {
+    "start": 192.63,
+    "text": "京都の先生です。よろしくお願いします。",
+    "sub": "Kyōto no sensei desu. yoroshiku onegaishimasu · I am a teacher in Kyoto."
+   },
+   {
+    "start": 196.86,
+    "text": "ねこです。先生です。ねこの先生じゃないです。",
+    "sub": "neko desu. sensei desu. neko no sensei janai desu · I am a cat and a teacher, but not a cat teacher."
+   },
+   {
+    "start": 202.72,
+    "text": "Did you catch that? A cat, and a teacher, but not a teacher of cats.",
+    "sub": ""
+   },
+   {
+    "start": 209.85,
+    "text": "So why did a teacher from Kyoto come all the way to my roof?",
+    "sub": ""
+   },
+   {
+    "start": 213.86,
+    "text": "We will find out. But first, open your toolbox.",
+    "sub": ""
+   },
+   {
+    "start": 218.66,
+    "text": "Five lessons, five tools. One word, 学生, will show you nearly all of them.",
+    "sub": ""
+   },
+   {
+    "start": 226.59,
+    "text": "学生です。",
+    "sub": "gakusei desu · Someone is a student."
+   },
+   {
+    "start": 231.36,
+    "text": "学生ですか。",
+    "sub": "gakusei desu ka · Now it’s a question."
+   },
+   {
+    "start": 235.78,
+    "text": "学生じゃないです。",
+    "sub": "gakusei janai desu · Now it’s a no."
+   },
+   {
+    "start": 240.24,
+    "text": "星の学生です。",
+    "sub": "hoshi no gakusei desu · A student of the stars."
+   },
+   {
+    "start": 245.14,
+    "text": "わたしも、学生です。",
+    "sub": "watashi mo gakusei desu · Me too."
+   },
+   {
+    "start": 250.45,
+    "text": "And for pointing, これ、それ、あれ。",
+    "sub": "kore, sore, are"
+   },
+   {
+    "start": 254.79,
+    "text": "For asking what, なん。",
+    "sub": "nan"
+   },
+   {
+    "start": 258.88,
+    "text": "Your voice now. Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 262.62,
+    "text": "これは、わたしのかばんです。",
+    "sub": "kore wa watashi no kaban desu · This is my bag."
+   },
+   {
+    "start": 267.9,
+    "text": "それは、ねこじゃないです。",
+    "sub": "sore wa neko janai desu · That is not a cat."
+   },
+   {
+    "start": 273.06,
+    "text": "あれも、星ですか。",
+    "sub": "are mo hoshi desu ka · Is that a star too?"
+   },
+   {
+    "start": 277.83,
+    "text": "それは、なんの本ですか。",
+    "sub": "sore wa nan no hon desu ka · What kind of book is that?"
+   },
+   {
+    "start": 282.94,
+    "text": "わたしも、星の学生です。",
+    "sub": "watashi mo hoshi no gakusei desu · I am a star student too."
+   },
+   {
+    "start": 288.64,
+    "text": "Now the big one. In lesson one, you said your name.",
+    "sub": ""
+   },
+   {
+    "start": 292.41,
+    "text": "Today, do the whole greeting. Start with はじめまして.",
+    "sub": "hajimemashite"
+   },
+   {
+    "start": 296.93,
+    "text": "Then わたしは, your name, です.",
+    "sub": "watashi wa … desu"
+   },
+   {
+    "start": 300.46,
+    "text": "Finish with よろしくお願いします. Go.",
+    "sub": "yoroshiku onegaishimasu"
+   },
+   {
+    "start": 316.21,
+    "text": "That was a real self-introduction, in Japanese. I am very proud of you.",
+    "sub": ""
+   },
+   {
+    "start": 324.89,
+    "text": "Final challenge of Unit One!",
+    "sub": ""
+   },
+   {
+    "start": 327.79,
+    "text": "Sora has brought a bag, and it looks suspiciously heavy.",
+    "sub": ""
+   },
+   {
+    "start": 332.17,
+    "text": "Find out three things.",
+    "sub": ""
+   },
+   {
+    "start": 334.06,
+    "text": "What is the book about? Is it mine? And why did Sora come here?",
+    "sub": ""
+   },
+   {
+    "start": 340.13,
+    "text": "ソラさん、これは、ソラさんのかばんですか。",
+    "sub": "Sora-san, kore wa Sora-san no kaban desu ka · Sora, is this your bag?"
+   },
+   {
+    "start": 344.74,
+    "text": "はい。それは、わたしのかばんです。",
+    "sub": "hai. sore wa watashi no kaban desu · Yes. That is my bag."
+   },
+   {
+    "start": 349.07,
+    "text": "それは、ねこの本ですか。",
+    "sub": "sore wa neko no hon desu ka · Is that a book about cats?"
+   },
+   {
+    "start": 352.59,
+    "text": "いいえ。これは、ねこの本じゃないです。星の本です。",
+    "sub": "iie. kore wa neko no hon janai desu. hoshi no hon desu · No. It is a book about stars."
+   },
+   {
+    "start": 358.93,
+    "text": "アストラさんの本ですか。",
+    "sub": "Asutora-san no hon desu ka · Is it Astra’s book?"
+   },
+   {
+    "start": 361.6,
+    "text": "いいえ。わたしの本です。",
+    "sub": "iie. watashi no hon desu · No. It is mine."
+   },
+   {
+    "start": 365.2,
+    "text": "ソラさんは、星の先生ですか。",
+    "sub": "Sora-san wa hoshi no sensei desu ka · Are you a star teacher?"
+   },
+   {
+    "start": 368.69,
+    "text": "いいえ。星の先生じゃないです。",
+    "sub": "iie. hoshi no sensei janai desu · No. I am not a star teacher."
+   },
+   {
+    "start": 372.87,
+    "text": "わたしは… 星の学生です！",
+    "sub": "watashi wa… hoshi no gakusei desu · I am… a star student!"
+   },
+   {
+    "start": 385.48,
+    "text": "The answer!",
+    "sub": ""
+   },
+   {
+    "start": 386.9,
+    "text": "The book is not about cats. It is about stars. And it is not mine. It is Sora’s own.",
+    "sub": ""
+   },
+   {
+    "start": 394.15,
+    "text": "Sora came here to learn. A teacher in Kyoto, and a student under my stars.",
+    "sub": ""
+   },
+   {
+    "start": 401.18,
+    "text": "ソラさんも、わたしの学生です。 Just like you.",
+    "sub": "Sora-san mo watashi no gakusei desu · Sora is my student too."
+   },
+   {
+    "start": 406.88,
+    "text": "Five lessons ago, はじめまして was a brand new sound.",
+    "sub": ""
+   },
+   {
+    "start": 411.23,
+    "text": "Now you can ask, answer, point, and solve mysteries.",
+    "sub": ""
+   },
+   {
+    "start": 415.98,
+    "text": "That is the end of Unit One. Wonderful work, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 421.26,
+    "text": "またね。",
+    "sub": "mata ne · see you"
+   },
+   {
+    "start": 422.98,
+    "text": "またね… にゃあ。",
+    "sub": "mata ne… nyaa · see you… meow"
+   }
+  ],
+  "challengeRanges": [
+   [
+    339.88,
+    375.23
+   ]
+  ],
+  "challengePauseAt": 375.23,
+  "answerAt": 385.23
+ },
+ "hint": {
+  "file": "lesson-05-hint.mp3",
+  "duration": 48.11,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "Your last hint.",
+    "sub": ""
+   },
+   {
+    "start": 2.55,
+    "text": "One person can be a teacher in one city, and something else under the stars.",
+    "sub": ""
+   },
+   {
+    "start": 8.33,
+    "text": "So listen to the very last word.",
+    "sub": ""
+   },
+   {
+    "start": 10.84,
+    "text": "Once more.",
+    "sub": ""
+   },
+   {
+    "start": 13.0,
+    "text": "ソラさん、これは、ソラさんのかばんですか。",
+    "sub": "Sora-san, kore wa Sora-san no kaban desu ka · Sora, is this your bag?"
+   },
+   {
+    "start": 17.62,
+    "text": "はい。それは、わたしのかばんです。",
+    "sub": "hai. sore wa watashi no kaban desu · Yes. That is my bag."
+   },
+   {
+    "start": 21.95,
+    "text": "それは、ねこの本ですか。",
+    "sub": "sore wa neko no hon desu ka · Is that a book about cats?"
+   },
+   {
+    "start": 25.47,
+    "text": "いいえ。これは、ねこの本じゃないです。星の本です。",
+    "sub": "iie. kore wa neko no hon janai desu. hoshi no hon desu · No. It is a book about stars."
+   },
+   {
+    "start": 31.81,
+    "text": "アストラさんの本ですか。",
+    "sub": "Asutora-san no hon desu ka · Is it Astra’s book?"
+   },
+   {
+    "start": 34.48,
+    "text": "いいえ。わたしの本です。",
+    "sub": "iie. watashi no hon desu · No. It is mine."
+   },
+   {
+    "start": 38.08,
+    "text": "ソラさんは、星の先生ですか。",
+    "sub": "Sora-san wa hoshi no sensei desu ka · Are you a star teacher?"
+   },
+   {
+    "start": 41.57,
+    "text": "いいえ。星の先生じゃないです。",
+    "sub": "iie. hoshi no sensei janai desu · No. I am not a star teacher."
+   },
+   {
+    "start": 45.75,
+    "text": "わたしは… 星の学生です！",
+    "sub": "watashi wa… hoshi no gakusei desu · I am… a star student!"
+   }
+  ],
+  "challengeRanges": [
+   [
+    12.75,
+    48.11
+   ]
+  ]
+ }
+}

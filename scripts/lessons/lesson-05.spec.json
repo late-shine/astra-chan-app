@@ -1,0 +1,1290 @@
+{
+ "id": "lesson-05",
+ "title": "Lesson 5: The night Sora woke up · elevenlabs.io",
+ "sources": {
+  "A": {
+   "file": "ElevenLabs_2026-12-24T02_36_32_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -2.0
+  },
+  "S": {
+   "file": "ElevenLabs_2026-12-24T02_41_26_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": 0.6
+  },
+  "P": {
+   "file": "ElevenLabs_2026-12-24T02_45_53_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -0.6
+  },
+  "C": {
+   "file": "ElevenLabs_2026-12-24T02_48_09_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": 0.5
+  },
+  "Y": {
+   "file": "ElevenLabs_2026-12-24T02_50_31_Yuki_pvc_s45_sim85_v4.mp3",
+   "gain_db": 4.9
+  },
+  "K": {
+   "file": "ElevenLabs_2026-12-24T02_56_17_Kurumin_-_Cute_Japanese_Anime_pvc_s40_sim85_v4.mp3",
+   "gain_db": -0.4
+  },
+  "E": {
+   "file": "echoes-lesson-05.mp3",
+   "gain_db": 0
+  }
+ },
+ "clips": {
+  "c01": {
+   "source": "A",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "こんにちは, scholar."
+    ],
+    [
+     1,
+     1,
+     "This is lesson five, the last lesson of Unit One."
+    ],
+    [
+     2,
+     2,
+     "No new grammar today. Just one big story, and everything you already know."
+    ]
+   ]
+  },
+  "c02": {
+   "source": "A",
+   "phrases": [
+    3,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     3,
+     3,
+     "But first, something strange."
+    ],
+    [
+     4,
+     4,
+     "My telescope remembers voices."
+    ],
+    [
+     5,
+     5,
+     "Listen to each one, then answer me."
+    ]
+   ]
+  },
+  "c03": {
+   "source": "E",
+   "phrases": [
+    0,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "はじめまして。",
+     "hajimemashite"
+    ],
+    [
+     1,
+     1,
+     "わたしはユキです。",
+     "watashi wa Yuki desu"
+    ],
+    [
+     2,
+     2,
+     "東京の学生です。",
+     "Tōkyō no gakusei desu"
+    ],
+    [
+     3,
+     3,
+     "よろしくお願いします。",
+     "yoroshiku onegaishimasu"
+    ]
+   ]
+  },
+  "c04": {
+   "source": "A",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     6,
+     6,
+     "Who was that, and what does she do?"
+    ]
+   ]
+  },
+  "c05": {
+   "source": "A",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     7,
+     7,
+     "Yuki, a student in Tokyo."
+    ]
+   ]
+  },
+  "c06": {
+   "source": "E",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     4,
+     4,
+     "いいえ、東京じゃないです。",
+     "iie, Tōkyō janai desu"
+    ],
+    [
+     5,
+     5,
+     "京都の先生です。",
+     "Kyōto no sensei desu"
+    ]
+   ]
+  },
+  "c07": {
+   "source": "A",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     8,
+     9,
+     "Next one. Where is this teacher?"
+    ]
+   ]
+  },
+  "c08": {
+   "source": "A",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     10,
+     10,
+     "Not in Tokyo. In Kyoto."
+    ]
+   ]
+  },
+  "c09": {
+   "source": "E",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     7,
+     "いいえ。ねこの本です。",
+     "iie. neko no hon desu"
+    ]
+   ]
+  },
+  "c10": {
+   "source": "A",
+   "phrases": [
+    11,
+    12
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     11,
+     12,
+     "Next. What kind of book is it?"
+    ]
+   ]
+  },
+  "c11": {
+   "source": "A",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     13,
+     13,
+     "A book about cats."
+    ]
+   ]
+  },
+  "c12": {
+   "source": "E",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     8,
+     "アストラさんのぼうしです！",
+     "Asutora-san no boushi desu"
+    ]
+   ]
+  },
+  "c13": {
+   "source": "A",
+   "phrases": [
+    14,
+    15
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     14,
+     15,
+     "And the last one. Whose hat is it?"
+    ]
+   ]
+  },
+  "c14": {
+   "source": "A",
+   "phrases": [
+    16,
+    18
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     16,
+     17,
+     "Mine. It was mine."
+    ],
+    [
+     18,
+     18,
+     "Moving on."
+    ]
+   ]
+  },
+  "c15": {
+   "source": "S",
+   "phrases": [
+    0,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "Story time. Chapter one, the hat that breathes."
+    ],
+    [
+     2,
+     3,
+     "It is very late. Yuki points up at my telescope."
+    ]
+   ]
+  },
+  "c16": {
+   "source": "Y",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     1,
+     "アストラさん、あれは、なんですか。",
+     "Asutora-san, are wa nan desu ka · Astra, what is that up there?"
+    ]
+   ]
+  },
+  "c17": {
+   "source": "S",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     4,
+     5,
+     "あれは、わたしのぼうしです。",
+     "are wa watashi no boushi desu · That is my hat."
+    ]
+   ]
+  },
+  "c18": {
+   "source": "Y",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     3,
+     "あれは… ねこですか。",
+     "are wa… neko desu ka · Is that… a cat?"
+    ]
+   ]
+  },
+  "c19": {
+   "source": "S",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     7,
+     "ソラさん？ソラさんですか。",
+     "Sora-san? Sora-san desu ka · Sora? Is that you?"
+    ]
+   ]
+  },
+  "c20": {
+   "source": "K",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     2,
+     "いいえ… わたしは、ぼうしです。",
+     "iie… watashi wa boushi desu · No… I am a hat."
+    ]
+   ]
+  },
+  "c21": {
+   "source": "S",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     8,
+     8,
+     "ソラさんは、ぼうしじゃないです！",
+     "Sora-san wa boushi janai desu · Sora, you are not a hat!"
+    ]
+   ]
+  },
+  "c22": {
+   "source": "S",
+   "phrases": [
+    9,
+    10
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     9,
+     10,
+     "Quick question. What did Sora claim to be?"
+    ]
+   ]
+  },
+  "c23": {
+   "source": "S",
+   "phrases": [
+    11,
+    13
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     11,
+     13,
+     "A hat. Sora said, “I am a hat.” It was not convincing."
+    ]
+   ]
+  },
+  "c24": {
+   "source": "S",
+   "phrases": [
+    14,
+    15
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     14,
+     15,
+     "Chapter two. The cat comes down, and starts touching everything."
+    ]
+   ]
+  },
+  "c25": {
+   "source": "K",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     3,
+     4,
+     "にゃあ… これは、だれのペンですか。",
+     "nyaa… kore wa dare no pen desu ka · Meow… whose pen is this?"
+    ]
+   ]
+  },
+  "c26": {
+   "source": "Y",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     4,
+     5,
+     "それは、わたしのペンです。",
+     "sore wa watashi no pen desu · That is my pen."
+    ]
+   ]
+  },
+  "c27": {
+   "source": "K",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     5,
+     5,
+     "それは、なんですか。",
+     "sore wa nan desu ka · What is that?"
+    ]
+   ]
+  },
+  "c28": {
+   "source": "Y",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     6,
+     7,
+     "これは、かさです。ソラさんのかさです。",
+     "kore wa kasa desu. Sora-san no kasa desu · This is an umbrella. It is yours."
+    ]
+   ]
+  },
+  "c29": {
+   "source": "S",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     16,
+     16,
+     "それは、ソラさんのとけいですか。",
+     "sore wa Sora-san no tokei desu ka · Is that your watch?"
+    ]
+   ]
+  },
+  "c30": {
+   "source": "K",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     6,
+     7,
+     "はい。これは、わたしのとけいです。",
+     "hai. kore wa watashi no tokei desu · Yes. This is my watch."
+    ]
+   ]
+  },
+  "c31": {
+   "source": "S",
+   "phrases": [
+    17,
+    18
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     17,
+     18,
+     "Quick question. Whose pen did Sora find?"
+    ]
+   ]
+  },
+  "c32": {
+   "source": "S",
+   "phrases": [
+    19,
+    19
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     19,
+     19,
+     "It was Yuki’s pen. Yuki would like it back."
+    ]
+   ]
+  },
+  "c33": {
+   "source": "S",
+   "phrases": [
+    20,
+    21
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     20,
+     21,
+     "Chapter three. After three lessons of being talked about, Sora finally says hello properly."
+    ]
+   ]
+  },
+  "c34": {
+   "source": "K",
+   "phrases": [
+    8,
+    11
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     9,
+     "はじめまして。わたしはソラです。",
+     "hajimemashite. watashi wa Sora desu · Nice to meet you. I am Sora."
+    ],
+    [
+     10,
+     11,
+     "京都の先生です。よろしくお願いします。",
+     "Kyōto no sensei desu. yoroshiku onegaishimasu · I am a teacher in Kyoto."
+    ]
+   ]
+  },
+  "c35": {
+   "source": "K",
+   "phrases": [
+    12,
+    14
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     12,
+     14,
+     "ねこです。先生です。ねこの先生じゃないです。",
+     "neko desu. sensei desu. neko no sensei janai desu · I am a cat and a teacher, but not a cat teacher."
+    ]
+   ]
+  },
+  "c36": {
+   "source": "S",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     22,
+     22,
+     "Did you catch that? A cat, and a teacher, but not a teacher of cats."
+    ]
+   ]
+  },
+  "c37": {
+   "source": "S",
+   "phrases": [
+    23,
+    24
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     23,
+     23,
+     "So why did a teacher from Kyoto come all the way to my roof?"
+    ],
+    [
+     24,
+     24,
+     "We will find out. But first, open your toolbox."
+    ]
+   ]
+  },
+  "c38": {
+   "source": "P",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "Five lessons, five tools. One word, 学生, will show you nearly all of them."
+    ]
+   ]
+  },
+  "c39": {
+   "source": "P",
+   "phrases": [
+    2,
+    11
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     2,
+     3,
+     "学生です。",
+     "gakusei desu · Someone is a student."
+    ],
+    [
+     4,
+     5,
+     "学生ですか。",
+     "gakusei desu ka · Now it’s a question."
+    ],
+    [
+     6,
+     7,
+     "学生じゃないです。",
+     "gakusei janai desu · Now it’s a no."
+    ],
+    [
+     8,
+     9,
+     "星の学生です。",
+     "hoshi no gakusei desu · A student of the stars."
+    ],
+    [
+     10,
+     11,
+     "わたしも、学生です。",
+     "watashi mo gakusei desu · Me too."
+    ]
+   ]
+  },
+  "c40": {
+   "source": "P",
+   "phrases": [
+    12,
+    17
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     12,
+     15,
+     "And for pointing, これ、それ、あれ。",
+     "kore, sore, are"
+    ],
+    [
+     16,
+     17,
+     "For asking what, なん。",
+     "nan"
+    ]
+   ]
+  },
+  "c41": {
+   "source": "P",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     18,
+     18,
+     "Your voice now. Repeat after me."
+    ]
+   ]
+  },
+  "c42": {
+   "source": "P",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     19,
+     20,
+     "これは、わたしのかばんです。",
+     "kore wa watashi no kaban desu · This is my bag."
+    ]
+   ]
+  },
+  "c43": {
+   "source": "P",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     21,
+     22,
+     "それは、ねこじゃないです。",
+     "sore wa neko janai desu · That is not a cat."
+    ]
+   ]
+  },
+  "c44": {
+   "source": "P",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     23,
+     23,
+     "あれも、星ですか。",
+     "are mo hoshi desu ka · Is that a star too?"
+    ]
+   ]
+  },
+  "c45": {
+   "source": "P",
+   "phrases": [
+    24,
+    25
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     24,
+     25,
+     "それは、なんの本ですか。",
+     "sore wa nan no hon desu ka · What kind of book is that?"
+    ]
+   ]
+  },
+  "c46": {
+   "source": "P",
+   "phrases": [
+    26,
+    26
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     26,
+     26,
+     "わたしも、星の学生です。",
+     "watashi mo hoshi no gakusei desu · I am a star student too."
+    ]
+   ]
+  },
+  "c47": {
+   "source": "P",
+   "phrases": [
+    27,
+    33
+   ],
+   "silence_after": 12,
+   "captions": [
+    [
+     27,
+     28,
+     "Now the big one. In lesson one, you said your name."
+    ],
+    [
+     29,
+     29,
+     "Today, do the whole greeting. Start with はじめまして.",
+     "hajimemashite"
+    ],
+    [
+     30,
+     31,
+     "Then わたしは, your name, です.",
+     "watashi wa … desu"
+    ],
+    [
+     32,
+     33,
+     "Finish with よろしくお願いします. Go.",
+     "yoroshiku onegaishimasu"
+    ]
+   ]
+  },
+  "c48": {
+   "source": "P",
+   "phrases": [
+    34,
+    34
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     34,
+     34,
+     "That was a real self-introduction, in Japanese. I am very proud of you."
+    ]
+   ]
+  },
+  "c49": {
+   "source": "C",
+   "phrases": [
+    0,
+    5
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     0,
+     "Final challenge of Unit One!"
+    ],
+    [
+     1,
+     1,
+     "Sora has brought a bag, and it looks suspiciously heavy."
+    ],
+    [
+     2,
+     2,
+     "Find out three things."
+    ],
+    [
+     3,
+     5,
+     "What is the book about? Is it mine? And why did Sora come here?"
+    ]
+   ]
+  },
+  "c50": {
+   "source": "C",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     6,
+     7,
+     "ソラさん、これは、ソラさんのかばんですか。",
+     "Sora-san, kore wa Sora-san no kaban desu ka · Sora, is this your bag?"
+    ]
+   ]
+  },
+  "c51": {
+   "source": "K",
+   "phrases": [
+    15,
+    16
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     15,
+     16,
+     "はい。それは、わたしのかばんです。",
+     "hai. sore wa watashi no kaban desu · Yes. That is my bag."
+    ]
+   ]
+  },
+  "c52": {
+   "source": "C",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     8,
+     8,
+     "それは、ねこの本ですか。",
+     "sore wa neko no hon desu ka · Is that a book about cats?"
+    ]
+   ]
+  },
+  "c53": {
+   "source": "K",
+   "phrases": [
+    17,
+    18
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     17,
+     18,
+     "いいえ。これは、ねこの本じゃないです。星の本です。",
+     "iie. kore wa neko no hon janai desu. hoshi no hon desu · No. It is a book about stars."
+    ]
+   ]
+  },
+  "c54": {
+   "source": "Y",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     8,
+     8,
+     "アストラさんの本ですか。",
+     "Asutora-san no hon desu ka · Is it Astra’s book?"
+    ]
+   ]
+  },
+  "c55": {
+   "source": "K",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     19,
+     20,
+     "いいえ。わたしの本です。",
+     "iie. watashi no hon desu · No. It is mine."
+    ]
+   ]
+  },
+  "c56": {
+   "source": "Y",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     9,
+     9,
+     "ソラさんは、星の先生ですか。",
+     "Sora-san wa hoshi no sensei desu ka · Are you a star teacher?"
+    ]
+   ]
+  },
+  "c57": {
+   "source": "K",
+   "phrases": [
+    21,
+    21
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     21,
+     21,
+     "いいえ。星の先生じゃないです。",
+     "iie. hoshi no sensei janai desu · No. I am not a star teacher."
+    ]
+   ]
+  },
+  "c58": {
+   "source": "K",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     22,
+     22,
+     "わたしは… 星の学生です！",
+     "watashi wa… hoshi no gakusei desu · I am… a star student!"
+    ]
+   ]
+  },
+  "c59": {
+   "source": "C",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     9,
+     9,
+     "Your last hint."
+    ]
+   ]
+  },
+  "c60": {
+   "source": "C",
+   "phrases": [
+    10,
+    13
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     10,
+     11,
+     "One person can be a teacher in one city, and something else under the stars."
+    ],
+    [
+     12,
+     12,
+     "So listen to the very last word."
+    ],
+    [
+     13,
+     13,
+     "Once more."
+    ]
+   ]
+  },
+  "c61": {
+   "source": "C",
+   "phrases": [
+    14,
+    18
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     14,
+     14,
+     "The answer!"
+    ],
+    [
+     15,
+     16,
+     "The book is not about cats. It is about stars. And it is not mine. It is Sora’s own."
+    ],
+    [
+     17,
+     18,
+     "Sora came here to learn. A teacher in Kyoto, and a student under my stars."
+    ]
+   ]
+  },
+  "c62": {
+   "source": "C",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     19,
+     20,
+     "ソラさんも、わたしの学生です。 Just like you.",
+     "Sora-san mo watashi no gakusei desu · Sora is my student too."
+    ]
+   ]
+  },
+  "c63": {
+   "source": "C",
+   "phrases": [
+    21,
+    23
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     21,
+     "Five lessons ago, はじめまして was a brand new sound."
+    ],
+    [
+     22,
+     22,
+     "Now you can ask, answer, point, and solve mysteries."
+    ],
+    [
+     23,
+     23,
+     "That is the end of Unit One. Wonderful work, scholar."
+    ]
+   ]
+  },
+  "c64": {
+   "source": "C",
+   "phrases": [
+    24,
+    24
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     24,
+     24,
+     "またね。",
+     "mata ne · see you"
+    ]
+   ]
+  },
+  "c65": {
+   "source": "K",
+   "phrases": [
+    23,
+    24
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     23,
+     24,
+     "またね… にゃあ。",
+     "mata ne… nyaa · see you… meow"
+    ]
+   ]
+  }
+ },
+ "main": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "c09",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17",
+  "c18",
+  "c19",
+  "c20",
+  "c21",
+  "c22",
+  "c23",
+  "c24",
+  "c25",
+  "c26",
+  "c27",
+  "c28",
+  "c29",
+  "c30",
+  "c31",
+  "c32",
+  "c33",
+  "c34",
+  "c35",
+  "c36",
+  "c37",
+  "c38",
+  "c39",
+  "c40",
+  "c41",
+  "c42",
+  "c43",
+  "c44",
+  "c45",
+  "c46",
+  "c47",
+  "c48",
+  "c49",
+  "c50",
+  "c51",
+  "c52",
+  "c53",
+  "c54",
+  "c55",
+  "c56",
+  "c57",
+  "c58",
+  "c61",
+  "c62",
+  "c63",
+  "c64",
+  "c65"
+ ],
+ "hint": [
+  "c59",
+  "c60",
+  "c50",
+  "c51",
+  "c52",
+  "c53",
+  "c54",
+  "c55",
+  "c56",
+  "c57",
+  "c58"
+ ],
+ "challenge": [
+  "c50",
+  "c58"
+ ],
+ "pause_after": "c58",
+ "answer_at": "c61"
+}

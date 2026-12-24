@@ -168,8 +168,17 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 ### Listening Room
 
-A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — currently shipping with **Lesson 1: Nice to meet you** (`はじめまして`, ~3 min) and **Lesson 2: Yes or no?** (`ですか`, ~4 min), with **Lesson 3** on the way.
+A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — with **Unit 1: First words** complete. A unit is five lessons, the fifth being a story review.
 
+| Lesson | Title | Teaches | Length |
+| --- | --- | --- | --- |
+| 1 | Nice to meet you | です, は | 3 min |
+| 2 | Yes or no? | ですか, じゃないです | 4 min |
+| 3 | Whose hat is it? | の, も | 7 min |
+| 4 | What is that? | これ, それ, あれ, なん | 9 min |
+| 5 | The night Sora woke up | Unit 1 review | 7 min |
+
+- **Unit shelf** — each unit lists its lessons with a five-star progress line, and the large card picks up your next lesson.
 - **Synced kinetic subtitles** — English narration flows as soft serif captions while Japanese study phrases glow in the center with romaji and meaning underneath, plus a subtle timing underline.
 - **Listening modes** — switch between **Full** (Japanese + romaji/meaning), **Script** (Japanese/text only) and **Ear** (softly veiled lines you tap to peek), plus an **A / A+** size toggle.
 - **Shadowing & playback** — Previous/Next line, ±10 s skip, **Loop line** repeat, `0.75× / 0.9× / 1×` speed, smart pause when you scroll manually, keyboard shortcuts (`Space`, `←`/`→`, `R`, `M`), and automatic resume saving.
@@ -177,7 +186,7 @@ A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm
 - **Shared glass toggle** — switch between **Clear Glass** and **Frosted Blur** (shared with Profile), with zero AI API calls required.
 
 <p align="center">
-  <img src="docs/listening-shelf.png" alt="Listening Room shelf in Washi Parchment featuring Lessons 1 and 2 with Astra's portrait, resume progress and Clear Glass" width="49%" />
+  <img src="docs/listening-shelf.png" alt="Listening Room shelf in Washi Parchment with Astra's portrait and lesson cards (before units were added)" width="49%" />
   <img src="docs/listening-room.png" alt="Listening Room player in Washi Parchment showing synced glowing Japanese subtitles, subtitle modes and floating playback deck" width="49%" />
 </p>
 
@@ -356,13 +365,13 @@ Recently shipped:
 - [x] Separate app theme and study appearance, plus renamed background scenes
 - [x] Profile redesign (*Celestial Sanctuary*) with Astra Mirror, time-of-day portraits, compact settings drawer, and Clear Glass / Frosted Blur toggle
 - [x] Guided Tour remake with waving welcome postcard, smooth spotlight transitions, and stable mobile bottom sheet
-- [x] Listening Room (*Starlight Lyric Stage*) launched with Lessons 1–2, synced kinetic subtitles, spoiler-safe challenges, and completion screen
+- [x] Listening Room (*Starlight Lyric Stage*) launched with Unit 1 (Lessons 1–5), a unit shelf, synced kinetic subtitles, spoiler-safe challenges, and completion screen
 - [x] Grammar Dojo remake (*Ink & Starlight Folio*) with curriculum atlas, interactive sentence blueprint, weak-spot review, and keyboard-friendly practice stage
 - [x] Scroll-driven Practice entrance with loading readiness and a still fallback
 
 Still open:
 
-- [ ] More Listening Room lessons (Lesson 3 on the way, plus optional custom lesson cover art)
+- [ ] Listening Room Unit 2 (Lessons 6–10), plus cover art for each unit
 - [ ] N4 vocabulary expansion
 - [ ] Mobile app version
 - [ ] Independent Japanese-language review of the 60-word *In words* kanji quiz pool

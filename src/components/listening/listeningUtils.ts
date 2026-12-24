@@ -121,6 +121,37 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can point with これ, それ and あれ, and ask what something is with なん. Replay anytime and work out who is holding what.",
     challengePrompt: "What is Yuki holding, and whose is it? What is Astra holding? And what is shining far away?",
   },
+  {
+    id: "lesson-05",
+    jsonPath: "/lessons/lesson-05.json",
+    title: "Lesson 5: The night Sora woke up",
+    jpSubtitle: "まとめ",
+    description: "One big story with everything from Unit 1. Wake a cat, check your toolbox and open a heavy bag.",
+    durationSec: 424.89,
+    durationLabel: "7 min",
+    saveKey: "astra_listening_lesson05",
+    completedKey: "astra_listening_done_lesson05",
+    completeMessage:
+      "Unit 1 is complete. You can introduce yourself, ask, answer, point and say whose. Replay anytime.",
+    challengePrompt: "What is Sora’s book about? Is it Astra’s? And why did Sora come here?",
+  },
+];
+
+/** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
+export interface LessonUnit {
+  id: string;
+  title: string;
+  summary: string;
+  lessonIds: readonly string[];
+}
+
+export const LESSON_UNITS: readonly LessonUnit[] = [
+  {
+    id: "unit-1",
+    title: "Unit 1: First words",
+    summary: "Introduce yourself, ask and answer, and point at things.",
+    lessonIds: ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05"],
+  },
 ];
 
 export const PLAYBACK_RATES = [0.75, 0.9, 1] as const;
