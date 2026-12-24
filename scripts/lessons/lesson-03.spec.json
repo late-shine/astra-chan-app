@@ -1,0 +1,1168 @@
+{
+ "id": "lesson-03",
+ "title": "Lesson 3: Whose hat is it? · elevenlabs.io",
+ "sources": {
+  "P": {
+   "file": "ElevenLabs_2026-12-23T16_41_21_Amuro_-__Cute___Mature_pvc_s45_sim75_v4.mp3"
+  },
+  "Q": {
+   "file": "ElevenLabs_2026-12-23T16_47_59_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -1.7
+  },
+  "R": {
+   "file": "ElevenLabs_2026-12-23T16_50_50_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -1.2
+  },
+  "Y": {
+   "file": "ElevenLabs_2026-12-23T16_52_56_Yuki_pvc_s45_sim85_v4.mp3",
+   "gain_db": 5
+  },
+  "F": {
+   "file": "ElevenLabs_2026-12-24T01_27_16_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": 0.8
+  }
+ },
+ "clips": {
+  "hello": {
+   "source": "P",
+   "phrases": [
+    0,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "こんにちは, scholar. Welcome back to the observatory."
+    ],
+    [
+     2,
+     3,
+     "Today is lesson three. Two tiny words, and one big mystery."
+    ]
+   ]
+  },
+  "rq1": {
+   "source": "P",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     4,
+     5,
+     "First, wake up your memory. How do you ask, “Are you a student?”"
+    ]
+   ]
+  },
+  "ra1": {
+   "source": "P",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     6,
+     "学生ですか。",
+     "gakusei desu ka · Are you a student?"
+    ]
+   ]
+  },
+  "rq2": {
+   "source": "P",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     7,
+     8,
+     "Good. Now this one. “I am not a cat.”"
+    ]
+   ]
+  },
+  "ra2": {
+   "source": "P",
+   "phrases": [
+    9,
+    10
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     10,
+     "わたしは、ねこじゃないです。",
+     "watashi wa neko janai desu · I am not a cat."
+    ]
+   ]
+  },
+  "set": {
+   "source": "P",
+   "phrases": [
+    11,
+    12
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     11,
+     11,
+     "A very important sentence. Please never forget it."
+    ],
+    [
+     12,
+     12,
+     "Now, listen to Yuki and me. You don’t need every word. Just catch what you can."
+    ]
+   ]
+  },
+  "y1": {
+   "source": "Y",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     0,
+     "ソラさんは、わたしのともだちです。",
+     "Sora-san wa watashi no tomodachi desu · Sora is my friend."
+    ]
+   ]
+  },
+  "y2": {
+   "source": "Y",
+   "phrases": [
+    1,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     1,
+     1,
+     "ソラさんは、先生です。",
+     "Sora-san wa sensei desu · Sora is a teacher."
+    ]
+   ]
+  },
+  "y3": {
+   "source": "Y",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     2,
+     2,
+     "アストラさんも、先生ですか。",
+     "Asutora-san mo sensei desu ka · Are you a teacher too?"
+    ]
+   ]
+  },
+  "a3": {
+   "source": "P",
+   "phrases": [
+    13,
+    15
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     13,
+     15,
+     "はい、わたしも先生です。星の先生です。",
+     "hai, watashi mo sensei desu. hoshi no sensei desu · Yes, I am a teacher too. A star teacher."
+    ]
+   ]
+  },
+  "y4": {
+   "source": "Y",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     3,
+     3,
+     "ソラさんは、ねこです。",
+     "Sora-san wa neko desu · Sora is a cat."
+    ],
+    [
+     4,
+     4,
+     "アストラさんも、ねこですか。",
+     "Asutora-san mo neko desu ka · Are you a cat too?"
+    ]
+   ]
+  },
+  "a4": {
+   "source": "P",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     16,
+     16,
+     "いいえ！わたしは、ねこじゃないです！",
+     "iie! watashi wa neko janai desu · No! I am not a cat!"
+    ]
+   ]
+  },
+  "words": {
+   "source": "P",
+   "phrases": [
+    17,
+    26
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     17,
+     17,
+     "Let’s meet the new words."
+    ],
+    [
+     18,
+     19,
+     "ともだち",
+     "tomodachi · a friend"
+    ],
+    [
+     20,
+     21,
+     "本",
+     "hon · a book"
+    ],
+    [
+     22,
+     23,
+     "ぼうし",
+     "boushi · a hat"
+    ],
+    [
+     24,
+     24,
+     "Remember this one. It is going to cause trouble."
+    ],
+    [
+     25,
+     26,
+     "だれの",
+     "dare no · whose"
+    ]
+   ]
+  },
+  "no1": {
+   "source": "P",
+   "phrases": [
+    27,
+    30
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     27,
+     28,
+     "Now our first tiny word.  の。"
+    ],
+    [
+     29,
+     30,
+     "It joins two things, a bit like the apostrophe s in English. The owner comes first."
+    ]
+   ]
+  },
+  "no2": {
+   "source": "P",
+   "phrases": [
+    31,
+    36
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     31,
+     32,
+     "わたしの本。",
+     "watashi no hon · my book"
+    ],
+    [
+     33,
+     34,
+     "ユキさんの本。",
+     "Yuki-san no hon · Yuki’s book"
+    ],
+    [
+     35,
+     36,
+     "ともだちのぼうし。",
+     "tomodachi no boushi · my friend’s hat"
+    ]
+   ]
+  },
+  "kind": {
+   "source": "P",
+   "phrases": [
+    37,
+    44
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     37,
+     37,
+     "But の is not only for owners. It can also tell us what kind of thing we mean."
+    ],
+    [
+     38,
+     39,
+     "ねこの本。",
+     "neko no hon · a book about cats"
+    ],
+    [
+     40,
+     41,
+     "東京の学生。",
+     "Tōkyō no gakusei · a student in Tokyo"
+    ],
+    [
+     42,
+     43,
+     "星の先生。",
+     "hoshi no sensei · a teacher of the stars"
+    ],
+    [
+     44,
+     44,
+     "You already knew this one!"
+    ]
+   ]
+  },
+  "sq1": {
+   "source": "P",
+   "phrases": [
+    45,
+    46
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     45,
+     45,
+     "Here is the secret. The main thing always comes last."
+    ],
+    [
+     46,
+     46,
+     "So, what is ユキのねこ?",
+     "Yuki no neko"
+    ]
+   ]
+  },
+  "sa1": {
+   "source": "P",
+   "phrases": [
+    47,
+    47
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     47,
+     47,
+     "Yuki’s cat. The main thing is the cat."
+    ]
+   ]
+  },
+  "sq2": {
+   "source": "P",
+   "phrases": [
+    48,
+    48
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     48,
+     48,
+     "And ねこのユキ?",
+     "neko no Yuki"
+    ]
+   ]
+  },
+  "sa2": {
+   "source": "P",
+   "phrases": [
+    49,
+    51
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     49,
+     49,
+     "Yuki, the cat. Now the main thing is Yuki, and she has whiskers."
+    ],
+    [
+     50,
+     50,
+     "Turn the words around, and you turn your friend into a cat. Please be careful."
+    ],
+    [
+     51,
+     51,
+     "You can even link more than two."
+    ]
+   ]
+  },
+  "long": {
+   "source": "P",
+   "phrases": [
+    52,
+    54
+   ],
+   "silence_after": 6,
+   "captions": [
+    [
+     52,
+     52,
+     "わたしのともだちのねこの本。",
+     "watashi no tomodachi no neko no hon · my friend’s cat’s book"
+    ],
+    [
+     53,
+     53,
+     "My friend’s cat’s book."
+    ],
+    [
+     54,
+     54,
+     "Try it once, all in one breath. Go!"
+    ]
+   ]
+  },
+  "air": {
+   "source": "P",
+   "phrases": [
+    55,
+    55
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     55,
+     55,
+     "Beautiful. I almost ran out of air."
+    ]
+   ]
+  },
+  "mo1": {
+   "source": "Q",
+   "phrases": [
+    0,
+    4
+   ],
+   "silence_after": 0.5,
+   "captions": [
+    [
+     0,
+     1,
+     "Time for the second tiny word.  も。"
+    ],
+    [
+     2,
+     2,
+     "It means “too”, or “also”."
+    ],
+    [
+     3,
+     4,
+     "Here is the trick. も does not stand next to は."
+    ]
+   ]
+  },
+  "mo2": {
+   "source": "Q",
+   "phrases": [
+    6,
+    10
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     6,
+     6,
+     "Listen."
+    ],
+    [
+     7,
+     8,
+     "ユキさんは、学生です。",
+     "Yuki-san wa gakusei desu · Yuki is a student."
+    ],
+    [
+     9,
+     10,
+     "ソラさんも、学生です。",
+     "Sora-san mo gakusei desu · Sora is a student too."
+    ]
+   ]
+  },
+  "mo3": {
+   "source": "Q",
+   "phrases": [
+    11,
+    20
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     11,
+     12,
+     "Just an example. Sora is far too sleepy to be a student."
+    ],
+    [
+     13,
+     14,
+     "So we never say わたしわも. One seat, one word."
+    ],
+    [
+     15,
+     15,
+     "も works in questions."
+    ],
+    [
+     16,
+     17,
+     "ユキさんも、学生ですか。",
+     "Yuki-san mo gakusei desu ka · Is Yuki a student too?"
+    ],
+    [
+     18,
+     18,
+     "And it works with no."
+    ],
+    [
+     19,
+     20,
+     "わたしも、学生じゃないです。",
+     "watashi mo gakusei janai desu · I am not a student either."
+    ]
+   ]
+  },
+  "rep": {
+   "source": "Q",
+   "phrases": [
+    21,
+    21
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     21,
+     "Your turn to speak. Repeat after me."
+    ]
+   ]
+  },
+  "r0": {
+   "source": "Q",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     22,
+     22,
+     "わたしの本です。",
+     "watashi no hon desu · It is my book."
+    ]
+   ]
+  },
+  "r1": {
+   "source": "Q",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     23,
+     23,
+     "ともだちのぼうしです。",
+     "tomodachi no boushi desu · It is my friend’s hat."
+    ]
+   ]
+  },
+  "r2": {
+   "source": "Q",
+   "phrases": [
+    24,
+    24
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     24,
+     24,
+     "ねこの本ですか。",
+     "neko no hon desu ka · Is it a book about cats?"
+    ]
+   ]
+  },
+  "r3": {
+   "source": "Q",
+   "phrases": [
+    25,
+    25
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     25,
+     25,
+     "わたしも、先生です。",
+     "watashi mo sensei desu · I am a teacher too."
+    ]
+   ]
+  },
+  "r4": {
+   "source": "Q",
+   "phrases": [
+    26,
+    26
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     26,
+     26,
+     "だれのぼうしですか。",
+     "dare no boushi desu ka · Whose hat is it?"
+    ]
+   ]
+  },
+  "r5": {
+   "source": "Q",
+   "phrases": [
+    27,
+    27
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     27,
+     27,
+     "わたしのともだちも、学生です。",
+     "watashi no tomodachi mo gakusei desu · My friend is a student too."
+    ]
+   ]
+  },
+  "own": {
+   "source": "Q",
+   "phrases": [
+    28,
+    29
+   ],
+   "silence_after": 8,
+   "captions": [
+    [
+     28,
+     28,
+     "Now make your own. Say that something is yours."
+    ],
+    [
+     29,
+     29,
+     "Start with わたしの."
+    ]
+   ]
+  },
+  "mine": {
+   "source": "Q",
+   "phrases": [
+    30,
+    34
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     30,
+     30,
+     "Lovely. I hope it was something nice."
+    ],
+    [
+     31,
+     32,
+     "Next one. I will say something about me."
+    ],
+    [
+     33,
+     34,
+     "If it is true for you too, use も. If not, use じゃないです."
+    ]
+   ]
+  },
+  "m1": {
+   "source": "Q",
+   "phrases": [
+    35,
+    35
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     35,
+     35,
+     "わたしは、先生です。",
+     "watashi wa sensei desu · I am a teacher."
+    ]
+   ]
+  },
+  "m2": {
+   "source": "Q",
+   "phrases": [
+    36,
+    36
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     36,
+     36,
+     "わたしは、ねこじゃないです。",
+     "watashi wa neko janai desu · I am not a cat."
+    ]
+   ]
+  },
+  "talk": {
+   "source": "Q",
+   "phrases": [
+    37,
+    37
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     37,
+     37,
+     "If you said you are a cat, we need to talk."
+    ]
+   ]
+  },
+  "chal": {
+   "source": "R",
+   "phrases": [
+    0,
+    5
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     0,
+     "Scholar, something strange happened."
+    ],
+    [
+     1,
+     1,
+     "There is a book on my desk. And a hat. They are not where they belong!"
+    ],
+    [
+     2,
+     2,
+     "Yuki was here. Let’s ask her."
+    ],
+    [
+     3,
+     4,
+     "Find out three things. Whose book is it?"
+    ],
+    [
+     5,
+     5,
+     "What kind of book is it? And whose hat is it?"
+    ]
+   ]
+  },
+  "q1": {
+   "source": "R",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     6,
+     6,
+     "ユキさんの本ですか。",
+     "Yuki-san no hon desu ka · Is it your book, Yuki?"
+    ]
+   ]
+  },
+  "s1": {
+   "source": "Y",
+   "phrases": [
+    5,
+    7
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     5,
+     6,
+     "いいえ、わたしの本じゃないです。",
+     "iie, watashi no hon janai desu · No, it is not my book."
+    ],
+    [
+     7,
+     7,
+     "ソラさんの本です。",
+     "Sora-san no hon desu · It is Sora’s book."
+    ]
+   ]
+  },
+  "q2": {
+   "source": "R",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     7,
+     "星の本ですか。",
+     "hoshi no hon desu ka · Is it a book about stars?"
+    ]
+   ]
+  },
+  "s2": {
+   "source": "Y",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     8,
+     9,
+     "いいえ。ねこの本です。",
+     "iie. neko no hon desu · No. It is a book about cats."
+    ]
+   ]
+  },
+  "q3": {
+   "source": "R",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     8,
+     8,
+     "ぼうしも、ソラさんのぼうしですか。",
+     "boushi mo Sora-san no boushi desu ka · Is the hat Sora’s too?"
+    ]
+   ]
+  },
+  "s3": {
+   "source": "Y",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     10,
+     10,
+     "いいえ。ソラさんのぼうしじゃないです。",
+     "iie. Sora-san no boushi janai desu · No. It is not Sora’s hat."
+    ]
+   ]
+  },
+  "q4": {
+   "source": "R",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     9,
+     9,
+     "だれのぼうしですか。",
+     "dare no boushi desu ka · Whose hat is it?"
+    ]
+   ]
+  },
+  "s4": {
+   "source": "Y",
+   "phrases": [
+    11,
+    11
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     11,
+     11,
+     "アストラさんのぼうしです！",
+     "Asutora-san no boushi desu · It is Astra’s hat!"
+    ]
+   ]
+  },
+  "hint": {
+   "source": "R",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     10,
+     10,
+     "A detective’s hint."
+    ]
+   ]
+  },
+  "ans": {
+   "source": "R",
+   "phrases": [
+    16,
+    18
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     16,
+     16,
+     "Case closed!"
+    ],
+    [
+     17,
+     17,
+     "The book is Sora’s. It is not about stars. It is a book about cats."
+    ],
+    [
+     18,
+     18,
+     "And the hat is… mine! わたしのぼうしです。",
+     "watashi no boushi desu · It is my hat."
+    ]
+   ]
+  },
+  "why": {
+   "source": "R",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     19,
+     19,
+     "In my defence, I was busy teaching you."
+    ],
+    [
+     20,
+     20,
+     "Today, の told us whose and what kind."
+    ]
+   ]
+  },
+  "mo1b": {
+   "source": "F",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "It takes the seat of the little word は."
+    ]
+   ]
+  },
+  "why2": {
+   "source": "F",
+   "phrases": [
+    1,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     1,
+     1,
+     "And も said “too”, by taking the seat of the little word は."
+    ]
+   ]
+  },
+  "why3": {
+   "source": "R",
+   "phrases": [
+    22,
+    23
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     22,
+     22,
+     "Wonderful work, detective scholar."
+    ],
+    [
+     23,
+     23,
+     "またね。"
+    ]
+   ]
+  },
+  "hint2": {
+   "source": "F",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     2,
+     "じゃないです closes a door. So listen for what comes after it."
+    ]
+   ]
+  },
+  "hint3": {
+   "source": "R",
+   "phrases": [
+    13,
+    15
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     13,
+     13,
+     "ぼうし is the hat."
+    ],
+    [
+     14,
+     14,
+     "And the last answer is someone you know very, very well."
+    ],
+    [
+     15,
+     15,
+     "Once more."
+    ]
+   ]
+  }
+ },
+ "main": [
+  "hello",
+  "rq1",
+  "ra1",
+  "rq2",
+  "ra2",
+  "set",
+  "y1",
+  "y2",
+  "y3",
+  "a3",
+  "y4",
+  "a4",
+  "words",
+  "no1",
+  "no2",
+  "kind",
+  "sq1",
+  "sa1",
+  "sq2",
+  "sa2",
+  "long",
+  "air",
+  "mo1",
+  "mo1b",
+  "mo2",
+  "mo3",
+  "rep",
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "own",
+  "mine",
+  "m1",
+  "m2",
+  "talk",
+  "chal",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4",
+  "ans",
+  "why",
+  "why2",
+  "why3"
+ ],
+ "hint": [
+  "hint",
+  "hint2",
+  "hint3",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4"
+ ],
+ "challenge": [
+  "q1",
+  "s4"
+ ],
+ "pause_after": "s4",
+ "answer_at": "ans"
+}

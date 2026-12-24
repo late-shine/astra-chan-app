@@ -93,6 +93,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can ask with ですか and say no with じゃないです now. Replay anytime and answer Yuki before she does.",
     challengePrompt: "Is Sora a student or a teacher? In which city? And what is the surprise?",
   },
+  {
+    id: "lesson-03",
+    jsonPath: "/lessons/lesson-03.json",
+    title: "Lesson 3: Whose hat is it?",
+    jpSubtitle: "の・も",
+    description: "Say whose, what kind and “me too”, then solve the mystery of the lost hat.",
+    durationSec: 414.48,
+    durationLabel: "7 min",
+    saveKey: "astra_listening_lesson03",
+    completedKey: "astra_listening_done_lesson03",
+    completeMessage:
+      "Case closed. You can say whose something is with の and add “too” with も. Replay anytime and solve it before Astra does.",
+    challengePrompt: "Whose book is it? What kind of book? And whose hat is it?",
+  },
 ];
 
 export const PLAYBACK_RATES = [0.75, 0.9, 1] as const;

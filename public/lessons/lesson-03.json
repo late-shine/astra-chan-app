@@ -1,0 +1,559 @@
+{
+ "title": "Lesson 3: Whose hat is it? · elevenlabs.io",
+ "main": {
+  "file": "lesson-03.mp3",
+  "duration": 414.48,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんにちは, scholar. Welcome back to the observatory.",
+    "sub": ""
+   },
+   {
+    "start": 3.93,
+    "text": "Today is lesson three. Two tiny words, and one big mystery.",
+    "sub": ""
+   },
+   {
+    "start": 10.77,
+    "text": "First, wake up your memory. How do you ask, “Are you a student?”",
+    "sub": ""
+   },
+   {
+    "start": 20.53,
+    "text": "学生ですか。",
+    "sub": "gakusei desu ka · Are you a student?"
+   },
+   {
+    "start": 23.51,
+    "text": "Good. Now this one. “I am not a cat.”",
+    "sub": ""
+   },
+   {
+    "start": 32.46,
+    "text": "わたしは、ねこじゃないです。",
+    "sub": "watashi wa neko janai desu · I am not a cat."
+   },
+   {
+    "start": 36.38,
+    "text": "A very important sentence. Please never forget it.",
+    "sub": ""
+   },
+   {
+    "start": 40.95,
+    "text": "Now, listen to Yuki and me. You don’t need every word. Just catch what you can.",
+    "sub": ""
+   },
+   {
+    "start": 47.12,
+    "text": "ソラさんは、わたしのともだちです。",
+    "sub": "Sora-san wa watashi no tomodachi desu · Sora is my friend."
+   },
+   {
+    "start": 50.67,
+    "text": "ソラさんは、先生です。",
+    "sub": "Sora-san wa sensei desu · Sora is a teacher."
+   },
+   {
+    "start": 53.75,
+    "text": "アストラさんも、先生ですか。",
+    "sub": "Asutora-san mo sensei desu ka · Are you a teacher too?"
+   },
+   {
+    "start": 56.95,
+    "text": "はい、わたしも先生です。星の先生です。",
+    "sub": "hai, watashi mo sensei desu. hoshi no sensei desu · Yes, I am a teacher too. A star teacher."
+   },
+   {
+    "start": 62.76,
+    "text": "ソラさんは、ねこです。",
+    "sub": "Sora-san wa neko desu · Sora is a cat."
+   },
+   {
+    "start": 64.76,
+    "text": "アストラさんも、ねこですか。",
+    "sub": "Asutora-san mo neko desu ka · Are you a cat too?"
+   },
+   {
+    "start": 67.49,
+    "text": "いいえ！わたしは、ねこじゃないです！",
+    "sub": "iie! watashi wa neko janai desu · No! I am not a cat!"
+   },
+   {
+    "start": 72.86,
+    "text": "Let’s meet the new words.",
+    "sub": ""
+   },
+   {
+    "start": 75.57,
+    "text": "ともだち",
+    "sub": "tomodachi · a friend"
+   },
+   {
+    "start": 78.99,
+    "text": "本",
+    "sub": "hon · a book"
+   },
+   {
+    "start": 82.0,
+    "text": "ぼうし",
+    "sub": "boushi · a hat"
+   },
+   {
+    "start": 84.77,
+    "text": "Remember this one. It is going to cause trouble.",
+    "sub": ""
+   },
+   {
+    "start": 88.79,
+    "text": "だれの",
+    "sub": "dare no · whose"
+   },
+   {
+    "start": 92.32,
+    "text": "Now our first tiny word.  の。",
+    "sub": ""
+   },
+   {
+    "start": 96.16,
+    "text": "It joins two things, a bit like the apostrophe s in English. The owner comes first.",
+    "sub": ""
+   },
+   {
+    "start": 103.06,
+    "text": "わたしの本。",
+    "sub": "watashi no hon · my book"
+   },
+   {
+    "start": 106.63,
+    "text": "ユキさんの本。",
+    "sub": "Yuki-san no hon · Yuki’s book"
+   },
+   {
+    "start": 110.64,
+    "text": "ともだちのぼうし。",
+    "sub": "tomodachi no boushi · my friend’s hat"
+   },
+   {
+    "start": 115.4,
+    "text": "But の is not only for owners. It can also tell us what kind of thing we mean.",
+    "sub": ""
+   },
+   {
+    "start": 121.27,
+    "text": "ねこの本。",
+    "sub": "neko no hon · a book about cats"
+   },
+   {
+    "start": 125.36,
+    "text": "東京の学生。",
+    "sub": "Tōkyō no gakusei · a student in Tokyo"
+   },
+   {
+    "start": 129.87,
+    "text": "星の先生。",
+    "sub": "hoshi no sensei · a teacher of the stars"
+   },
+   {
+    "start": 133.66,
+    "text": "You already knew this one!",
+    "sub": ""
+   },
+   {
+    "start": 136.44,
+    "text": "Here is the secret. The main thing always comes last.",
+    "sub": ""
+   },
+   {
+    "start": 140.82,
+    "text": "So, what is ユキのねこ?",
+    "sub": "Yuki no neko"
+   },
+   {
+    "start": 148.74,
+    "text": "Yuki’s cat. The main thing is the cat.",
+    "sub": ""
+   },
+   {
+    "start": 153.21,
+    "text": "And ねこのユキ?",
+    "sub": "neko no Yuki"
+   },
+   {
+    "start": 160.3,
+    "text": "Yuki, the cat. Now the main thing is Yuki, and she has whiskers.",
+    "sub": ""
+   },
+   {
+    "start": 166.39,
+    "text": "Turn the words around, and you turn your friend into a cat. Please be careful.",
+    "sub": ""
+   },
+   {
+    "start": 171.88,
+    "text": "You can even link more than two.",
+    "sub": ""
+   },
+   {
+    "start": 175.1,
+    "text": "わたしのともだちのねこの本。",
+    "sub": "watashi no tomodachi no neko no hon · my friend’s cat’s book"
+   },
+   {
+    "start": 178.4,
+    "text": "My friend’s cat’s book.",
+    "sub": ""
+   },
+   {
+    "start": 180.9,
+    "text": "Try it once, all in one breath. Go!",
+    "sub": ""
+   },
+   {
+    "start": 190.1,
+    "text": "Beautiful. I almost ran out of air.",
+    "sub": ""
+   },
+   {
+    "start": 195.64,
+    "text": "Time for the second tiny word.  も。",
+    "sub": ""
+   },
+   {
+    "start": 199.4,
+    "text": "It means “too”, or “also”.",
+    "sub": ""
+   },
+   {
+    "start": 202.42,
+    "text": "Here is the trick. も does not stand next to は.",
+    "sub": ""
+   },
+   {
+    "start": 206.84,
+    "text": "It takes the seat of the little word は.",
+    "sub": ""
+   },
+   {
+    "start": 211.0,
+    "text": "Listen.",
+    "sub": ""
+   },
+   {
+    "start": 212.14,
+    "text": "ユキさんは、学生です。",
+    "sub": "Yuki-san wa gakusei desu · Yuki is a student."
+   },
+   {
+    "start": 216.67,
+    "text": "ソラさんも、学生です。",
+    "sub": "Sora-san mo gakusei desu · Sora is a student too."
+   },
+   {
+    "start": 221.92,
+    "text": "Just an example. Sora is far too sleepy to be a student.",
+    "sub": ""
+   },
+   {
+    "start": 226.58,
+    "text": "So we never say わたしわも. One seat, one word.",
+    "sub": ""
+   },
+   {
+    "start": 231.76,
+    "text": "も works in questions.",
+    "sub": ""
+   },
+   {
+    "start": 233.98,
+    "text": "ユキさんも、学生ですか。",
+    "sub": "Yuki-san mo gakusei desu ka · Is Yuki a student too?"
+   },
+   {
+    "start": 238.51,
+    "text": "And it works with no.",
+    "sub": ""
+   },
+   {
+    "start": 240.65,
+    "text": "わたしも、学生じゃないです。",
+    "sub": "watashi mo gakusei janai desu · I am not a student either."
+   },
+   {
+    "start": 246.5,
+    "text": "Your turn to speak. Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 250.64,
+    "text": "わたしの本です。",
+    "sub": "watashi no hon desu · It is my book."
+   },
+   {
+    "start": 254.41,
+    "text": "ともだちのぼうしです。",
+    "sub": "tomodachi no boushi desu · It is my friend’s hat."
+   },
+   {
+    "start": 258.76,
+    "text": "ねこの本ですか。",
+    "sub": "neko no hon desu ka · Is it a book about cats?"
+   },
+   {
+    "start": 262.84,
+    "text": "わたしも、先生です。",
+    "sub": "watashi mo sensei desu · I am a teacher too."
+   },
+   {
+    "start": 267.4,
+    "text": "だれのぼうしですか。",
+    "sub": "dare no boushi desu ka · Whose hat is it?"
+   },
+   {
+    "start": 271.71,
+    "text": "わたしのともだちも、学生です。",
+    "sub": "watashi no tomodachi mo gakusei desu · My friend is a student too."
+   },
+   {
+    "start": 277.6,
+    "text": "Now make your own. Say that something is yours.",
+    "sub": ""
+   },
+   {
+    "start": 281.22,
+    "text": "Start with わたしの.",
+    "sub": ""
+   },
+   {
+    "start": 291.42,
+    "text": "Lovely. I hope it was something nice.",
+    "sub": ""
+   },
+   {
+    "start": 294.26,
+    "text": "Next one. I will say something about me.",
+    "sub": ""
+   },
+   {
+    "start": 297.15,
+    "text": "If it is true for you too, use も. If not, use じゃないです.",
+    "sub": ""
+   },
+   {
+    "start": 303.84,
+    "text": "わたしは、先生です。",
+    "sub": "watashi wa sensei desu · I am a teacher."
+   },
+   {
+    "start": 313.04,
+    "text": "わたしは、ねこじゃないです。",
+    "sub": "watashi wa neko janai desu · I am not a cat."
+   },
+   {
+    "start": 322.56,
+    "text": "If you said you are a cat, we need to talk.",
+    "sub": ""
+   },
+   {
+    "start": 327.69,
+    "text": "Scholar, something strange happened.",
+    "sub": ""
+   },
+   {
+    "start": 331.07,
+    "text": "There is a book on my desk. And a hat. They are not where they belong!",
+    "sub": ""
+   },
+   {
+    "start": 336.16,
+    "text": "Yuki was here. Let’s ask her.",
+    "sub": ""
+   },
+   {
+    "start": 338.83,
+    "text": "Find out three things. Whose book is it?",
+    "sub": ""
+   },
+   {
+    "start": 342.0,
+    "text": "What kind of book is it? And whose hat is it?",
+    "sub": ""
+   },
+   {
+    "start": 346.68,
+    "text": "ユキさんの本ですか。",
+    "sub": "Yuki-san no hon desu ka · Is it your book, Yuki?"
+   },
+   {
+    "start": 349.37,
+    "text": "いいえ、わたしの本じゃないです。",
+    "sub": "iie, watashi no hon janai desu · No, it is not my book."
+   },
+   {
+    "start": 351.91,
+    "text": "ソラさんの本です。",
+    "sub": "Sora-san no hon desu · It is Sora’s book."
+   },
+   {
+    "start": 354.67,
+    "text": "星の本ですか。",
+    "sub": "hoshi no hon desu ka · Is it a book about stars?"
+   },
+   {
+    "start": 357.2,
+    "text": "いいえ。ねこの本です。",
+    "sub": "iie. neko no hon desu · No. It is a book about cats."
+   },
+   {
+    "start": 360.66,
+    "text": "ぼうしも、ソラさんのぼうしですか。",
+    "sub": "boushi mo Sora-san no boushi desu ka · Is the hat Sora’s too?"
+   },
+   {
+    "start": 364.37,
+    "text": "いいえ。ソラさんのぼうしじゃないです。",
+    "sub": "iie. Sora-san no boushi janai desu · No. It is not Sora’s hat."
+   },
+   {
+    "start": 368.44,
+    "text": "だれのぼうしですか。",
+    "sub": "dare no boushi desu ka · Whose hat is it?"
+   },
+   {
+    "start": 370.94,
+    "text": "アストラさんのぼうしです！",
+    "sub": "Asutora-san no boushi desu · It is Astra’s hat!"
+   },
+   {
+    "start": 383.7,
+    "text": "Case closed!",
+    "sub": ""
+   },
+   {
+    "start": 385.39,
+    "text": "The book is Sora’s. It is not about stars. It is a book about cats.",
+    "sub": ""
+   },
+   {
+    "start": 392.16,
+    "text": "And the hat is… mine! わたしのぼうしです。",
+    "sub": "watashi no boushi desu · It is my hat."
+   },
+   {
+    "start": 397.93,
+    "text": "In my defence, I was busy teaching you.",
+    "sub": ""
+   },
+   {
+    "start": 401.19,
+    "text": "Today, の told us whose and what kind.",
+    "sub": ""
+   },
+   {
+    "start": 405.42,
+    "text": "And も said “too”, by taking the seat of the little word は.",
+    "sub": ""
+   },
+   {
+    "start": 411.17,
+    "text": "Wonderful work, detective scholar.",
+    "sub": ""
+   },
+   {
+    "start": 413.77,
+    "text": "またね。",
+    "sub": ""
+   }
+  ],
+  "challengeRanges": [
+   [
+    346.43,
+    373.45
+   ]
+  ],
+  "challengePauseAt": 373.45,
+  "answerAt": 383.45
+ },
+ "hint": {
+  "file": "lesson-03-hint.mp3",
+  "duration": 43.55,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "A detective’s hint.",
+    "sub": ""
+   },
+   {
+    "start": 2.67,
+    "text": "じゃないです closes a door. So listen for what comes after it.",
+    "sub": ""
+   },
+   {
+    "start": 8.11,
+    "text": "ぼうし is the hat.",
+    "sub": ""
+   },
+   {
+    "start": 10.19,
+    "text": "And the last answer is someone you know very, very well.",
+    "sub": ""
+   },
+   {
+    "start": 14.6,
+    "text": "Once more.",
+    "sub": ""
+   },
+   {
+    "start": 16.78,
+    "text": "ユキさんの本ですか。",
+    "sub": "Yuki-san no hon desu ka · Is it your book, Yuki?"
+   },
+   {
+    "start": 19.47,
+    "text": "いいえ、わたしの本じゃないです。",
+    "sub": "iie, watashi no hon janai desu · No, it is not my book."
+   },
+   {
+    "start": 22.01,
+    "text": "ソラさんの本です。",
+    "sub": "Sora-san no hon desu · It is Sora’s book."
+   },
+   {
+    "start": 24.77,
+    "text": "星の本ですか。",
+    "sub": "hoshi no hon desu ka · Is it a book about stars?"
+   },
+   {
+    "start": 27.3,
+    "text": "いいえ。ねこの本です。",
+    "sub": "iie. neko no hon desu · No. It is a book about cats."
+   },
+   {
+    "start": 30.76,
+    "text": "ぼうしも、ソラさんのぼうしですか。",
+    "sub": "boushi mo Sora-san no boushi desu ka · Is the hat Sora’s too?"
+   },
+   {
+    "start": 34.47,
+    "text": "いいえ。ソラさんのぼうしじゃないです。",
+    "sub": "iie. Sora-san no boushi janai desu · No. It is not Sora’s hat."
+   },
+   {
+    "start": 38.54,
+    "text": "だれのぼうしですか。",
+    "sub": "dare no boushi desu ka · Whose hat is it?"
+   },
+   {
+    "start": 41.04,
+    "text": "アストラさんのぼうしです！",
+    "sub": "Asutora-san no boushi desu · It is Astra’s hat!"
+   }
+  ],
+  "challengeRanges": [
+   [
+    16.53,
+    43.55
+   ]
+  ]
+ }
+}
