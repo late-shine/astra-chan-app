@@ -10,6 +10,10 @@ type PanelGlassMode = "clear" | "frosted";
 const PANEL_GLASS_KEY = "astra_profile_panel_glass";
 const ENTER_DELAY_MS = 550;
 const EXIT_DURATION_MS = 380;
+/** Must match the phone media query in release-nudge.css. */
+const PHONE_QUERY = "(max-width: 640px), (pointer: coarse) and (max-height: 520px)";
+/** How far up a phone notification must be flicked to count as "later". */
+const SWIPE_DISMISS_PX = 36;
 
 const readPanelGlass = (): PanelGlassMode => {
   try {
@@ -31,7 +35,8 @@ export interface ReleaseNudgeProps {
 }
 
 /**
- * Calm, non-blocking feature announcement postcard (desktop bottom-left, mobile bottom sheet).
+ * Calm, non-blocking feature announcement (desktop bottom-left postcard, phone top notification
+ * that can be swiped up to be reminded later).
  * Presentational only: App.tsx owns gating and localStorage writes.
  */
 export default function ReleaseNudge({
@@ -93,6 +98,40 @@ export default function ReleaseNudge({
     };
   }, [enabled, reduceMotion]);
 
+  // Phone only: the notification follows the finger upward, then either leaves or springs back.
+  // Styles are written straight to the node, so dragging causes no React re-renders.
+  const swipe = useRef<{ id: number; startY: number; dy: number } | null>(null);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("button")) return;
+    if (!window.matchMedia(PHONE_QUERY).matches) return;
+    swipe.current = { id: event.pointerId, startY: event.clientY, dy: 0 };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.classList.add("is-dragging");
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = swipe.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    drag.dy = Math.min(0, event.clientY - drag.startY);
+    event.currentTarget.style.transform = `translate3d(0, ${drag.dy}px, 0)`;
+  };
+
+  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = swipe.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    swipe.current = null;
+    const card = event.currentTarget;
+    card.classList.remove("is-dragging");
+    if (event.type === "pointerup" && drag.dy <= -SWIPE_DISMISS_PX) {
+      card.style.transform = "translate3d(0, calc(-100% - 24px), 0)";
+      card.style.opacity = "0";
+      onSnooze();
+    } else {
+      card.style.transform = "";
+    }
+  };
+
   if (!mounted) return null;
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -112,7 +151,13 @@ export default function ReleaseNudge({
       aria-hidden={!visible ? true : undefined}
       onKeyDown={handleKeyDown}
     >
-      <div className={`rn-card${visible ? " is-visible" : ""}`}>
+      <div
+        className={`rn-card${visible ? " is-visible" : ""}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+      >
         <span className="rn-card-glow" aria-hidden="true" />
 
         <button
@@ -142,6 +187,12 @@ export default function ReleaseNudge({
           </div>
         )}
 
+        {config.avatarSrc && (
+          <span className="rn-avatar" aria-hidden="true">
+            <img src={config.avatarSrc} alt="" decoding="async" loading="lazy" draggable={false} />
+          </span>
+        )}
+
         <div className={`rn-body${config.imageSrc ? "" : " rn-body--no-media"}`}>
           <span className="rn-eyebrow">
             <Headphones size={11} strokeWidth={2.2} aria-hidden="true" />
@@ -160,6 +211,8 @@ export default function ReleaseNudge({
             </button>
           </div>
         </div>
+
+        <span className="rn-grip" aria-hidden="true" />
       </div>
     </aside>
   );

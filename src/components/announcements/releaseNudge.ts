@@ -8,6 +8,8 @@ export interface ReleaseNudgeConfig {
   body: string;
   imageSrc?: string;
   imageAlt?: string;
+  /** Small portrait shown by the phone notification in place of the wide banner image. */
+  avatarSrc?: string;
   primaryLabel: string;
   snoozeLabel: string;
   snoozeMs: number;
@@ -47,6 +49,7 @@ export const ACTIVE_RELEASE_NUDGE: ReleaseNudgeConfig = {
   body: "Narrated lessons with synced lyrics, line looping, and calm challenge pauses.",
   imageSrc: "/assets/announcements/listening-room-preview.jpg",
   imageAlt: "Preview of the Listening Room showing synced Japanese subtitles over a warm rainy window and antique clock.",
+  avatarSrc: "/assets/quiz/atelier/astra-welcome-240.webp",
   primaryLabel: "Check it out now",
   snoozeLabel: "Remind me later",
   snoozeMs: DAY_MS,

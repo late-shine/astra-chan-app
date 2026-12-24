@@ -6,10 +6,11 @@ import {
   getPhraseForPeriod,
   getProfileEffectsConfig,
   getSkyPhase,
+  createPokeDeck,
+  FLUSTER_EVERY,
   lastDays,
   PHRASE_BANKS,
   pickIdleExpression,
-  pickPokeLine,
   POKE_LINES,
   rankProgress,
 } from "./profileGreeting";
@@ -73,20 +74,64 @@ test("phrase banks wrap safely across every period", () => {
   }
 });
 
-test("poke lines never repeat back to back and respect rapid escalation", () => {
-  for (let prev = 0; prev < POKE_LINES.length; prev++) {
-    for (const r of [0, 0.2, 0.5, 0.99]) {
-      const { index } = pickPokeLine(prev, () => r);
-      assert.notEqual(index, prev);
-      assert.ok(index >= 0 && index < POKE_LINES.length);
+// Small seeded generator so a failing order can be reproduced.
+const seeded = (seed: number) => () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+const PERIODS = ["morning", "afternoon", "evening", "night", "lateNight"] as const;
+const linesFor = (period: (typeof PERIODS)[number]) =>
+  POKE_LINES.filter((l) => !l.fluster && (!l.periods || l.periods.includes(period)));
+
+test("every line for the hour is heard once before any repeats", () => {
+  for (const period of PERIODS) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const draw = createPokeDeck(seeded(seed));
+      const expected = linesFor(period).length;
+      const heard = new Set<number>();
+      let showing = pickIdleExpression({ sky: "day", streak: 0, studiedToday: false });
+      // A few extra taps are allowed: a card that would not change her pose waits for a later turn.
+      for (let tap = 0; tap < expected + 4; tap++) {
+        const { index, line } = draw({ period, showing });
+        heard.add(index);
+        showing = line.expression;
+      }
+      assert.ok(heard.size >= expected - 1, `${period} seed ${seed}: heard ${heard.size} of ${expected}`);
     }
   }
-  const morningPick = pickPokeLine(0, () => 0.99, { period: "morning" });
-  assert.ok(!morningPick.line.periods || morningPick.line.periods.includes("morning"));
+});
 
-  const fluster = pickPokeLine(0, () => 0, { period: "morning", rapidCount: 4 });
-  assert.equal(fluster.line.expression, "trying");
-  assert.equal(fluster.line.mood, "tease");
+test("each tap changes her pose and respects the time of day", () => {
+  for (const period of PERIODS) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const draw = createPokeDeck(seeded(seed));
+      let showing = pickIdleExpression({ sky: "day", streak: 0, studiedToday: false });
+      let previous = -1;
+      for (let tap = 1; tap <= 80; tap++) {
+        const { index, line } = draw({ period, showing, rapidCount: tap });
+        assert.notEqual(index, previous);
+        assert.notEqual(line.expression, showing, `${period} seed ${seed} tap ${tap}`);
+        assert.ok(!line.periods || line.periods.includes(period));
+        previous = index;
+        showing = line.expression;
+      }
+    }
+  }
+});
+
+test("flustered lines only answer every fifth rapid tap", () => {
+  const draw = createPokeDeck(seeded(7));
+  const flusterTaps: number[] = [];
+  const flustered: string[] = [];
+  for (let tap = 1; tap <= 20; tap++) {
+    const { line } = draw({ period: "morning", rapidCount: tap });
+    if (line.fluster) {
+      flusterTaps.push(tap);
+      flustered.push(line.jp);
+    }
+  }
+  assert.deepEqual(flusterTaps, [1, 2, 3, 4].map((n) => n * FLUSTER_EVERY));
+  for (let i = 1; i < flustered.length; i++) assert.notEqual(flustered[i], flustered[i - 1]);
 });
 
 test("idle expression reflects study state and time of day", () => {

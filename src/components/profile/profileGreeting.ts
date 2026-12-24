@@ -322,6 +322,8 @@ export interface PokeLine {
   expression: AstraExpression;
   mood: "chat" | "cheer" | "tease" | "sky";
   periods?: readonly GreetingPeriod[];
+  /** Saved for when the learner taps her quickly over and over. */
+  fluster?: boolean;
 }
 
 export const POKE_LINES: readonly PokeLine[] = [
@@ -406,6 +408,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     en: "H-hey… that actually tickles!",
     expression: "trying",
     mood: "tease",
+    fluster: true,
   },
   {
     jp: "音も聴けるよ。吹き出しを押してみてね。",
@@ -414,36 +417,243 @@ export const POKE_LINES: readonly PokeLine[] = [
     expression: "focused",
     mood: "chat",
   },
+  // ── Teasing ──
+  {
+    jp: "もしかして、私に会いに来ただけ？",
+    reading: "moshikashite, watashi ni ai ni kita dake?",
+    en: "Wait… did you only come here to see me?",
+    expression: "intro",
+    mood: "tease",
+  },
+  {
+    jp: "「あと一回だけ」って、何回目かな？",
+    reading: "\"ato ikkai dake\" tte, nankaime kana?",
+    en: "“Just one more round”… how many is that now?",
+    expression: "focused",
+    mood: "tease",
+  },
+  {
+    jp: "つつくの、上手になったね。漢字もその調子で！",
+    reading: "tsutsuku no, jōzu ni natta ne. kanji mo sono chōshi de!",
+    en: "You're getting good at poking me. Now do that with kanji!",
+    expression: "pleased",
+    mood: "tease",
+  },
+  {
+    jp: "そんなに見つめても、答えは出ないよ？",
+    reading: "sonna ni mitsumetemo, kotae wa denai yo?",
+    en: "Staring at me won't give you the answers, you know?",
+    expression: "trying",
+    mood: "tease",
+  },
+  {
+    jp: "「ぬ」と「め」、まだ迷ってる？",
+    reading: "\"nu\" to \"me\", mada mayotteru?",
+    en: "Still mixing up ぬ and め?",
+    expression: "intro",
+    mood: "tease",
+  },
+  // ── Gentle ──
+  {
+    jp: "忘れても大丈夫。また一緒に覚えよう。",
+    reading: "wasuretemo daijōbu. mata issho ni oboeyō",
+    en: "It's okay to forget. We'll learn it again together.",
+    expression: "mirror",
+    mood: "chat",
+  },
+  {
+    jp: "今日は来てくれただけで、えらいよ。",
+    reading: "kyō wa kite kureta dake de, erai yo",
+    en: "Just showing up today already counts.",
+    expression: "welcome",
+    mood: "cheer",
+  },
+  {
+    jp: "ゆっくりでいいよ。星も一つずつ光るから。",
+    reading: "yukkuri de ii yo. hoshi mo hitotsu zutsu hikaru kara",
+    en: "Take your time. Stars light up one by one, too.",
+    expression: "mirror",
+    mood: "chat",
+  },
+  {
+    jp: "肩の力を抜いて、深呼吸しよ。",
+    reading: "kata no chikara o nuite, shinkokyū shiyo",
+    en: "Drop your shoulders and take a deep breath with me.",
+    expression: "welcome",
+    mood: "chat",
+  },
+  {
+    jp: "間違いは、覚えている途中のしるしだよ。",
+    reading: "machigai wa, oboete iru tochū no shirushi da yo",
+    en: "A mistake just means you're partway to knowing it.",
+    expression: "encouraging",
+    mood: "cheer",
+  },
+  // ── Playful ──
+  {
+    jp: "じゃーん！今日は帽子の星がひとつ多いんだよ。",
+    reading: "jān! kyō wa bōshi no hoshi ga hitotsu ōi n da yo",
+    en: "Ta-da! My hat has one extra star today.",
+    expression: "celebrate",
+    mood: "chat",
+  },
+  {
+    jp: "魔法の呪文、いくよ…「ヒラガナ・オボエール」！",
+    reading: "mahō no jumon, iku yo… \"hiragana oboēru\"!",
+    en: "Spell time… “Hiragana Rememberus”!",
+    expression: "encouraging",
+    mood: "cheer",
+  },
+  {
+    jp: "にゃーって言ってみて。…え、私から？にゃ、にゃー。",
+    reading: "nyā tte itte mite. …e, watashi kara? nya, nyā",
+    en: "Say “nyā” for me. …Huh, me first? N-nyā.",
+    expression: "trying",
+    mood: "tease",
+  },
+  {
+    jp: "今の気分、漢字一文字だと何？私は「星」！",
+    reading: "ima no kibun, kanji hitomoji da to nani? watashi wa \"hoshi\"!",
+    en: "Your mood in one kanji? Mine's 星, star!",
+    expression: "celebrate",
+    mood: "chat",
+  },
+  // ── Time of day ──
+  {
+    jp: "寝ぐせ、ついてない？私は大丈夫、帽子があるから。",
+    reading: "neguse, tsuite nai? watashi wa daijōbu, bōshi ga aru kara",
+    en: "Any bed hair? Mine's safe, thanks to the hat.",
+    expression: "pleased",
+    mood: "tease",
+    periods: ["morning"],
+  },
+  {
+    jp: "お昼のあとは眠いよね。一問で起こしてあげる。",
+    reading: "ohiru no ato wa nemui yo ne. ichimon de okoshite ageru",
+    en: "Sleepy after lunch? One question and you're awake.",
+    expression: "focused",
+    mood: "sky",
+    periods: ["afternoon"],
+  },
+  {
+    jp: "今日のこと、日本語でひとこと言える？「楽しかった」でもいいよ。",
+    reading: "kyō no koto, nihongo de hitokoto ieru? \"tanoshikatta\" demo ii yo",
+    en: "One line about today, in Japanese? “It was fun” counts.",
+    expression: "welcome",
+    mood: "sky",
+    periods: ["evening"],
+  },
+  {
+    jp: "寝る前に、好きな文字をひとつ書いてみない？",
+    reading: "neru mae ni, suki na moji o hitotsu kaite minai?",
+    en: "Before bed, want to write one character you love?",
+    expression: "intro",
+    mood: "sky",
+    periods: ["night"],
+  },
+  {
+    jp: "しーっ。星が寝てるから、小声で勉強しよ。",
+    reading: "shī. hoshi ga neteru kara, kogoe de benkyō shiyo",
+    en: "Shh. The stars are asleep, so let's study in whispers.",
+    expression: "focused",
+    mood: "sky",
+    periods: ["lateNight"],
+  },
+  // ── Only when tapped again and again ──
+  {
+    jp: "ちょ、ちょっと！帽子が落ちちゃう！",
+    reading: "cho, chotto! bōshi ga ochichau!",
+    en: "W-wait! My hat's going to fall off!",
+    expression: "celebrate",
+    mood: "tease",
+    fluster: true,
+  },
+  {
+    jp: "連打は禁止です！…漢字の練習なら、いくらでもいいけど。",
+    reading: "renda wa kinshi desu! …kanji no renshū nara, ikura demo ii kedo",
+    en: "No rapid-fire tapping! …Kanji practice, though, as much as you like.",
+    expression: "focused",
+    mood: "tease",
+    fluster: true,
+  },
 ];
 
-/**
- * Picks a dialogue line different from `previousIndex`.
- * When `period` is passed, prefers universal lines plus lines written for that time of day.
- * Rapid consecutive pokes occasionally surface Astra's playful flustered line.
- */
-export function pickPokeLine(
-  previousIndex: number,
-  random: () => number = Math.random,
-  options?: { period?: GreetingPeriod; rapidCount?: number },
-): { index: number; line: PokeLine } {
-  const flusterIdx = POKE_LINES.findIndex((l) => l.expression === "trying" && l.mood === "tease");
-  if ((options?.rapidCount ?? 0) >= 3 && flusterIdx >= 0 && previousIndex !== flusterIdx) {
-    return { index: flusterIdx, line: POKE_LINES[flusterIdx] };
-  }
+/** A quick run of taps earns a flustered reaction on every fifth one, not every other one. */
+export const FLUSTER_EVERY = 5;
 
-  const period = options?.period;
-  const eligibleIndices: number[] = [];
-  for (let i = 0; i < POKE_LINES.length; i++) {
-    const p = POKE_LINES[i].periods;
-    if (!p || !period || p.includes(period)) eligibleIndices.push(i);
-  }
-  const pool = eligibleIndices.length >= 2 ? eligibleIndices : POKE_LINES.map((_, i) => i);
-  const pickPos = Math.floor(random() * pool.length) % pool.length;
-  let index = pool[pickPos];
-  if (index === previousIndex) {
-    index = pool[(pickPos + 1) % pool.length];
-  }
-  return { index, line: POKE_LINES[index] };
+export interface PokeContext {
+  period: GreetingPeriod;
+  /** How many taps in a row, counting this one. */
+  rapidCount?: number;
+  /** The portrait on screen right now, so the next tap visibly changes it. */
+  showing?: AstraExpression;
+}
+
+/**
+ * Deals Astra's lines like a shuffled deck: every line for this time of day is heard once
+ * before any comes back, and each tap moves her to a different pose than the last one.
+ * One deck is kept for the whole visit, so leaving Profile and returning doesn't restart it.
+ */
+export function createPokeDeck(random: () => number = Math.random) {
+  let deck: number[] = [];
+  let deckPeriod: GreetingPeriod | null = null;
+  let last = -1;
+  let lastFluster = -1;
+
+  const shuffle = (items: number[]): number[] => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+
+  /** Shuffles this period's lines, spreading the time-of-day ones so they don't bunch at the end. */
+  const freshCards = (period: GreetingPeriod): number[] => {
+    const anytime: number[] = [];
+    const timed: number[] = [];
+    POKE_LINES.forEach((line, i) => {
+      if (line.fluster) return;
+      if (!line.periods) anytime.push(i);
+      else if (line.periods.includes(period)) timed.push(i);
+    });
+    const cards = shuffle(anytime);
+    const gap = Math.floor(cards.length / Math.max(1, timed.length));
+    shuffle(timed).forEach((card, n) => cards.splice(n * (gap + 1) + Math.floor(random() * 2), 0, card));
+    return cards;
+  };
+
+  return function draw({ period, rapidCount = 1, showing }: PokeContext): { index: number; line: PokeLine } {
+    if (rapidCount % FLUSTER_EVERY === 0) {
+      const pool = POKE_LINES.map((_, i) => i).filter((i) => POKE_LINES[i].fluster && i !== lastFluster);
+      const fresh = pool.filter((i) => POKE_LINES[i].expression !== showing);
+      const choices = fresh.length ? fresh : pool;
+      const index = choices[Math.floor(random() * choices.length)];
+      lastFluster = index;
+      last = index;
+      return { index, line: POKE_LINES[index] };
+    }
+
+    if (deckPeriod !== period) {
+      deck = [];
+      deckPeriod = period;
+    }
+
+    const previous = last >= 0 ? POKE_LINES[last].expression : undefined;
+    const changesPose = (i: number) =>
+      i !== last && POKE_LINES[i].expression !== showing && POKE_LINES[i].expression !== previous;
+
+    let at = deck.findIndex(changesPose);
+    if (at < 0) {
+      // Nothing left would look different: add the next shuffle behind the leftovers.
+      deck.push(...freshCards(period).filter((i) => !deck.includes(i)));
+      at = Math.max(0, deck.findIndex(changesPose));
+    }
+
+    const [index] = deck.splice(at, 1);
+    last = index;
+    return { index, line: POKE_LINES[index] };
+  };
 }
 
 /** Chooses Astra's calm resting portrait based on the learner's current state and time of day. */

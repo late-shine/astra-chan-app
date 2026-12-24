@@ -4,8 +4,8 @@ import { Volume2, X } from "lucide-react";
 import astraIdle from "../../assets/images/astra-mirror.webp";
 import astraWave from "../../assets/images/astra-mirror-clicked.webp";
 import {
+  createPokeDeck,
   pickIdleExpression,
-  pickPokeLine,
   type AstraExpression,
   type GreetingPeriod,
   type PanelGlassMode,
@@ -127,6 +127,14 @@ const AMBIENT_MOTES: { left: string; bottom: string; size: number; delay: string
 
 const REACTION_MS = 5200;
 
+// Space kept clear above the bottom edge for the floating music and palette buttons.
+const DOCK_CLEARANCE_PX = 68;
+// Room kept above the arch so her hat is never scrolled off.
+const HAT_CLEARANCE_PX = 56;
+
+// Lives outside the component so her line order carries on when Profile is reopened.
+const drawPokeLine = createPokeDeck();
+
 function AstraMirror({
   sky,
   period,
@@ -140,7 +148,7 @@ function AstraMirror({
   pokeSignal = 0,
 }: AstraMirrorProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const lastLine = useRef(-1);
+  const slotRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const rapidCountRef = useRef(0);
   const lastPokeTsRef = useRef(0);
@@ -151,6 +159,8 @@ function AstraMirror({
   const [bubblePaused, setBubblePaused] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const [hasInteracted, setHasInteracted] = useState(false);
+  // True on stacked (phone) layouts, where CSS drops the speech card below the arch.
+  const [docked, setDocked] = useState(false);
   const [speakingGlow, setSpeakingGlow] = useState(false);
 
   const idleExpression = useMemo(
@@ -181,23 +191,43 @@ function AstraMirror({
     scheduleDismiss();
   }, [bubblePaused, reacting, line, scheduleDismiss]);
 
+  const isDocked = () =>
+    slotRef.current !== null && getComputedStyle(slotRef.current).getPropertyValue("--pf-docked").trim() === "1";
+
+  // Phones: scroll only as far as needed to show both her and the whole reply. This covers
+  // "Ask Astra" (tapped from far below her) and short screens where the card would run
+  // under the floating buttons.
+  const revealReply = useCallback((card: HTMLDivElement | null) => {
+    const mirror = rootRef.current;
+    const slot = slotRef.current;
+    if (!card || !mirror || !slot || !isDocked()) return;
+    // Layout height, so the card's entrance animation doesn't skew the measurement.
+    const overflow = slot.getBoundingClientRect().top + card.offsetHeight - (window.innerHeight - DOCK_CLEARANCE_PX);
+    const headroom = mirror.getBoundingClientRect().top - HAT_CLEARANCE_PX;
+    const delta = headroom < 0 ? headroom : Math.min(Math.max(overflow, 0), headroom);
+    if (Math.abs(delta) < 4) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: delta, behavior: still ? "auto" : "smooth" });
+  }, []);
+
   const poke = useCallback(() => {
     const now = Date.now();
     rapidCountRef.current = now - lastPokeTsRef.current < 2600 ? rapidCountRef.current + 1 : 1;
     lastPokeTsRef.current = now;
 
-    const { index, line: next } = pickPokeLine(lastLine.current, Math.random, {
+    const { line: next } = drawPokeLine({
       period,
       rapidCount: rapidCountRef.current,
+      showing: activeExpression,
     });
-    lastLine.current = index;
+    setDocked(isDocked());
     setLine(next);
     setReacting(true);
     setHasInteracted(true);
     setBubblePaused(false);
     if (fx.burstCount > 0) setBurstKey((n) => n + 1);
     scheduleDismiss();
-  }, [period, fx.burstCount, scheduleDismiss]);
+  }, [period, activeExpression, fx.burstCount, scheduleDismiss]);
 
   // Allow the left-hand "Chat with Astra" button to trigger her seamlessly.
   useEffect(() => {
@@ -424,6 +454,7 @@ function AstraMirror({
 
       {/* Crafted speech bubble opening leftward from Astra on desktop, centered below sill on mobile */}
       <div
+        ref={slotRef}
         className="pf-bubble-slot"
         aria-live="polite"
         onPointerEnter={() => setBubblePaused(true)}
@@ -434,15 +465,26 @@ function AstraMirror({
         <AnimatePresence mode="wait">
           {line && (
             <motion.div
+              ref={revealReply}
               key={`${line.jp}-${burstKey}`}
               className={`pf-bubble${panelGlass === "frosted" ? " has-blur" : ""}${speakingGlow ? " is-speaking" : ""}`}
               data-mood={line.mood}
-              initial={fx.textBlurReveal ? { opacity: 0, scale: 0.9, x: 10, y: 6 } : { opacity: 0 }}
+              onClick={handlePlayLine}
+              initial={
+                !fx.textBlurReveal
+                  ? { opacity: 0 }
+                  : docked
+                    ? { opacity: 0, scale: 0.97, x: 0, y: -10 }
+                    : { opacity: 0, scale: 0.9, x: 10, y: 6 }
+              }
               animate={fx.textBlurReveal ? { opacity: 1, scale: 1, x: 0, y: 0 } : { opacity: 1 }}
               exit={{ opacity: 0, y: -4, transition: { duration: 0.2 } }}
               transition={{ type: "spring", stiffness: 400, damping: 28 }}
             >
               <div className="pf-bubble__head">
+                <span className="pf-bubble__name" aria-hidden="true">
+                  {language === "ja" ? "アストラ" : "Astra"}
+                </span>
                 <button
                   type="button"
                   onClick={handlePlayLine}
@@ -455,7 +497,10 @@ function AstraMirror({
                 </button>
                 <button
                   type="button"
-                  onClick={dismissLine}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dismissLine();
+                  }}
                   className="pf-bubble__close"
                   aria-label={language === "ja" ? "閉じる" : "Close message"}
                 >

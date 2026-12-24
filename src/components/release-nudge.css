@@ -1,4 +1,4 @@
-/* Gentle Release Nudge — Direction A: Anchored Bottom-Left Postcard + Mobile Bottom Sheet.
+/* Gentle Release Nudge — Anchored Bottom-Left Postcard on desktop, heads-up notification on phones.
    Uses the exact shared glass recipe from Profile (Celestial Sanctuary) & Listening Room (Starlight Lyric Stage):
    - Clear Glass: 42% card surface / 44%→34% hero gradient, zero backdrop-filter.
    - Frosted Blur: 58% card surface / 66%→52% hero gradient + blur(12px) saturate(128%) on resting panel only.
@@ -341,62 +341,13 @@
   padding-right: 48px;
 }
 
-/* ───────────────────── Mobile Bottom Sheet (<= 640px) ───────────────────── */
-
-@media (max-width: 640px) {
-  .rn-root {
-    left: max(12px, env(safe-area-inset-left, 0px));
-    right: max(12px, env(safe-area-inset-right, 0px));
-    /* Clears bottom-right Music & Atmosphere dock launcher (12px + 44px + 14px breathing room). */
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-    width: auto;
-    max-width: 440px;
-    margin-inline: auto;
-  }
-
-  .rn-card {
-    max-height: calc(100svh - 110px - env(safe-area-inset-bottom, 0px));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border-radius: 24px;
-    transform: translate3d(0, 22px, 0);
-  }
-
-  .rn-media {
-    height: 116px;
-    border-radius: 23px 23px 0 0;
-  }
-
-  .rn-body {
-    padding: 15px 18px 16px;
-    gap: 8px;
-  }
-
-  .rn-title {
-    font-size: 1.42rem;
-  }
-
-  .rn-actions {
-    margin-top: 8px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .rn-btn-primary {
-    min-height: 44px;
-    width: 100%;
-    font-size: 0.875rem;
-  }
-
-  .rn-btn-snooze {
-    min-height: 42px;
-    width: 100%;
-    font-size: 0.8125rem;
-  }
+/* Phone-only parts, hidden on desktop (lazy images inside them are never downloaded there). */
+.rn-avatar,
+.rn-grip {
+  display: none;
 }
 
-/* Very short viewports (e.g. mobile landscape) keep the sheet airy and never clipped */
+/* Very short desktop windows keep the postcard from being clipped. */
 @media (max-height: 520px) {
   .rn-media {
     height: 82px;
@@ -407,12 +358,152 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ───────────────────── Phone: Heads-up Notification ───────────────────── */
+/* A compact banner that drops from the top like a system notification. It is solid on purpose:
+   it sits over page text, and a flat fill stays readable without the cost of a backdrop blur. */
+
+@media (max-width: 640px), (pointer: coarse) and (max-height: 520px) {
+  .rn-root {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .rn-card,
+  .rn-root[data-glass="frosted"] .rn-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 14px 14px 8px;
+    border-radius: 22px;
+    background:
+      radial-gradient(60% 120% at 94% 40%, color-mix(in oklab, var(--rn-glow) 20%, transparent), transparent 70%),
+      color-mix(in oklab, var(--color-natural-card) 94%, black);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 20px 44px -14px rgb(0 0 0 / 0.82);
+    touch-action: none; /* lets the swipe-up gesture win over page scrolling */
+  }
+
   .rn-card {
+    transform: translate3d(0, calc(-100% - 24px), 0);
+  }
+
+  .rn-card.is-dragging {
+    transition: none;
+  }
+
+  .rn-media {
+    display: none;
+  }
+
+  .rn-avatar {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in oklab, var(--rn-gold) 70%, transparent);
+    background: color-mix(in oklab, var(--rn-glow) 34%, var(--color-natural-bg));
+  }
+
+  .rn-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transform: scale(1.9);
+    transform-origin: 50% 52%;
+  }
+
+  /* The text lines and the buttons join the card's grid, so the buttons can use the full width. */
+  .rn-body {
+    display: contents;
+  }
+
+  .rn-eyebrow,
+  .rn-title,
+  .rn-desc {
+    grid-column: 2;
+    min-width: 0;
+    text-shadow: none;
+  }
+
+  .rn-eyebrow {
+    padding-right: 34px;
+    font-size: 9px;
+  }
+
+  .rn-title {
+    margin-top: 3px;
+    padding-right: 26px;
+    font-size: 1.24rem;
+  }
+
+  .rn-desc {
+    margin-top: 2px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .rn-actions {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .rn-btn-primary {
+    flex: 1.35;
+    min-height: 40px;
+    padding: 0 10px;
+  }
+
+  .rn-btn-snooze {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 6px;
+    border-color: color-mix(in oklab, var(--rn-ink) 18%, transparent);
+    text-shadow: none;
+  }
+
+  .rn-grip {
+    display: block;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 36px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--rn-ink) 24%, transparent);
+  }
+
+  .rn-close {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-root .rn-card {
     transform: none;
     transition: opacity 180ms ease;
   }
-  .rn-card.is-visible {
+  .rn-root .rn-card.is-visible {
     transform: none;
   }
   .rn-root[data-fx="high"] .rn-card.is-visible .rn-card-glow {
