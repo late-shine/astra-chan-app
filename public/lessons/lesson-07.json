@@ -1,0 +1,954 @@
+{
+ "title": "Lesson 7: Dinner at Hana’s stall · elevenlabs.io",
+ "main": {
+  "file": "lesson-07.mp3",
+  "duration": 662.01,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんばんは, scholar.",
+    "sub": "konbanwa"
+   },
+   {
+    "start": 1.75,
+    "text": "We are still at the night market, and something smells wonderful.",
+    "sub": ""
+   },
+   {
+    "start": 7.17,
+    "text": "This is lesson seven.",
+    "sub": ""
+   },
+   {
+    "start": 9.23,
+    "text": "Tonight you get your very first action words.",
+    "sub": ""
+   },
+   {
+    "start": 13.7,
+    "text": "First, three quick memories.",
+    "sub": ""
+   },
+   {
+    "start": 16.24,
+    "text": "How do you ask, “Where is Sora?”",
+    "sub": ""
+   },
+   {
+    "start": 23.7,
+    "text": "ソラさんは、どこにいますか。",
+    "sub": "Sora-san wa doko ni imasu ka · Where is Sora?"
+   },
+   {
+    "start": 28.08,
+    "text": "Next.",
+    "sub": ""
+   },
+   {
+    "start": 29.02,
+    "text": "“The cat is under the table.”",
+    "sub": ""
+   },
+   {
+    "start": 36.28,
+    "text": "ねこは、テーブルの下にいます。",
+    "sub": "neko wa tēburu no shita ni imasu · The cat is under the table."
+   },
+   {
+    "start": 40.92,
+    "text": "Last one.",
+    "sub": ""
+   },
+   {
+    "start": 42.31,
+    "text": "You look for your taiyaki on the table.",
+    "sub": ""
+   },
+   {
+    "start": 44.81,
+    "text": "Say, “No, it is not here.”",
+    "sub": ""
+   },
+   {
+    "start": 52.98,
+    "text": "いいえ、ありません。",
+    "sub": "iie, arimasen · No, it is not."
+   },
+   {
+    "start": 56.58,
+    "text": "Lovely.",
+    "sub": ""
+   },
+   {
+    "start": 57.71,
+    "text": "Now sit down with us at Hana’s stall, and just listen.",
+    "sub": ""
+   },
+   {
+    "start": 62.85,
+    "text": "いらっしゃいませ。こんばんは。",
+    "sub": "irasshaimase. konbanwa · Welcome. Good evening."
+   },
+   {
+    "start": 65.83,
+    "text": "なにをたべますか。",
+    "sub": "nani o tabemasu ka · What will you eat?"
+   },
+   {
+    "start": 68.23,
+    "text": "おにぎりを、ください。",
+    "sub": "onigiri o kudasai · A rice ball, please."
+   },
+   {
+    "start": 70.97,
+    "text": "はい、どうぞ。",
+    "sub": "hai, dōzo · Here you are."
+   },
+   {
+    "start": 73.33,
+    "text": "おちゃを、のみますか。",
+    "sub": "ocha o nomimasu ka · Will you drink some tea?"
+   },
+   {
+    "start": 76.08,
+    "text": "はい、のみます。",
+    "sub": "hai, nomimasu · Yes, I will."
+   },
+   {
+    "start": 77.63,
+    "text": "いただきます！",
+    "sub": "itadakimasu! · Thank you for the food!"
+   },
+   {
+    "start": 79.66,
+    "text": "はなさん、ミルクはありますか。",
+    "sub": "Hana-san, miruku wa arimasu ka · Hana, is there any milk?"
+   },
+   {
+    "start": 83.14,
+    "text": "はい、あります。",
+    "sub": "hai, arimasu · Yes, there is."
+   },
+   {
+    "start": 85.36,
+    "text": "ミルク！いただきます。",
+    "sub": "miruku! itadakimasu · Milk! Thank you for the food."
+   },
+   {
+    "start": 89.15,
+    "text": "えっ？",
+    "sub": "e? · Huh?"
+   },
+   {
+    "start": 89.98,
+    "text": "わたしのおにぎりは、どこですか。",
+    "sub": "watashi no onigiri wa doko desu ka · Where is my rice ball?"
+   },
+   {
+    "start": 93.21,
+    "text": "おにぎり… おいしいです。",
+    "sub": "onigiri… oishii desu · The rice ball… is delicious."
+   },
+   {
+    "start": 96.74,
+    "text": "ソラさん！",
+    "sub": "Sora-san! · Sora!"
+   },
+   {
+    "start": 99.44,
+    "text": "Yuki sat down one minute ago, and her rice ball is already inside a cat.",
+    "sub": ""
+   },
+   {
+    "start": 105.35,
+    "text": "Let’s see how everyone said all that.",
+    "sub": ""
+   },
+   {
+    "start": 108.76,
+    "text": "New words.",
+    "sub": ""
+   },
+   {
+    "start": 110.36,
+    "text": "Food and drink first.",
+    "sub": ""
+   },
+   {
+    "start": 113.34,
+    "text": "おにぎり。",
+    "sub": "onigiri · rice ball"
+   },
+   {
+    "start": 115.34,
+    "text": "A rice ball, often wrapped in seaweed.",
+    "sub": ""
+   },
+   {
+    "start": 119.65,
+    "text": "さかな。",
+    "sub": "sakana · fish"
+   },
+   {
+    "start": 121.51,
+    "text": "Fish. A real one this time.",
+    "sub": ""
+   },
+   {
+    "start": 125.55,
+    "text": "おちゃ。",
+    "sub": "ocha · tea"
+   },
+   {
+    "start": 127.12,
+    "text": "Tea. In Japan that usually means green tea.",
+    "sub": ""
+   },
+   {
+    "start": 132.35,
+    "text": "ミルク。",
+    "sub": "miruku · milk"
+   },
+   {
+    "start": 134.02,
+    "text": "Milk. You get that one for free.",
+    "sub": ""
+   },
+   {
+    "start": 137.97,
+    "text": "And now, the stars of tonight. Three action words.",
+    "sub": ""
+   },
+   {
+    "start": 143.64,
+    "text": "たべます。",
+    "sub": "tabemasu · eat"
+   },
+   {
+    "start": 145.38,
+    "text": "Eat.",
+    "sub": ""
+   },
+   {
+    "start": 147.86,
+    "text": "のみます。",
+    "sub": "nomimasu · drink"
+   },
+   {
+    "start": 149.62,
+    "text": "Drink.",
+    "sub": ""
+   },
+   {
+    "start": 152.24,
+    "text": "みます。",
+    "sub": "mimasu · see, watch, look at"
+   },
+   {
+    "start": 153.85,
+    "text": "See, watch, or look at.",
+    "sub": ""
+   },
+   {
+    "start": 158.06,
+    "text": "Hear the ends? All three finish with ます.",
+    "sub": "masu"
+   },
+   {
+    "start": 161.4,
+    "text": "It is the polite way to talk about doing something.",
+    "sub": ""
+   },
+   {
+    "start": 165.4,
+    "text": "たべます can mean, “I eat.”",
+    "sub": "tabemasu"
+   },
+   {
+    "start": 168.01,
+    "text": "It can also mean, “I will eat.”",
+    "sub": ""
+   },
+   {
+    "start": 170.36,
+    "text": "The moment tells you which.",
+    "sub": ""
+   },
+   {
+    "start": 172.93,
+    "text": "And the word does not change with the person.",
+    "sub": ""
+   },
+   {
+    "start": 175.85,
+    "text": "I eat, you eat, Sora eats.",
+    "sub": ""
+   },
+   {
+    "start": 179.61,
+    "text": "All たべます.",
+    "sub": "tabemasu"
+   },
+   {
+    "start": 182.55,
+    "text": "Quick game! I name a thing, and you choose the action.",
+    "sub": ""
+   },
+   {
+    "start": 186.61,
+    "text": "たべます、のみます、 or みます。",
+    "sub": "tabemasu, nomimasu, mimasu"
+   },
+   {
+    "start": 191.68,
+    "text": "おちゃ。",
+    "sub": "ocha · tea"
+   },
+   {
+    "start": 195.64,
+    "text": "のみます！",
+    "sub": "nomimasu! · drink!"
+   },
+   {
+    "start": 198.03,
+    "text": "おにぎり。",
+    "sub": "onigiri · rice ball"
+   },
+   {
+    "start": 202.21,
+    "text": "たべます！",
+    "sub": "tabemasu! · eat!"
+   },
+   {
+    "start": 204.62,
+    "text": "A big round moon.",
+    "sub": ""
+   },
+   {
+    "start": 209.88,
+    "text": "みます！",
+    "sub": "mimasu! · look!"
+   },
+   {
+    "start": 212.17,
+    "text": "ミルク, for a certain cat.",
+    "sub": "miruku"
+   },
+   {
+    "start": 217.62,
+    "text": "のみます！",
+    "sub": "nomimasu! · drink!"
+   },
+   {
+    "start": 219.65,
+    "text": "Now say what you eat. For that you need one tiny word.",
+    "sub": ""
+   },
+   {
+    "start": 224.83,
+    "text": "を。",
+    "sub": "o"
+   },
+   {
+    "start": 226.95,
+    "text": "It sounds like お, but it has its own special letter. It points at the thing the action happens to.",
+    "sub": ""
+   },
+   {
+    "start": 235.6,
+    "text": "The order is new. English says, “I eat a rice ball.” Japanese says, “I, rice ball, eat.”",
+    "sub": ""
+   },
+   {
+    "start": 244.8,
+    "text": "わたしは、おにぎりを、たべます。",
+    "sub": "watashi wa onigiri o tabemasu · I eat a rice ball."
+   },
+   {
+    "start": 250.73,
+    "text": "Think of を as a little arrow. It says, this is the thing getting eaten.",
+    "sub": "o"
+   },
+   {
+    "start": 257.39,
+    "text": "おちゃを、のみます。",
+    "sub": "ocha o nomimasu · I drink tea."
+   },
+   {
+    "start": 261.16,
+    "text": "星を、みます。",
+    "sub": "hoshi o mimasu · I watch the stars."
+   },
+   {
+    "start": 264.72,
+    "text": "Just like lesson one, you can leave out わたしは when it is clear.",
+    "sub": "watashi wa"
+   },
+   {
+    "start": 270.08,
+    "text": "For a question, add か.",
+    "sub": "ka"
+   },
+   {
+    "start": 272.73,
+    "text": "おちゃを、のみますか。",
+    "sub": "ocha o nomimasu ka · Will you drink tea?"
+   },
+   {
+    "start": 277.13,
+    "text": "To ask what, put なに where the food would go.",
+    "sub": "nani"
+   },
+   {
+    "start": 280.84,
+    "text": "なにを、たべますか。",
+    "sub": "nani o tabemasu ka · What will you eat?"
+   },
+   {
+    "start": 284.95,
+    "text": "Remember なん from lesson four? In front of を, we say なに.",
+    "sub": "nan → nani"
+   },
+   {
+    "start": 290.92,
+    "text": "For no, you already have the trick. ます turns into ません.",
+    "sub": "masu → masen"
+   },
+   {
+    "start": 296.75,
+    "text": "たべません。",
+    "sub": "tabemasen · do not eat"
+   },
+   {
+    "start": 299.27,
+    "text": "のみません。",
+    "sub": "nomimasen · do not drink"
+   },
+   {
+    "start": 301.76,
+    "text": "みません。",
+    "sub": "mimasen · do not watch"
+   },
+   {
+    "start": 304.38,
+    "text": "Truth game. I ask, you answer with your whole heart.",
+    "sub": ""
+   },
+   {
+    "start": 309.54,
+    "text": "おにぎりを、たべますか。",
+    "sub": "onigiri o tabemasu ka · Do you eat rice balls?"
+   },
+   {
+    "start": 316.99,
+    "text": "さかなを、たべますか。",
+    "sub": "sakana o tabemasu ka · Do you eat fish?"
+   },
+   {
+    "start": 324.45,
+    "text": "星を、のみますか。",
+    "sub": "hoshi o nomimasu ka · Do you drink stars?"
+   },
+   {
+    "start": 331.73,
+    "text": "If you said はい to that last one, please show me how.",
+    "sub": "hai"
+   },
+   {
+    "start": 337.42,
+    "text": "Now some table magic.",
+    "sub": ""
+   },
+   {
+    "start": 340.53,
+    "text": "いただきます。",
+    "sub": "itadakimasu · said before eating"
+   },
+   {
+    "start": 342.5,
+    "text": "Say it just before you eat. It gives thanks for the food.",
+    "sub": ""
+   },
+   {
+    "start": 347.73,
+    "text": "ごちそうさまでした。",
+    "sub": "gochisōsama deshita · said after eating"
+   },
+   {
+    "start": 350.0,
+    "text": "Say this after. It means, thank you for the meal.",
+    "sub": ""
+   },
+   {
+    "start": 355.04,
+    "text": "おいしいです。",
+    "sub": "oishii desu · It is delicious."
+   },
+   {
+    "start": 356.73,
+    "text": "It is delicious. Use it just like that for now.",
+    "sub": ""
+   },
+   {
+    "start": 361.84,
+    "text": "And to order, say the thing, then を, then ください.",
+    "sub": "o, kudasai"
+   },
+   {
+    "start": 366.2,
+    "text": "Please give me one.",
+    "sub": ""
+   },
+   {
+    "start": 367.89,
+    "text": "おちゃを、ください。",
+    "sub": "ocha o kudasai · Tea, please."
+   },
+   {
+    "start": 371.8,
+    "text": "Now build with me. I give you the pieces, you say the sentence.",
+    "sub": ""
+   },
+   {
+    "start": 375.95,
+    "text": "Sora. Milk. Drink.",
+    "sub": ""
+   },
+   {
+    "start": 384.72,
+    "text": "ソラさんは、ミルクを、のみます。",
+    "sub": "Sora-san wa miruku o nomimasu · Sora drinks milk."
+   },
+   {
+    "start": 389.55,
+    "text": "Next.",
+    "sub": ""
+   },
+   {
+    "start": 390.42,
+    "text": "Yuki. Rice ball. Will not eat.",
+    "sub": ""
+   },
+   {
+    "start": 399.85,
+    "text": "ユキさんは、おにぎりを、たべません。",
+    "sub": "Yuki-san wa onigiri o tabemasen · Yuki will not eat the rice ball."
+   },
+   {
+    "start": 404.79,
+    "text": "Last one. Ask me if I watch the stars.",
+    "sub": ""
+   },
+   {
+    "start": 414.12,
+    "text": "星を、みますか。",
+    "sub": "hoshi o mimasu ka · Do you watch the stars?"
+   },
+   {
+    "start": 416.64,
+    "text": "はい、みます。 Every single night.",
+    "sub": "hai, mimasu"
+   },
+   {
+    "start": 421.0,
+    "text": "Oh! Look up!",
+    "sub": ""
+   },
+   {
+    "start": 422.82,
+    "text": "はなび。",
+    "sub": "hanabi · fireworks"
+   },
+   {
+    "start": 424.04,
+    "text": "Fireworks. The word means flower fire.",
+    "sub": ""
+   },
+   {
+    "start": 428.4,
+    "text": "はなびを、みます。",
+    "sub": "hanabi o mimasu · We watch the fireworks."
+   },
+   {
+    "start": 430.72,
+    "text": "We watch the fireworks. Stay a moment.",
+    "sub": ""
+   },
+   {
+    "start": 438.65,
+    "text": "A tongue twister, straight from the kitchen.",
+    "sub": ""
+   },
+   {
+    "start": 441.59,
+    "text": "It means raw wheat, raw rice, raw egg.",
+    "sub": ""
+   },
+   {
+    "start": 446.7,
+    "text": "なまむぎ、なまごめ、なまたまご。",
+    "sub": "namamugi, namagome, namatamago"
+   },
+   {
+    "start": 452.27,
+    "text": "Now three times, fast!",
+    "sub": ""
+   },
+   {
+    "start": 454.69,
+    "text": "なまむぎなまごめなまたまご、なまむぎなまごめなまたまご、なまむぎなまごめなまたまご！",
+    "sub": "namamugi namagome namatamago ×3"
+   },
+   {
+    "start": 466.81,
+    "text": "My tongue has left the market.",
+    "sub": ""
+   },
+   {
+    "start": 469.9,
+    "text": "Now repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 472.92,
+    "text": "おちゃを、ください。",
+    "sub": "ocha o kudasai · Tea, please."
+   },
+   {
+    "start": 477.53,
+    "text": "いただきます。",
+    "sub": "itadakimasu · said before eating"
+   },
+   {
+    "start": 481.12,
+    "text": "わたしは、おにぎりを、たべます。",
+    "sub": "watashi wa onigiri o tabemasu · I eat a rice ball."
+   },
+   {
+    "start": 487.6,
+    "text": "なにを、のみますか。",
+    "sub": "nani o nomimasu ka · What will you drink?"
+   },
+   {
+    "start": 492.42,
+    "text": "さかなを、たべません。",
+    "sub": "sakana o tabemasen · I do not eat fish."
+   },
+   {
+    "start": 497.36,
+    "text": "ごちそうさまでした。",
+    "sub": "gochisōsama deshita · Thank you for the meal."
+   },
+   {
+    "start": 501.73,
+    "text": "Your turn to order.",
+    "sub": ""
+   },
+   {
+    "start": 503.36,
+    "text": "Choose おにぎり, たいやき, おちゃ, or ミルク.",
+    "sub": "onigiri, taiyaki, ocha, miruku"
+   },
+   {
+    "start": 508.1,
+    "text": "Then ask for it with ください.",
+    "sub": "kudasai"
+   },
+   {
+    "start": 518.31,
+    "text": "Next, tell me one thing you eat.",
+    "sub": ""
+   },
+   {
+    "start": 520.95,
+    "text": "Name the food, then を, then たべます。",
+    "sub": "o, tabemasu"
+   },
+   {
+    "start": 533.11,
+    "text": "And one thing you do not drink. Use のみません。",
+    "sub": "nomimasen"
+   },
+   {
+    "start": 545.19,
+    "text": "If you said ミルク, Sora will happily take yours.",
+    "sub": "miruku"
+   },
+   {
+    "start": 550.98,
+    "text": "Challenge time, scholar!",
+    "sub": ""
+   },
+   {
+    "start": 554.03,
+    "text": "The market is closing.",
+    "sub": ""
+   },
+   {
+    "start": 555.85,
+    "text": "There is one taiyaki left, and everyone has been eyeing it.",
+    "sub": ""
+   },
+   {
+    "start": 560.93,
+    "text": "Find out three things.",
+    "sub": ""
+   },
+   {
+    "start": 562.81,
+    "text": "What does Sora drink?",
+    "sub": ""
+   },
+   {
+    "start": 564.57,
+    "text": "Does Sora eat fish?",
+    "sub": ""
+   },
+   {
+    "start": 566.32,
+    "text": "And who will eat the last taiyaki?",
+    "sub": ""
+   },
+   {
+    "start": 570.8,
+    "text": "ソラさんは、なにをのみますか。",
+    "sub": "Sora-san wa nani o nomimasu ka · Sora, what will you drink?"
+   },
+   {
+    "start": 574.33,
+    "text": "ミルクをのみます。",
+    "sub": "miruku o nomimasu · I will drink milk."
+   },
+   {
+    "start": 576.97,
+    "text": "さかなを、たべますか。",
+    "sub": "sakana o tabemasu ka · Do you eat fish?"
+   },
+   {
+    "start": 580.0,
+    "text": "いいえ、たべません。",
+    "sub": "iie, tabemasen · No, I do not."
+   },
+   {
+    "start": 583.09,
+    "text": "たいやきは、テーブルの上にあります。",
+    "sub": "taiyaki wa tēburu no ue ni arimasu · The taiyaki is on the table."
+   },
+   {
+    "start": 586.78,
+    "text": "わたしは、たべません。",
+    "sub": "watashi wa tabemasen · I will not."
+   },
+   {
+    "start": 588.92,
+    "text": "ソラさんは、たいやきをたべますか。",
+    "sub": "Sora-san wa taiyaki o tabemasu ka · Sora, will you eat the taiyaki?"
+   },
+   {
+    "start": 592.55,
+    "text": "いいえ… たべません。",
+    "sub": "iie… tabemasen · No… I will not."
+   },
+   {
+    "start": 595.1,
+    "text": "にゃあ。",
+    "sub": "nyaa · meow"
+   },
+   {
+    "start": 597.11,
+    "text": "アストラさんは、たべますか。",
+    "sub": "Asutora-san wa tabemasu ka · Astra, will you eat it?"
+   },
+   {
+    "start": 600.27,
+    "text": "わたし？",
+    "sub": "watashi? · Me?"
+   },
+   {
+    "start": 601.38,
+    "text": "わたしは… 星を、みます。",
+    "sub": "watashi wa… hoshi o mimasu · I am… watching the stars."
+   },
+   {
+    "start": 606.06,
+    "text": "いただきます。",
+    "sub": "itadakimasu · said just before eating"
+   },
+   {
+    "start": 617.5,
+    "text": "The answer!",
+    "sub": ""
+   },
+   {
+    "start": 619.75,
+    "text": "Sora drinks milk.",
+    "sub": ""
+   },
+   {
+    "start": 621.58,
+    "text": "Sora does not eat fish, because this cat has opinions.",
+    "sub": ""
+   },
+   {
+    "start": 625.55,
+    "text": "And the last taiyaki was mine.",
+    "sub": ""
+   },
+   {
+    "start": 629.04,
+    "text": "アストラさん！",
+    "sub": "Asutora-san! · Astra!"
+   },
+   {
+    "start": 631.33,
+    "text": "I said I was watching the stars. Then I said いただきます.",
+    "sub": "itadakimasu"
+   },
+   {
+    "start": 635.7,
+    "text": "Nobody says いただきます to a star.",
+    "sub": ""
+   },
+   {
+    "start": 639.87,
+    "text": "Tonight you got three action words,",
+    "sub": ""
+   },
+   {
+    "start": 642.33,
+    "text": "たべます、のみます、 and みます。",
+    "sub": "tabemasu, nomimasu, mimasu"
+   },
+   {
+    "start": 645.96,
+    "text": "を points at the thing, and ます becomes ません for no.",
+    "sub": "o · masu → masen"
+   },
+   {
+    "start": 651.28,
+    "text": "Next time, we catch a train.",
+    "sub": ""
+   },
+   {
+    "start": 653.68,
+    "text": "ごちそうさまでした, and wonderful work, scholar.",
+    "sub": "gochisōsama deshita"
+   },
+   {
+    "start": 658.42,
+    "text": "またね。",
+    "sub": "mata ne · see you"
+   },
+   {
+    "start": 660.18,
+    "text": "またね… にゃあ。",
+    "sub": "mata ne… nyaa · see you… meow"
+   }
+  ],
+  "challengeRanges": [
+   [
+    570.55,
+    607.25
+   ]
+  ],
+  "challengePauseAt": 607.25,
+  "answerAt": 617.25
+ },
+ "hint": {
+  "file": "lesson-07-hint.mp3",
+  "duration": 47.18,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "Your hint.",
+    "sub": ""
+   },
+   {
+    "start": 1.29,
+    "text": "Listen to the ends.",
+    "sub": ""
+   },
+   {
+    "start": 2.94,
+    "text": "ます is a yes, ません is a no.",
+    "sub": "masu · masen"
+   },
+   {
+    "start": 6.18,
+    "text": "And catch the words people say just before they eat.",
+    "sub": ""
+   },
+   {
+    "start": 10.73,
+    "text": "ソラさんは、なにをのみますか。",
+    "sub": "Sora-san wa nani o nomimasu ka · Sora, what will you drink?"
+   },
+   {
+    "start": 14.27,
+    "text": "ミルクをのみます。",
+    "sub": "miruku o nomimasu · I will drink milk."
+   },
+   {
+    "start": 16.9,
+    "text": "さかなを、たべますか。",
+    "sub": "sakana o tabemasu ka · Do you eat fish?"
+   },
+   {
+    "start": 19.93,
+    "text": "いいえ、たべません。",
+    "sub": "iie, tabemasen · No, I do not."
+   },
+   {
+    "start": 23.02,
+    "text": "たいやきは、テーブルの上にあります。",
+    "sub": "taiyaki wa tēburu no ue ni arimasu · The taiyaki is on the table."
+   },
+   {
+    "start": 26.71,
+    "text": "わたしは、たべません。",
+    "sub": "watashi wa tabemasen · I will not."
+   },
+   {
+    "start": 28.85,
+    "text": "ソラさんは、たいやきをたべますか。",
+    "sub": "Sora-san wa taiyaki o tabemasu ka · Sora, will you eat the taiyaki?"
+   },
+   {
+    "start": 32.48,
+    "text": "いいえ… たべません。",
+    "sub": "iie… tabemasen · No… I will not."
+   },
+   {
+    "start": 35.03,
+    "text": "にゃあ。",
+    "sub": "nyaa · meow"
+   },
+   {
+    "start": 37.04,
+    "text": "アストラさんは、たべますか。",
+    "sub": "Asutora-san wa tabemasu ka · Astra, will you eat it?"
+   },
+   {
+    "start": 40.2,
+    "text": "わたし？",
+    "sub": "watashi? · Me?"
+   },
+   {
+    "start": 41.31,
+    "text": "わたしは… 星を、みます。",
+    "sub": "watashi wa… hoshi o mimasu · I am… watching the stars."
+   },
+   {
+    "start": 45.99,
+    "text": "いただきます。",
+    "sub": "itadakimasu · said just before eating"
+   }
+  ],
+  "challengeRanges": [
+   [
+    10.48,
+    47.18
+   ]
+  ]
+ }
+}

@@ -149,6 +149,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can ask where something is with どこ, and answer with います and あります. Replay anytime and find Sora first.",
     challengePrompt: "Where is the bag? Where is Sora? And where is the umbrella?",
   },
+  {
+    id: "lesson-07",
+    jsonPath: "/lessons/lesson-07.json",
+    title: "Lesson 7: Dinner at Hana’s stall",
+    jpSubtitle: "ます・を",
+    description: "Sit down at the taiyaki stall, learn your first action words, and watch out for a hungry cat.",
+    durationSec: 662.01,
+    durationLabel: "11 min",
+    saveKey: "astra_listening_lesson07",
+    completedKey: "astra_listening_done_lesson07",
+    completeMessage:
+      "You can say what you eat, drink and watch with を, and say no with ません. Try いただきます before your next meal.",
+    challengePrompt: "What does Sora drink? Does Sora eat fish? And who will eat the last taiyaki?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -170,7 +184,7 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     id: "unit-2",
     title: "Unit 2: Out and about",
     summary: "Find things, eat, travel and make things together.",
-    lessonIds: ["lesson-06"],
+    lessonIds: ["lesson-06", "lesson-07"],
   },
 ];
 
