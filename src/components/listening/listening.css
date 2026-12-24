@@ -582,6 +582,33 @@
 .lr-unit__name span { font-size: 0.75rem; color: var(--lr-gold); }
 .lr-unit__meta { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; opacity: 0.8; white-space: nowrap; }
 .lr-unit__check { color: var(--lr-gold); }
+.lr-unit__count, .lr-unit__star { display: none; }
+
+/* Desktop: rounded lesson cards, each hung from its own star. Narrower screens keep the list. */
+@media (min-width: 900px) {
+  .lr-unit { padding: 20px 18px 18px; }
+  .lr-unit__head { padding: 0 4px 16px; }
+  .lr-unit__stars { display: none; }
+  .lr-unit__count { display: block; margin: 0; font-size: 0.8rem; color: var(--lr-gold); }
+  .lr-unit__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .lr-unit__list li { position: relative; display: flex; flex-direction: column; }
+  .lr-unit__list li + li { border-top: 0; }
+  .lr-unit__star { display: block; height: 34px; text-align: center; line-height: 26px; color: var(--lr-gold); opacity: 0.3; }
+  .lr-unit__star.is-lit { opacity: 1; text-shadow: 0 0 10px var(--lr-gold); }
+  .lr-unit__list li + li::before { content: ""; position: absolute; top: 13px; left: calc(-50% + 4px); width: calc(100% - 18px); height: 1px; background: var(--lr-gold); opacity: 0.3; }
+  .lr-unit__row { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 148px; padding: 14px; border-radius: 20px; border: 1px solid var(--lr-border); background: color-mix(in oklab, var(--color-natural-card) 36%, transparent); transition: translate 180ms ease, border-color 180ms ease; }
+  .lr-unit__row:hover { translate: 0 -3px; border-color: var(--lr-gold); }
+  .lr-unit__row.is-next { border-color: var(--lr-gold); }
+  .lr-unit__meta { order: -1; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--lr-border); }
+  .lr-unit__num { font-size: 0.8rem; }
+  .lr-unit__num::before { content: "Lesson "; }
+  .lr-unit__name { flex-direction: column; gap: 6px; }
+  .lr-unit__name strong { font-size: 1.1rem; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-unit__row { transition: none; }
+  .lr-unit__row:hover { translate: none; }
+}
 
 .lr-shelf-credit {
   margin: 2px 0 0;

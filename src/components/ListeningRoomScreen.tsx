@@ -138,6 +138,9 @@ export default function ListeningRoomScreen({
   const [lesson, setLesson] = useState<ListeningLessonData | null>(null);
   const [loadPct, setLoadPct] = useState<number | null>(null);
   const [loadError, setLoadError] = useState(false);
+  // The lesson picked on the shelf; null lets the big card choose for the learner
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
 
   // Playback state.
   const [part, setPart] = useState<ListeningPart>("main");
@@ -479,6 +482,7 @@ export default function ListeningRoomScreen({
       }
       writeStorage(activeEntry.saveKey, null);
       writeStorage(activeEntry.completedKey, "true");
+      setSelectedId(null); // finished: let the big card move on
       lastSavedSecRef.current = -1;
       setAsk(null);
       setLoopCue(false);
@@ -641,8 +645,9 @@ export default function ListeningRoomScreen({
     startPlayback("main", 0, true);
   };
 
-  // Big card: a half-heard lesson first, else the first unheard one, else the latest
+  // Big card: the picked lesson, else a half-heard one, else the first unheard one, else the latest
   const featured =
+    LESSON_CATALOG.find((item) => item.id === selectedId) ??
     LESSON_CATALOG.find((item) => readSavedSeconds(item.saveKey) > 0) ??
     LESSON_CATALOG.find((item) => !readCompleted(item.completedKey)) ??
     LESSON_CATALOG[LESSON_CATALOG.length - 1];
@@ -704,7 +709,7 @@ export default function ListeningRoomScreen({
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduceMotion ? 0.14 : 0.28, ease: VIEW_EASE }}
           >
-            <div className="lr-glass-hero lr-hero lr-sheen">
+            <div ref={heroRef} className="lr-glass-hero lr-hero lr-sheen">
               <div className="lr-panel-bg" aria-hidden="true">
                 <div className="lr-aurora" />
                 <span className="lr-watermark">聴</span>
@@ -797,6 +802,7 @@ export default function ListeningRoomScreen({
                       <h3 id={`${unit.id}-title`} className="lr-unit__title">{unit.title}</h3>
                       <p className="lr-unit__summary">{unit.summary}</p>
                     </div>
+                    <p className="lr-unit__count">{heard} of {lessons.length} heard</p>
                     {/* One star per lesson; it lights once that lesson has been heard */}
                     <div className="lr-unit__stars" role="img" aria-label={`${heard} of ${lessons.length} lessons heard`}>
                       {lessons.map((item) => (
@@ -813,11 +819,19 @@ export default function ListeningRoomScreen({
                       const [number, name] = item.title.split(": ");
                       return (
                         <li key={item.id}>
+                          {/* Wide screens: this lesson's star in the constellation above its card */}
+                          <span className={`lr-unit__star${done ? " is-lit" : ""}`} aria-hidden="true">★</span>
                           <motion.button
                             type="button"
                             whileTap={tapScale}
                             className={`lr-unit__row${item.id === featured.id ? " is-next" : ""}`}
-                            onClick={() => openLesson(item, false)}
+                            aria-pressed={item.id === featured.id}
+                            onClick={() => {
+                              if (loadPct !== null) return; // the big card is busy loading
+                              setSelectedId(item.id);
+                              setLoadError(false);
+                              heroRef.current?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+                            }}
                           >
                             <span className="lr-unit__num" aria-label={number}>{number.replace("Lesson ", "")}</span>
                             <span className="lr-unit__name">
