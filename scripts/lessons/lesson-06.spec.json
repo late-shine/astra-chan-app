@@ -1,0 +1,2489 @@
+{
+ "id": "lesson-06",
+ "title": "Lesson 6: Lost at the night market · elevenlabs.io",
+ "sources": {
+  "A1": {
+   "file": "astra-1.mp3",
+   "gain_db": -0.3
+  },
+  "A2": {
+   "file": "astra-2.mp3",
+   "gain_db": -3.2
+  },
+  "A3": {
+   "file": "astra-3.mp3",
+   "gain_db": -0.5
+  },
+  "F": {
+   "file": "astra-3-fixed.mp3",
+   "gain_db": -3.7
+  },
+  "A4": {
+   "file": "astra-4.mp3",
+   "gain_db": -3.4
+  },
+  "A5": {
+   "file": "astra-5.mp3",
+   "gain_db": -0.3
+  },
+  "H": {
+   "file": "hana-8.mp3",
+   "gain_db": -2.9
+  },
+  "E1": {
+   "file": "echoes-lesson-06.mp3",
+   "gain_db": 3.9
+  },
+  "E2": {
+   "file": "echoes-lesson-06.mp3",
+   "gain_db": 7.4
+  },
+  "Yy01": {
+   "file": "yuki-6.mp3",
+   "gain_db": 5.2
+  },
+  "Yy02": {
+   "file": "yuki-6.mp3",
+   "gain_db": 0.0
+  },
+  "Yy03": {
+   "file": "yuki-6.mp3",
+   "gain_db": 4.2
+  },
+  "Yy04": {
+   "file": "yuki-6.mp3",
+   "gain_db": 1.4
+  },
+  "Yy05": {
+   "file": "yuki-6.mp3",
+   "gain_db": 4.9
+  },
+  "Yy06": {
+   "file": "yuki-6.mp3",
+   "gain_db": 5.7
+  },
+  "Yy07": {
+   "file": "yuki-6.mp3",
+   "gain_db": -0.1
+  },
+  "Yy08": {
+   "file": "yuki-6.mp3",
+   "gain_db": 6.6
+  },
+  "Yy09": {
+   "file": "yuki-6.mp3",
+   "gain_db": 1.0
+  },
+  "Ss01": {
+   "file": "sora-7.mp3",
+   "gain_db": 6.3
+  },
+  "Ss02": {
+   "file": "sora-7.mp3",
+   "gain_db": 0.7
+  },
+  "Ss03": {
+   "file": "sora-7.mp3",
+   "gain_db": 4.7
+  },
+  "Ss04": {
+   "file": "sora-7.mp3",
+   "gain_db": 4.7
+  },
+  "Ss05": {
+   "file": "sora-7.mp3",
+   "gain_db": -0.1
+  },
+  "Ss06": {
+   "file": "sora-7.mp3",
+   "gain_db": -6.8
+  },
+  "A1_a06": {
+   "file": "astra-1.mp3",
+   "gain_db": 2.0
+  },
+  "A1_a11": {
+   "file": "astra-1.mp3",
+   "gain_db": -1.7
+  },
+  "A2_b17": {
+   "file": "astra-2.mp3",
+   "gain_db": -6.9
+  },
+  "A2_b19": {
+   "file": "astra-2.mp3",
+   "gain_db": -6.2
+  },
+  "A2_b21": {
+   "file": "astra-2.mp3",
+   "gain_db": -5.6
+  },
+  "A3_g05": {
+   "file": "astra-3.mp3",
+   "gain_db": -3.9
+  },
+  "A3_g07": {
+   "file": "astra-3.mp3",
+   "gain_db": -3.5
+  },
+  "A3_g11": {
+   "file": "astra-3.mp3",
+   "gain_db": -1.7
+  },
+  "A4_p16": {
+   "file": "astra-4.mp3",
+   "gain_db": -1.6
+  },
+  "A5_c01": {
+   "file": "astra-5.mp3",
+   "gain_db": -1.7
+  },
+  "A5_r01": {
+   "file": "astra-5.mp3",
+   "gain_db": -1.7
+  },
+  "E2_bye2": {
+   "file": "echoes-lesson-06.mp3",
+   "gain_db": 9.9
+  }
+ },
+ "clips": {
+  "a01": {
+   "source": "A1",
+   "phrases": [
+    0,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "こんばんは, scholar.",
+     "konbanwa"
+    ],
+    [
+     1,
+     2,
+     "Yes, こんばんは. Good evening.",
+     "konbanwa"
+    ],
+    [
+     3,
+     3,
+     "Tonight we are not in the observatory."
+    ]
+   ]
+  },
+  "a02": {
+   "source": "A1",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     5,
+     "Welcome to Unit Two!"
+    ],
+    [
+     6,
+     6,
+     "There is a winter night market at the bottom of our hill, and we are all going."
+    ]
+   ]
+  },
+  "a03": {
+   "source": "A1",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     7,
+     7,
+     "Tonight you will learn to ask where something is, and to understand the answer."
+    ]
+   ]
+  },
+  "a04": {
+   "source": "A1",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     8,
+     8,
+     "Before we walk down, three quick memories."
+    ],
+    [
+     9,
+     9,
+     "How do you ask, “Whose bag is it?”"
+    ]
+   ]
+  },
+  "a05": {
+   "source": "A1",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     10,
+     10,
+     "だれのかばんですか。",
+     "dare no kaban desu ka"
+    ]
+   ]
+  },
+  "a06": {
+   "source": "A1_a06",
+   "phrases": [
+    11,
+    12
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     11,
+     11,
+     "Next."
+    ],
+    [
+     12,
+     12,
+     "Yuki is holding something strange. How do you ask her, “What is that?”"
+    ]
+   ]
+  },
+  "a07": {
+   "source": "A1",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     13,
+     13,
+     "それは、なんですか。",
+     "sore wa nan desu ka"
+    ]
+   ]
+  },
+  "a08": {
+   "source": "A1",
+   "phrases": [
+    14,
+    15
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     14,
+     15,
+     "Last one. “That is not a cat.”"
+    ]
+   ]
+  },
+  "a09": {
+   "source": "A1",
+   "phrases": [
+    16,
+    18
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     16,
+     17,
+     "それは、ねこじゃないです。",
+     "sore wa neko janai desu"
+    ],
+    [
+     18,
+     18,
+     "Keep that one ready."
+    ]
+   ]
+  },
+  "a10": {
+   "source": "A1",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     19,
+     19,
+     "Lovely. Coats on."
+    ],
+    [
+     20,
+     20,
+     "Now just listen. It is fine to miss words. We have been here five minutes, and something is already missing."
+    ]
+   ]
+  },
+  "a11": {
+   "source": "A1_a11",
+   "phrases": [
+    24,
+    25
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     24,
+     25,
+     "えっ？ソラさん？ソラさん！",
+     "e? Sora-san? Sora-san! · Huh? Sora? Sora!"
+    ]
+   ]
+  },
+  "a12": {
+   "source": "A1",
+   "phrases": [
+    26,
+    27
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     26,
+     27,
+     "こんばんは。ねこは、ここにいますか。",
+     "konbanwa. neko wa koko ni imasu ka · Good evening. Is there a cat here?"
+    ]
+   ]
+  },
+  "a13": {
+   "source": "A1",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     21,
+     "Found. Sora was under the table of a taiyaki stall. And the taiyaki was never lost."
+    ],
+    [
+     22,
+     22,
+     "おなか means tummy.",
+     "onaka"
+    ]
+   ]
+  },
+  "a14": {
+   "source": "A1",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     23,
+     23,
+     "The kind lady is Hana. She makes the best taiyaki in town, and she has met our cat before we could warn her."
+    ]
+   ]
+  },
+  "b01": {
+   "source": "A2",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "Let’s meet the new words. First, the night market itself."
+    ]
+   ]
+  },
+  "b02": {
+   "source": "A2",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     2,
+     3,
+     "みせ。 A shop, or a stall.",
+     "mise"
+    ]
+   ]
+  },
+  "b03": {
+   "source": "A2",
+   "phrases": [
+    4,
+    6
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     4,
+     6,
+     "テーブル。 A table. You get that one for free.",
+     "tēburu"
+    ]
+   ]
+  },
+  "b04": {
+   "source": "A2",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     7,
+     8,
+     "たいやき。 A warm cake shaped like a fish, often filled with sweet red beans.",
+     "taiyaki"
+    ]
+   ]
+  },
+  "b05": {
+   "source": "A2",
+   "phrases": [
+    9,
+    11
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     9,
+     9,
+     "いらっしゃいませ。",
+     "irasshaimase · Welcome"
+    ],
+    [
+     10,
+     11,
+     "Welcome. Shop staff say it to you. You don’t need to say it back. Just smile."
+    ]
+   ]
+  },
+  "b06": {
+   "source": "A2",
+   "phrases": [
+    12,
+    14
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     12,
+     12,
+     "And now, the stars of tonight. Four words for places."
+    ],
+    [
+     13,
+     14,
+     "You already know their cousins, これ、それ、あれ。",
+     "kore, sore, are"
+    ]
+   ]
+  },
+  "b07": {
+   "source": "A2",
+   "phrases": [
+    15,
+    17
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     15,
+     17,
+     "ここ。 Here, by me.",
+     "koko"
+    ]
+   ]
+  },
+  "b08": {
+   "source": "A2",
+   "phrases": [
+    18,
+    20
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     18,
+     20,
+     "そこ。 There, by you.",
+     "soko"
+    ]
+   ]
+  },
+  "b09": {
+   "source": "A2",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     21,
+     22,
+     "あそこ。 Over there, away from both of us.",
+     "asoko"
+    ]
+   ]
+  },
+  "b10": {
+   "source": "A2",
+   "phrases": [
+    23,
+    24
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     23,
+     24,
+     "どこ。 Where?",
+     "doko"
+    ]
+   ]
+  },
+  "b11": {
+   "source": "A2",
+   "phrases": [
+    25,
+    31
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     25,
+     25,
+     "It is the same map as lesson four."
+    ],
+    [
+     26,
+     27,
+     "これ、それ、あれ point at things.",
+     "kore, sore, are"
+    ],
+    [
+     28,
+     31,
+     "ここ、そこ、あそこ point at places.",
+     "koko, soko, asoko"
+    ]
+   ]
+  },
+  "b12": {
+   "source": "A2",
+   "phrases": [
+    32,
+    34
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     32,
+     32,
+     "And they still change with the speaker."
+    ],
+    [
+     33,
+     33,
+     "Sora is beside me, so I say ここ.",
+     "koko"
+    ],
+    [
+     34,
+     34,
+     "You are across the table, so for you it is そこ.",
+     "soko"
+    ]
+   ]
+  },
+  "b13": {
+   "source": "A2",
+   "phrases": [
+    35,
+    37
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     35,
+     35,
+     "The easiest way to ask where uses words you already have."
+    ],
+    [
+     36,
+     37,
+     "Say the thing, then は, then どこですか.",
+     "wa … doko desu ka"
+    ]
+   ]
+  },
+  "b14": {
+   "source": "A2",
+   "phrases": [
+    38,
+    39
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     38,
+     38,
+     "ソラさんは、どこですか。",
+     "Sora-san wa doko desu ka"
+    ],
+    [
+     39,
+     39,
+     "Where is Sora?"
+    ]
+   ]
+  },
+  "b15": {
+   "source": "A2",
+   "phrases": [
+    40,
+    41
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     40,
+     40,
+     "ソラさんは、そこです。",
+     "Sora-san wa soko desu"
+    ],
+    [
+     41,
+     41,
+     "Sora is there, by you."
+    ]
+   ]
+  },
+  "b16": {
+   "source": "A2",
+   "phrases": [
+    42,
+    45
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     42,
+     43,
+     "Quick game. I am holding a warm taiyaki."
+    ],
+    [
+     44,
+     45,
+     "Where is it? Answer as if you were me."
+    ]
+   ]
+  },
+  "b17": {
+   "source": "A2_b17",
+   "phrases": [
+    46,
+    46
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     46,
+     46,
+     "ここ！",
+     "koko · here"
+    ]
+   ]
+  },
+  "b18": {
+   "source": "A2",
+   "phrases": [
+    47,
+    49
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     47,
+     49,
+     "Now you are holding it. I want to talk about where it is. Which word do I use?"
+    ]
+   ]
+  },
+  "b19": {
+   "source": "A2_b19",
+   "phrases": [
+    50,
+    50
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     50,
+     50,
+     "そこ！",
+     "soko · there, by you"
+    ]
+   ]
+  },
+  "b20": {
+   "source": "A2",
+   "phrases": [
+    51,
+    51
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     51,
+     51,
+     "And the big lantern at the far end of the street?"
+    ]
+   ]
+  },
+  "b21": {
+   "source": "A2_b21",
+   "phrases": [
+    52,
+    52
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     52,
+     52,
+     "あそこ！",
+     "asoko · over there"
+    ]
+   ]
+  },
+  "g01": {
+   "source": "A3",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Now something English does not do."
+    ],
+    [
+     1,
+     1,
+     "Japanese has two different words for “there is”."
+    ]
+   ]
+  },
+  "g02": {
+   "source": "A3",
+   "phrases": [
+    2,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     2,
+     2,
+     "います。",
+     "imasu"
+    ],
+    [
+     3,
+     5,
+     "For living things that move by themselves. People, cats, and teachers. Even very sleepy ones."
+    ]
+   ]
+  },
+  "g03": {
+   "source": "A3",
+   "phrases": [
+    6,
+    8
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     6,
+     "あります。",
+     "arimasu"
+    ],
+    [
+     7,
+     8,
+     "For things that are not alive. Books, bags, umbrellas, and cakes."
+    ]
+   ]
+  },
+  "g04": {
+   "source": "A3",
+   "phrases": [
+    9,
+    10
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     9,
+     "Sort these with me."
+    ],
+    [
+     10,
+     10,
+     "I say a word, you say います, or あります.",
+     "imasu, arimasu"
+    ]
+   ]
+  },
+  "g05": {
+   "source": "A3_g05",
+   "phrases": [
+    11,
+    11
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     11,
+     11,
+     "ねこ。",
+     "neko · cat"
+    ]
+   ]
+  },
+  "g06": {
+   "source": "A3",
+   "phrases": [
+    12,
+    12
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     12,
+     12,
+     "います！",
+     "imasu"
+    ]
+   ]
+  },
+  "g07": {
+   "source": "A3_g07",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     13,
+     13,
+     "かばん。",
+     "kaban · bag"
+    ]
+   ]
+  },
+  "g08": {
+   "source": "A3",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     14,
+     14,
+     "あります！",
+     "arimasu"
+    ]
+   ]
+  },
+  "g09": {
+   "source": "A3",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     15,
+     15,
+     "ユキさん。",
+     "Yuki-san"
+    ]
+   ]
+  },
+  "g10": {
+   "source": "A3",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     16,
+     16,
+     "います！",
+     "imasu"
+    ]
+   ]
+  },
+  "g11": {
+   "source": "A3_g11",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     17,
+     17,
+     "たいやき。",
+     "taiyaki"
+    ]
+   ]
+  },
+  "g12": {
+   "source": "A3",
+   "phrases": [
+    18,
+    20
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     18,
+     18,
+     "あります！",
+     "arimasu"
+    ],
+    [
+     19,
+     19,
+     "It looks like a fish. It is still a cake."
+    ],
+    [
+     20,
+     20,
+     "A real fish, swimming about, would get います.",
+     "imasu"
+    ]
+   ]
+  },
+  "g13": {
+   "source": "A3",
+   "phrases": [
+    21,
+    21
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     21,
+     "Remember what Sora told us last time?"
+    ]
+   ]
+  },
+  "g14": {
+   "source": "A3",
+   "phrases": [
+    22,
+    24
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     22,
+     22,
+     "A hat would get あります.",
+     "arimasu"
+    ],
+    [
+     23,
+     24,
+     "But Sora is alive, so Sora gets います. Hat or no hat.",
+     "imasu"
+    ]
+   ]
+  },
+  "g15": {
+   "source": "A3",
+   "phrases": [
+    25,
+    29
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     25,
+     25,
+     "Now say where."
+    ],
+    [
+     26,
+     26,
+     "Start with who or what, then は.",
+     "wa"
+    ],
+    [
+     27,
+     27,
+     "Next the place, then the little word に.",
+     "ni"
+    ],
+    [
+     28,
+     28,
+     "Finish with います, or あります.",
+     "imasu, arimasu"
+    ],
+    [
+     29,
+     29,
+     "Think of に as a pin on a map.",
+     "ni"
+    ]
+   ]
+  },
+  "g16": {
+   "source": "F",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     0,
+     0,
+     "ソラさんは、テーブルの下にいます。",
+     "Sora-san wa tēburu no shita ni imasu"
+    ],
+    [
+     1,
+     1,
+     "Sora is under the table."
+    ]
+   ]
+  },
+  "g17": {
+   "source": "F",
+   "phrases": [
+    2,
+    4
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     2,
+     3,
+     "たいやきは、ここにあります。",
+     "taiyaki wa koko ni arimasu"
+    ],
+    [
+     4,
+     4,
+     "The taiyaki is here."
+    ]
+   ]
+  },
+  "g18": {
+   "source": "A3",
+   "phrases": [
+    36,
+    36
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     36,
+     36,
+     "To ask, add か, just like lesson two.",
+     "ka"
+    ]
+   ]
+  },
+  "g19": {
+   "source": "A3",
+   "phrases": [
+    37,
+    38
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     37,
+     38,
+     "ソラさんは、どこにいますか。",
+     "Sora-san wa doko ni imasu ka · Where is Sora?"
+    ]
+   ]
+  },
+  "g20": {
+   "source": "A3",
+   "phrases": [
+    39,
+    40
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     39,
+     40,
+     "かばんは、どこにありますか。",
+     "kaban wa doko ni arimasu ka · Where is the bag?"
+    ]
+   ]
+  },
+  "g21": {
+   "source": "A3",
+   "phrases": [
+    41,
+    45
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     41,
+     41,
+     "And for no, ます turns into ません.",
+     "masu → masen"
+    ],
+    [
+     42,
+     43,
+     "います。 いません。",
+     "imasu, imasen"
+    ],
+    [
+     44,
+     45,
+     "あります。 ありません。",
+     "arimasu, arimasen"
+    ]
+   ]
+  },
+  "g22": {
+   "source": "A3",
+   "phrases": [
+    46,
+    46
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     46,
+     46,
+     "Don’t use じゃないです here. That one belongs to です.",
+     "janai desu · desu"
+    ]
+   ]
+  },
+  "g23": {
+   "source": "A3",
+   "phrases": [
+    47,
+    49
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     47,
+     48,
+     "ねこは、いますか。",
+     "neko wa imasu ka · Is there a cat?"
+    ],
+    [
+     49,
+     49,
+     "いいえ、いません。",
+     "iie, imasen · No, there is not."
+    ]
+   ]
+  },
+  "g24": {
+   "source": "A3",
+   "phrases": [
+    50,
+    51
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     50,
+     50,
+     "Keep that little change in your pocket."
+    ],
+    [
+     51,
+     51,
+     "ます to ません will help you a lot next time.",
+     "masu → masen"
+    ]
+   ]
+  },
+  "g25": {
+   "source": "A3",
+   "phrases": [
+    52,
+    52
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     52,
+     52,
+     "Three more words, and you will be a real detective."
+    ]
+   ]
+  },
+  "g26": {
+   "source": "A3",
+   "phrases": [
+    53,
+    58
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     53,
+     54,
+     "うえ。 On top.",
+     "ue"
+    ],
+    [
+     55,
+     56,
+     "した。 Underneath.",
+     "shita"
+    ],
+    [
+     57,
+     58,
+     "なか。 Inside.",
+     "naka"
+    ]
+   ]
+  },
+  "g27": {
+   "source": "A3",
+   "phrases": [
+    59,
+    60
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     59,
+     59,
+     "Join them with your old friend の.",
+     "no"
+    ],
+    [
+     60,
+     60,
+     "The thing comes first, and the spot comes last."
+    ]
+   ]
+  },
+  "g28": {
+   "source": "A3",
+   "phrases": [
+    61,
+    63
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     61,
+     61,
+     "テーブルの上。",
+     "tēburu no ue · on the table"
+    ],
+    [
+     62,
+     62,
+     "テーブルの下。",
+     "tēburu no shita · under the table"
+    ],
+    [
+     63,
+     63,
+     "かばんの中。",
+     "kaban no naka · inside the bag"
+    ]
+   ]
+  },
+  "g29": {
+   "source": "A3",
+   "phrases": [
+    64,
+    65
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     64,
+     64,
+     "Remember, the main thing is always last."
+    ],
+    [
+     65,
+     65,
+     "テーブルの下 is not a kind of table. It is the space under it. A perfect place for a cat.",
+     "tēburu no shita"
+    ]
+   ]
+  },
+  "p01": {
+   "source": "A4",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Before we practise, a famous tongue twister."
+    ],
+    [
+     1,
+     1,
+     "Two of tonight’s words are hiding inside."
+    ]
+   ]
+  },
+  "p02": {
+   "source": "A4",
+   "phrases": [
+    2,
+    4
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     2,
+     4,
+     "にわには、二羽、にわとりがいます。",
+     "niwa ni wa niwa niwatori ga imasu"
+    ]
+   ]
+  },
+  "p03": {
+   "source": "A4",
+   "phrases": [
+    5,
+    7
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     5,
+     5,
+     "It means, there are two chickens in the garden."
+    ],
+    [
+     6,
+     6,
+     "Almost everything sounds like niwa."
+    ],
+    [
+     7,
+     7,
+     "Listen for います at the end, because chickens are very much alive.",
+     "imasu"
+    ]
+   ]
+  },
+  "p04": {
+   "source": "A4",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     8,
+     "Now fast."
+    ],
+    [
+     9,
+     9,
+     "にわには二羽にわとりがいます！",
+     "niwa ni wa niwa niwatori ga imasu"
+    ]
+   ]
+  },
+  "p05": {
+   "source": "A4",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     10,
+     10,
+     "Your turn, if you dare."
+    ]
+   ]
+  },
+  "p06a": {
+   "source": "A4",
+   "phrases": [
+    11,
+    11
+   ],
+   "silence_after": 0.4,
+   "captions": [
+    [
+     11,
+     11,
+     "Wonderful."
+    ]
+   ]
+  },
+  "p06b": {
+   "source": "A4",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     13,
+     13,
+     "Now repeat after me."
+    ]
+   ]
+  },
+  "p07": {
+   "source": "A4",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     14,
+     14,
+     "ソラさんは、どこですか。",
+     "Sora-san wa doko desu ka · Where is Sora?"
+    ]
+   ]
+  },
+  "p08": {
+   "source": "A4",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     15,
+     15,
+     "ここにいます。",
+     "koko ni imasu · Right here."
+    ]
+   ]
+  },
+  "p09": {
+   "source": "A4",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     16,
+     16,
+     "たいやきは、どこにありますか。",
+     "taiyaki wa doko ni arimasu ka · Where is the taiyaki?"
+    ]
+   ]
+  },
+  "p10": {
+   "source": "A4",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     17,
+     17,
+     "あそこにあります。",
+     "asoko ni arimasu · It is over there."
+    ]
+   ]
+  },
+  "p11": {
+   "source": "A4",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     18,
+     18,
+     "ねこは、テーブルの下にいます。",
+     "neko wa tēburu no shita ni imasu · The cat is under the table."
+    ]
+   ]
+  },
+  "p12": {
+   "source": "A4",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     19,
+     20,
+     "いいえ、ありません。",
+     "iie, arimasen · No, it is not here."
+    ]
+   ]
+  },
+  "p13": {
+   "source": "A4",
+   "phrases": [
+    21,
+    24
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     22,
+     "Now your own room. Find something close to you."
+    ],
+    [
+     23,
+     24,
+     "Say its name, then は, then ここにあります。",
+     "wa · koko ni arimasu"
+    ]
+   ]
+  },
+  "p14": {
+   "source": "A4",
+   "phrases": [
+    25,
+    28
+   ],
+   "silence_after": 8,
+   "captions": [
+    [
+     25,
+     28,
+     "You can use 本, ペン, かばん, or とけい.",
+     "hon, pen, kaban, tokei"
+    ]
+   ]
+  },
+  "p15": {
+   "source": "A4",
+   "phrases": [
+    29,
+    30
+   ],
+   "silence_after": 8,
+   "captions": [
+    [
+     29,
+     29,
+     "Now look far away."
+    ],
+    [
+     30,
+     30,
+     "Choose one thing, and say it is over there, with あそこ.",
+     "asoko"
+    ]
+   ]
+  },
+  "p16": {
+   "source": "A4_p16",
+   "phrases": [
+    31,
+    33
+   ],
+   "silence_after": 6,
+   "captions": [
+    [
+     31,
+     32,
+     "Last one. Is there a cat in your room?"
+    ],
+    [
+     33,
+     33,
+     "Answer with います, or いません.",
+     "imasu, imasen"
+    ]
+   ]
+  },
+  "p17": {
+   "source": "A4",
+   "phrases": [
+    34,
+    34
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     34,
+     34,
+     "If you said います, please check that it is not your hat.",
+     "imasu"
+    ]
+   ]
+  },
+  "c01": {
+   "source": "A5_c01",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Challenge time, scholar!"
+    ]
+   ]
+  },
+  "c02": {
+   "source": "A5",
+   "phrases": [
+    1,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     1,
+     1,
+     "The market is closing."
+    ],
+    [
+     2,
+     2,
+     "Yuki cannot find her bag, or her umbrella."
+    ],
+    [
+     3,
+     3,
+     "And of course, Sora has wandered off again."
+    ]
+   ]
+  },
+  "c03": {
+   "source": "A5",
+   "phrases": [
+    4,
+    7
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     4,
+     4,
+     "Find out three things."
+    ],
+    [
+     5,
+     7,
+     "Where is the bag? Where is Sora? And where is the umbrella?"
+    ]
+   ]
+  },
+  "c10": {
+   "source": "A5",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     9,
+     "ソラさん、ユキさんのかさは、どこにありますか。",
+     "Sora-san, Yuki-san no kasa wa doko ni arimasu ka · Sora, where is Yuki’s umbrella?"
+    ]
+   ]
+  },
+  "h01": {
+   "source": "A5",
+   "phrases": [
+    10,
+    16
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     10,
+     10,
+     "Your hint."
+    ],
+    [
+     11,
+     11,
+     "Listen for the word just before に.",
+     "ni"
+    ],
+    [
+     12,
+     13,
+     "うえ is on top, した is underneath,",
+     "ue, shita"
+    ],
+    [
+     14,
+     15,
+     "なか is inside, and みせ is a stall.",
+     "naka, mise"
+    ],
+    [
+     16,
+     16,
+     "Once more."
+    ]
+   ]
+  },
+  "r01": {
+   "source": "A5_r01",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     17,
+     17,
+     "The answer!"
+    ]
+   ]
+  },
+  "r02": {
+   "source": "A5",
+   "phrases": [
+    18,
+    20
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     18,
+     18,
+     "Yuki’s bag was at the bookstall."
+    ],
+    [
+     19,
+     19,
+     "Sora was inside the bag."
+    ],
+    [
+     20,
+     20,
+     "And the umbrella was on top of Hana’s table the whole time."
+    ]
+   ]
+  },
+  "r03": {
+   "source": "A5",
+   "phrases": [
+    21,
+    24
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     21,
+     21,
+     "Did you hear the verbs?"
+    ],
+    [
+     22,
+     22,
+     "The umbrella got あります.",
+     "arimasu"
+    ],
+    [
+     23,
+     23,
+     "Sora got います.",
+     "imasu"
+    ],
+    [
+     24,
+     24,
+     "Even inside a bag, a cat is still alive."
+    ]
+   ]
+  },
+  "r04": {
+   "source": "A5",
+   "phrases": [
+    25,
+    32
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     25,
+     25,
+     "Tonight you got four places,"
+    ],
+    [
+     26,
+     29,
+     "ここ、そこ、あそこ, and どこ.",
+     "koko, soko, asoko, doko"
+    ],
+    [
+     30,
+     31,
+     "います for the living, あります for things.",
+     "imasu, arimasu"
+    ],
+    [
+     32,
+     32,
+     "And ます becomes ません for no.",
+     "masu → masen"
+    ]
+   ]
+  },
+  "r05": {
+   "source": "A5",
+   "phrases": [
+    33,
+    34
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     33,
+     33,
+     "Hana has a present for us."
+    ],
+    [
+     34,
+     34,
+     "どうぞ means, here you are.",
+     "dōzo"
+    ]
+   ]
+  },
+  "r06": {
+   "source": "A5",
+   "phrases": [
+    35,
+    37
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     35,
+     36,
+     "Next time, we eat. And for that, you will need your very first action words."
+    ],
+    [
+     37,
+     37,
+     "Wonderful work, scholar."
+    ]
+   ]
+  },
+  "y01": {
+   "source": "Yy01",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     1,
+     "アストラさん、ソラさんは、どこですか。",
+     "Asutora-san, Sora-san wa doko desu ka · Astra, where is Sora?"
+    ]
+   ]
+  },
+  "y02": {
+   "source": "Yy02",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     2,
+     "たいやきも、ありません！",
+     "taiyaki mo arimasen · The taiyaki is gone too!"
+    ]
+   ]
+  },
+  "y03": {
+   "source": "Yy03",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     3,
+     3,
+     "どこにいますか。",
+     "doko ni imasu ka · Where is it?"
+    ]
+   ]
+  },
+  "y04": {
+   "source": "Yy04",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     4,
+     5,
+     "ソラさん！たいやきは、どこですか。",
+     "Sora-san! taiyaki wa doko desu ka · Sora! Where is the taiyaki?"
+    ]
+   ]
+  },
+  "y05": {
+   "source": "Yy05",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     7,
+     "はなさん、わたしのかばんは、ここにありますか。",
+     "Hana-san, watashi no kaban wa koko ni arimasu ka · Hana, is my bag here?"
+    ]
+   ]
+  },
+  "y06": {
+   "source": "Yy06",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     8,
+     "テーブルの下にありますか。",
+     "tēburu no shita ni arimasu ka · Is it under the table?"
+    ]
+   ]
+  },
+  "y07": {
+   "source": "Yy07",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     9,
+     "あ！わたしのかばんです！",
+     "a! watashi no kaban desu · Ah! That is my bag!"
+    ]
+   ]
+  },
+  "y08": {
+   "source": "Yy08",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     10,
+     10,
+     "かさは、どこですか。",
+     "kasa wa doko desu ka · Where is my umbrella?"
+    ]
+   ]
+  },
+  "y09": {
+   "source": "Yy09",
+   "phrases": [
+    11,
+    12
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     11,
+     12,
+     "えっ？ソラさん！？どこにいますか。",
+     "e? Sora-san!? doko ni imasu ka · Huh? Sora? Where are you?"
+    ]
+   ]
+  },
+  "s01": {
+   "source": "Ss01",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     2,
+     "にゃあ… わたしは、ここにいます。",
+     "nyaa… watashi wa koko ni imasu · Meow… I am here."
+    ]
+   ]
+  },
+  "s02": {
+   "source": "Ss02",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     3,
+     3,
+     "たいやきは… おなかの中にあります。",
+     "taiyaki wa… onaka no naka ni arimasu · The taiyaki is… in my tummy."
+    ]
+   ]
+  },
+  "s03": {
+   "source": "Ss03",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     4,
+     5,
+     "かさは… ありません。",
+     "kasa wa… arimasen · The umbrella… is not here."
+    ]
+   ]
+  },
+  "s04": {
+   "source": "Ss04",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     7,
+     "かばんの中にいます… にゃあ。",
+     "kaban no naka ni imasu… nyaa · I am in the bag… meow."
+    ]
+   ]
+  },
+  "s05": {
+   "source": "Ss05",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     8,
+     8,
+     "はなさんの、テーブルの上にあります。",
+     "Hana-san no tēburu no ue ni arimasu · It is on top of Hana’s table."
+    ]
+   ]
+  },
+  "s06": {
+   "source": "Ss06",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     9,
+     "わあ！たいやき！",
+     "waa! taiyaki! · Wow! Taiyaki!"
+    ]
+   ]
+  },
+  "n01": {
+   "source": "H",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     1,
+     "いらっしゃいませ。こんばんは。",
+     "irasshaimase. konbanwa · Welcome. Good evening."
+    ]
+   ]
+  },
+  "n02": {
+   "source": "H",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     3,
+     "はい、います。",
+     "hai, imasu · Yes, there is."
+    ]
+   ]
+  },
+  "n03": {
+   "source": "H",
+   "phrases": [
+    4,
+    4
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     4,
+     4,
+     "テーブルの下にいます。",
+     "tēburu no shita ni imasu · Under the table."
+    ]
+   ]
+  },
+  "n04": {
+   "source": "H",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     6,
+     "いいえ、ありません。",
+     "iie, arimasen · No, it is not here."
+    ]
+   ]
+  },
+  "n05": {
+   "source": "H",
+   "phrases": [
+    7,
+    9
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     7,
+     8,
+     "いいえ。かばんは、あそこです。",
+     "iie. kaban wa asoko desu · No. The bag is over there."
+    ],
+    [
+     9,
+     9,
+     "本のみせにあります。",
+     "hon no mise ni arimasu · It is at the bookstall."
+    ]
+   ]
+  },
+  "n06": {
+   "source": "H",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     10,
+     10,
+     "はい、どうぞ。",
+     "hai, dōzo · Here you are."
+    ]
+   ]
+  },
+  "hat": {
+   "source": "E1",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     2,
+     "いいえ… わたしは、ぼうしです。",
+     "iie… watashi wa boushi desu · No… I am a hat."
+    ]
+   ]
+  },
+  "bye1": {
+   "source": "E2",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     3,
+     3,
+     "またね。",
+     "mata ne · see you"
+    ]
+   ]
+  },
+  "bye2": {
+   "source": "E2_bye2",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     4,
+     5,
+     "またね… にゃあ。",
+     "mata ne… nyaa · see you… meow"
+    ]
+   ]
+  }
+ },
+ "main": [
+  "a01",
+  "a02",
+  "a03",
+  "a04",
+  "a05",
+  "a06",
+  "a07",
+  "a08",
+  "a09",
+  "a10",
+  "y01",
+  "a11",
+  "y02",
+  "n01",
+  "a12",
+  "n02",
+  "y03",
+  "n03",
+  "s01",
+  "y04",
+  "s02",
+  "a13",
+  "a14",
+  "b01",
+  "b02",
+  "b03",
+  "b04",
+  "b05",
+  "b06",
+  "b07",
+  "b08",
+  "b09",
+  "b10",
+  "b11",
+  "b12",
+  "b13",
+  "b14",
+  "b15",
+  "b16",
+  "b17",
+  "b18",
+  "b19",
+  "b20",
+  "b21",
+  "g01",
+  "g02",
+  "g03",
+  "g04",
+  "g05",
+  "g06",
+  "g07",
+  "g08",
+  "g09",
+  "g10",
+  "g11",
+  "g12",
+  "g13",
+  "hat",
+  "g14",
+  "g15",
+  "g16",
+  "g17",
+  "g18",
+  "g19",
+  "g20",
+  "g21",
+  "g22",
+  "g23",
+  "g24",
+  "g25",
+  "g26",
+  "g27",
+  "g28",
+  "g29",
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05",
+  "p06a",
+  "p06b",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15",
+  "p16",
+  "p17",
+  "c01",
+  "c02",
+  "c03",
+  "y05",
+  "n04",
+  "y06",
+  "n05",
+  "y07",
+  "y08",
+  "s03",
+  "y09",
+  "s04",
+  "c10",
+  "s05",
+  "r01",
+  "r02",
+  "r03",
+  "r04",
+  "r05",
+  "n06",
+  "s06",
+  "r06",
+  "bye1",
+  "bye2"
+ ],
+ "hint": [
+  "h01",
+  "y05",
+  "n04",
+  "y06",
+  "n05",
+  "y07",
+  "y08",
+  "s03",
+  "y09",
+  "s04",
+  "c10",
+  "s05"
+ ],
+ "challenge": [
+  "y05",
+  "s05"
+ ],
+ "pause_after": "s05",
+ "answer_at": "r01"
+}

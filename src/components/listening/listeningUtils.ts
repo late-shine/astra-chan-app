@@ -135,6 +135,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "Unit 1 is complete. You can introduce yourself, ask, answer, point and say whose. Replay anytime.",
     challengePrompt: "What is Sora’s book about? Is it Astra’s? And why did Sora come here?",
   },
+  {
+    id: "lesson-06",
+    jsonPath: "/lessons/lesson-06.json",
+    title: "Lesson 6: Lost at the night market",
+    jpSubtitle: "どこですか",
+    description: "Leave the observatory for a winter night market. Ask where things are and track down a missing cat.",
+    durationSec: 734.88,
+    durationLabel: "12 min",
+    saveKey: "astra_listening_lesson06",
+    completedKey: "astra_listening_done_lesson06",
+    completeMessage:
+      "You can ask where something is with どこ, and answer with います and あります. Replay anytime and find Sora first.",
+    challengePrompt: "Where is the bag? Where is Sora? And where is the umbrella?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -151,6 +165,12 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     title: "Unit 1: First words",
     summary: "Introduce yourself, ask and answer, and point at things.",
     lessonIds: ["lesson-01", "lesson-02", "lesson-03", "lesson-04", "lesson-05"],
+  },
+  {
+    id: "unit-2",
+    title: "Unit 2: Out and about",
+    summary: "Find things, eat, travel and make things together.",
+    lessonIds: ["lesson-06"],
   },
 ];
 
