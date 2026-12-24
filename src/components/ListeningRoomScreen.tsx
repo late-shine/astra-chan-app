@@ -803,12 +803,6 @@ export default function ListeningRoomScreen({
                       <p className="lr-unit__summary">{unit.summary}</p>
                     </div>
                     <p className="lr-unit__count">{heard} of {lessons.length} heard</p>
-                    {/* One star per lesson; it lights once that lesson has been heard */}
-                    <div className="lr-unit__stars" role="img" aria-label={`${heard} of ${lessons.length} lessons heard`}>
-                      {lessons.map((item) => (
-                        <span key={item.id} className={readCompleted(item.completedKey) ? "is-lit" : ""} aria-hidden="true">★</span>
-                      ))}
-                    </div>
                   </header>
 
                   <ol className="lr-unit__list">
@@ -819,7 +813,7 @@ export default function ListeningRoomScreen({
                       const [number, name] = item.title.split(": ");
                       return (
                         <li key={item.id}>
-                          {/* Wide screens: this lesson's star in the constellation above its card */}
+                          {/* This lesson's star in the unit's constellation; it lights once heard */}
                           <span className={`lr-unit__star${done ? " is-lit" : ""}`} aria-hidden="true">★</span>
                           <motion.button
                             type="button"
