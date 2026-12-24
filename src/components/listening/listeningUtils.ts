@@ -107,6 +107,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "Case closed. You can say whose something is with の and add “too” with も. Replay anytime and solve it before Astra does.",
     challengePrompt: "Whose book is it? What kind of book? And whose hat is it?",
   },
+  {
+    id: "lesson-04",
+    jsonPath: "/lessons/lesson-04.json",
+    title: "Lesson 4: What is that?",
+    jpSubtitle: "これ・それ・あれ",
+    description: "Point at things near and far, ask what they are, and find out what is shining over the observatory.",
+    durationSec: 535.18,
+    durationLabel: "9 min",
+    saveKey: "astra_listening_lesson04",
+    completedKey: "astra_listening_done_lesson04",
+    completeMessage:
+      "You can point with これ, それ and あれ, and ask what something is with なん. Replay anytime and work out who is holding what.",
+    challengePrompt: "What is Yuki holding, and whose is it? What is Astra holding? And what is shining far away?",
+  },
 ];
 
 export const PLAYBACK_RATES = [0.75, 0.9, 1] as const;

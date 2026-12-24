@@ -1,0 +1,1548 @@
+{
+ "id": "lesson-04",
+ "title": "Lesson 4: What is that? · elevenlabs.io",
+ "sources": {
+  "A": {
+   "file": "ElevenLabs_2026-12-24T01_45_12_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -2.0
+  },
+  "G": {
+   "file": "ElevenLabs_2026-12-24T01_48_12_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -1.9
+  },
+  "P": {
+   "file": "ElevenLabs_2026-12-24T01_51_41_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3",
+   "gain_db": -2.6
+  },
+  "C": {
+   "file": "ElevenLabs_2026-12-24T01_55_05_Amuro_-__Cute___Mature_pvc_s45_sim85_v4.mp3"
+  },
+  "Y": {
+   "file": "ElevenLabs_2026-12-24T01_57_51_Yuki_pvc_s45_sim85_v4.mp3",
+   "gain_db": 4.1
+  }
+ },
+ "clips": {
+  "hello": {
+   "source": "A",
+   "phrases": [
+    0,
+    4
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "こんにちは, scholar. Welcome back to the observatory."
+    ],
+    [
+     2,
+     3,
+     "This is lesson four. Today you get a superpower."
+    ],
+    [
+     4,
+     4,
+     "You can ask what something is, even when you have never heard its name."
+    ]
+   ]
+  },
+  "rq1": {
+   "source": "A",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     5,
+     6,
+     "But first, wake up your memory. How do you say, “my book”?"
+    ]
+   ]
+  },
+  "ra1": {
+   "source": "A",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     7,
+     7,
+     "わたしの本。",
+     "watashi no hon · my book"
+    ]
+   ]
+  },
+  "rq2": {
+   "source": "A",
+   "phrases": [
+    8,
+    10
+   ],
+   "silence_after": 6,
+   "captions": [
+    [
+     8,
+     10,
+     "Good. Next one. “Yuki is a student too.”"
+    ]
+   ]
+  },
+  "ra2": {
+   "source": "A",
+   "phrases": [
+    11,
+    11
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     11,
+     11,
+     "ユキさんも、学生です。",
+     "Yuki-san mo gakusei desu · Yuki is a student too."
+    ]
+   ]
+  },
+  "rq3": {
+   "source": "A",
+   "phrases": [
+    12,
+    13
+   ],
+   "silence_after": 5,
+   "captions": [
+    [
+     12,
+     13,
+     "And the last one. “Whose hat is it?”"
+    ]
+   ]
+  },
+  "ra3": {
+   "source": "A",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     14,
+     14,
+     "だれのぼうしですか。",
+     "dare no boushi desu ka · Whose hat is it?"
+    ]
+   ]
+  },
+  "shh": {
+   "source": "A",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     15,
+     15,
+     "We all remember the answer. We will not talk about it."
+    ]
+   ]
+  },
+  "set": {
+   "source": "A",
+   "phrases": [
+    16,
+    18
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     16,
+     17,
+     "After the great hat mystery, I promised to tidy the observatory. Yuki came to help."
+    ],
+    [
+     18,
+     18,
+     "Just listen to us. It’s fine to miss a few words."
+    ]
+   ]
+  },
+  "y1": {
+   "source": "Y",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     0,
+     "これは、なんですか。",
+     "kore wa nan desu ka · What is this?"
+    ]
+   ]
+  },
+  "a1": {
+   "source": "A",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 1.4,
+   "captions": [
+    [
+     19,
+     20,
+     "それは、ペンです。",
+     "sore wa pen desu · That is a pen."
+    ]
+   ]
+  },
+  "y2": {
+   "source": "Y",
+   "phrases": [
+    1,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     1,
+     1,
+     "それは、なんですか。",
+     "sore wa nan desu ka · What is that?"
+    ]
+   ]
+  },
+  "a2": {
+   "source": "A",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 1.4,
+   "captions": [
+    [
+     21,
+     22,
+     "これは、とけいです。",
+     "kore wa tokei desu · This is a watch."
+    ]
+   ]
+  },
+  "y3": {
+   "source": "Y",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     2,
+     "あれは、なんですか。",
+     "are wa nan desu ka · What is that over there?"
+    ]
+   ]
+  },
+  "a3": {
+   "source": "A",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     23,
+     23,
+     "あれは… わたしのぼうしです。",
+     "are wa… watashi no boushi desu · That is… my hat."
+    ]
+   ]
+  },
+  "scope": {
+   "source": "A",
+   "phrases": [
+    24,
+    25
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     24,
+     25,
+     "It is on top of the telescope. Please don’t ask how."
+    ]
+   ]
+  },
+  "words": {
+   "source": "A",
+   "phrases": [
+    26,
+    37
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     26,
+     26,
+     "Let’s meet the new words."
+    ],
+    [
+     27,
+     27,
+     "First, four things you might find on a messy desk."
+    ],
+    [
+     28,
+     29,
+     "ペン",
+     "pen · a pen"
+    ],
+    [
+     30,
+     30,
+     "You get that one for free."
+    ],
+    [
+     31,
+     32,
+     "とけい",
+     "tokei · a clock or a watch"
+    ],
+    [
+     33,
+     33,
+     "One word does both jobs."
+    ],
+    [
+     34,
+     35,
+     "かさ",
+     "kasa · an umbrella"
+    ],
+    [
+     36,
+     37,
+     "かばん",
+     "kaban · a bag"
+    ]
+   ]
+  },
+  "point": {
+   "source": "A",
+   "phrases": [
+    38,
+    45
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     38,
+     39,
+     "And now, the stars of today. Three words for pointing at things."
+    ],
+    [
+     40,
+     41,
+     "これ",
+     "kore · this one, near me"
+    ],
+    [
+     42,
+     43,
+     "それ",
+     "sore · that one, near you"
+    ],
+    [
+     44,
+     45,
+     "あれ",
+     "are · that one over there, far from us both"
+    ]
+   ]
+  },
+  "nanw": {
+   "source": "A",
+   "phrases": [
+    46,
+    48
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     46,
+     46,
+     "And one question word."
+    ],
+    [
+     47,
+     48,
+     "なん",
+     "nan · what"
+    ]
+   ]
+  },
+  "slow": {
+   "source": "G",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     0,
+     "Let’s slow down."
+    ],
+    [
+     1,
+     2,
+     "Picture the two of us at a very big table. You sit on one side. I sit on the other."
+    ]
+   ]
+  },
+  "table": {
+   "source": "G",
+   "phrases": [
+    3,
+    9
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     3,
+     4,
+     "I am holding a pen. For me, it is これ.",
+     "kore"
+    ],
+    [
+     5,
+     6,
+     "You are holding a book. For me, that is それ.",
+     "sore"
+    ],
+    [
+     7,
+     8,
+     "Far away by the window, there is an umbrella. Neither of us can reach it."
+    ],
+    [
+     9,
+     9,
+     "That is あれ.",
+     "are"
+    ]
+   ]
+  },
+  "map": {
+   "source": "G",
+   "phrases": [
+    10,
+    14
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     10,
+     10,
+     "A tiny map to keep."
+    ],
+    [
+     11,
+     11,
+     "これ, by me.",
+     "kore"
+    ],
+    [
+     12,
+     13,
+     "それ, by you.",
+     "sore"
+    ],
+    [
+     14,
+     14,
+     "あれ, away over there.",
+     "are"
+    ]
+   ]
+  },
+  "g1q": {
+   "source": "G",
+   "phrases": [
+    15,
+    16
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     15,
+     16,
+     "Quick game. I am wearing a watch. What do I call it?"
+    ]
+   ]
+  },
+  "g1a": {
+   "source": "G",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     17,
+     17,
+     "これ！",
+     "kore"
+    ]
+   ]
+  },
+  "g2q": {
+   "source": "G",
+   "phrases": [
+    18,
+    19
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     18,
+     19,
+     "You are wearing a hat. What do I call your hat?"
+    ]
+   ]
+  },
+  "g2a": {
+   "source": "G",
+   "phrases": [
+    20,
+    20
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     20,
+     20,
+     "それ！",
+     "sore"
+    ]
+   ]
+  },
+  "g3q": {
+   "source": "G",
+   "phrases": [
+    21,
+    21
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     21,
+     21,
+     "And a star, very, very far away?"
+    ]
+   ]
+  },
+  "g3a": {
+   "source": "G",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     22,
+     22,
+     "あれ！",
+     "are"
+    ]
+   ]
+  },
+  "twist": {
+   "source": "G",
+   "phrases": [
+    23,
+    31
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     23,
+     23,
+     "Here is the twist that catches everyone."
+    ],
+    [
+     24,
+     24,
+     "These words change when the speaker changes."
+    ],
+    [
+     25,
+     25,
+     "I hold a pen and ask,"
+    ],
+    [
+     26,
+     26,
+     "これは、なんですか。",
+     "kore wa nan desu ka · What is this?"
+    ],
+    [
+     27,
+     27,
+     "You look at the pen in my hand. So you answer,"
+    ],
+    [
+     28,
+     29,
+     "それは、ペンです。",
+     "sore wa pen desu · That is a pen."
+    ],
+    [
+     30,
+     30,
+     "Same pen, different word."
+    ],
+    [
+     31,
+     31,
+     "My これ is your それ.",
+     "kore · sore"
+    ]
+   ]
+  },
+  "inside": {
+   "source": "G",
+   "phrases": [
+    32,
+    37
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     32,
+     32,
+     "Now look inside the question."
+    ],
+    [
+     33,
+     33,
+     "なん sits exactly where the answer will go.",
+     "nan"
+    ],
+    [
+     34,
+     34,
+     "これは、なんですか。",
+     "kore wa nan desu ka · What is this?"
+    ],
+    [
+     35,
+     36,
+     "それは、かさです。",
+     "sore wa kasa desu · That is an umbrella."
+    ],
+    [
+     37,
+     37,
+     "The name of the thing goes right where なん was. No words jump around."
+    ]
+   ]
+  },
+  "alone": {
+   "source": "G",
+   "phrases": [
+    38,
+    41
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     38,
+     38,
+     "One small warning."
+    ],
+    [
+     39,
+     39,
+     "これ stands on its own.",
+     "kore"
+    ],
+    [
+     40,
+     40,
+     "Please don’t glue it straight onto a word like 本.",
+     "hon"
+    ],
+    [
+     41,
+     41,
+     "We will learn how to say “this book” another day."
+    ]
+   ]
+  },
+  "whose": {
+   "source": "G",
+   "phrases": [
+    42,
+    46
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     42,
+     42,
+     "Now mix it with last lesson."
+    ],
+    [
+     43,
+     43,
+     "Remember だれの?",
+     "dare no"
+    ],
+    [
+     44,
+     45,
+     "これは、だれのかさですか。",
+     "kore wa dare no kasa desu ka"
+    ],
+    [
+     46,
+     46,
+     "Whose umbrella is this?"
+    ]
+   ]
+  },
+  "kind": {
+   "source": "G",
+   "phrases": [
+    47,
+    52
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     47,
+     47,
+     "And なん can hold hands with の too."
+    ],
+    [
+     48,
+     49,
+     "それは、なんの本ですか。",
+     "sore wa nan no hon desu ka"
+    ],
+    [
+     50,
+     50,
+     "What kind of book is that?"
+    ],
+    [
+     51,
+     51,
+     "ねこの本です。",
+     "neko no hon desu"
+    ],
+    [
+     52,
+     52,
+     "A book about cats. Naturally."
+    ]
+   ]
+  },
+  "bonus": {
+   "source": "G",
+   "phrases": [
+    53,
+    57
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     53,
+     53,
+     "A bonus for clever scholars."
+    ],
+    [
+     54,
+     54,
+     "People in Japan really do say,"
+    ],
+    [
+     55,
+     56,
+     "これはこれ、それはそれ。",
+     "kore wa kore, sore wa sore"
+    ],
+    [
+     57,
+     57,
+     "It means those are two separate matters."
+    ]
+   ]
+  },
+  "cake": {
+   "source": "G",
+   "phrases": [
+    58,
+    60
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     58,
+     59,
+     "Homework is important. Cake is also important."
+    ],
+    [
+     60,
+     60,
+     "これはこれ、それはそれ。",
+     "kore wa kore, sore wa sore"
+    ]
+   ]
+  },
+  "rep": {
+   "source": "P",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Your voice now. Repeat after me."
+    ]
+   ]
+  },
+  "r0": {
+   "source": "P",
+   "phrases": [
+    1,
+    2
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     1,
+     2,
+     "これは、なんですか。",
+     "kore wa nan desu ka · What is this?"
+    ]
+   ]
+  },
+  "r1": {
+   "source": "P",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 2.3,
+   "captions": [
+    [
+     3,
+     4,
+     "それは、ペンです。",
+     "sore wa pen desu · That is a pen."
+    ]
+   ]
+  },
+  "r2": {
+   "source": "P",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 2.5,
+   "captions": [
+    [
+     5,
+     6,
+     "あれは、とけいですか。",
+     "are wa tokei desu ka · Is that a clock over there?"
+    ]
+   ]
+  },
+  "r3": {
+   "source": "P",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 2.8,
+   "captions": [
+    [
+     7,
+     8,
+     "いいえ、とけいじゃないです。",
+     "iie, tokei janai desu · No, it is not a clock."
+    ]
+   ]
+  },
+  "r4": {
+   "source": "P",
+   "phrases": [
+    9,
+    10
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     9,
+     10,
+     "これは、だれのかばんですか。",
+     "kore wa dare no kaban desu ka · Whose bag is this?"
+    ]
+   ]
+  },
+  "r5": {
+   "source": "P",
+   "phrases": [
+    11,
+    12
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     11,
+     12,
+     "それは、わたしのともだちのかさです。",
+     "sore wa watashi no tomodachi no kasa desu · That is my friend’s umbrella."
+    ]
+   ]
+  },
+  "own": {
+   "source": "P",
+   "phrases": [
+    13,
+    19
+   ],
+   "silence_after": 8,
+   "captions": [
+    [
+     13,
+     13,
+     "Now make your own."
+    ],
+    [
+     14,
+     14,
+     "Pick up something near you."
+    ],
+    [
+     15,
+     16,
+     "Say これは, then its name, then です.",
+     "kore wa … desu"
+    ],
+    [
+     17,
+     19,
+     "You can use 本, ペン, かばん, or ぼうし.",
+     "hon, pen, kaban, boushi"
+    ]
+   ]
+  },
+  "far": {
+   "source": "P",
+   "phrases": [
+    20,
+    21
+   ],
+   "silence_after": 6,
+   "captions": [
+    [
+     20,
+     21,
+     "Lovely. Now point at something far away, and ask me what it is."
+    ]
+   ]
+  },
+  "farq": {
+   "source": "P",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     22,
+     22,
+     "あれは、なんですか。",
+     "are wa nan desu ka · What is that over there?"
+    ]
+   ]
+  },
+  "cant": {
+   "source": "P",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     23,
+     23,
+     "I can’t see it from here. I’m sure it’s wonderful."
+    ]
+   ]
+  },
+  "next": {
+   "source": "P",
+   "phrases": [
+    24,
+    25
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     24,
+     24,
+     "Next game. I will ask about something in your hand. So I say それ, and you answer with これ."
+    ],
+    [
+     25,
+     25,
+     "Tell me the truth."
+    ]
+   ]
+  },
+  "t1": {
+   "source": "P",
+   "phrases": [
+    26,
+    26
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     26,
+     26,
+     "それは、本ですか。",
+     "sore wa hon desu ka · Is that a book?"
+    ]
+   ]
+  },
+  "t2": {
+   "source": "P",
+   "phrases": [
+    27,
+    27
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     27,
+     27,
+     "それは、ペンですか。",
+     "sore wa pen desu ka · Is that a pen?"
+    ]
+   ]
+  },
+  "t3": {
+   "source": "P",
+   "phrases": [
+    28,
+    28
+   ],
+   "silence_after": 6,
+   "captions": [
+    [
+     28,
+     28,
+     "それは、ねこですか。",
+     "sore wa neko desu ka · Is that a cat?"
+    ]
+   ]
+  },
+  "catdown": {
+   "source": "P",
+   "phrases": [
+    29,
+    29
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     29,
+     29,
+     "If you said はい, please put the cat down gently. It did not agree to this lesson."
+    ]
+   ]
+  },
+  "chal": {
+   "source": "C",
+   "phrases": [
+    0,
+    6
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     0,
+     "Challenge time, scholar!"
+    ],
+    [
+     1,
+     2,
+     "It is night. Yuki and I are still tidying, and strange things keep turning up."
+    ],
+    [
+     3,
+     3,
+     "Follow これ and それ, and you will know who is holding what.",
+     "kore · sore"
+    ],
+    [
+     4,
+     5,
+     "Find out three things. What is Yuki holding, and whose is it?"
+    ],
+    [
+     6,
+     6,
+     "What am I holding? And what is that bright thing far away?"
+    ]
+   ]
+  },
+  "q1": {
+   "source": "C",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     8,
+     "ユキさん、それは、なんですか。",
+     "Yuki-san, sore wa nan desu ka · Yuki, what is that?"
+    ]
+   ]
+  },
+  "s1": {
+   "source": "Y",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     3,
+     3,
+     "これは、かさです。",
+     "kore wa kasa desu · This is an umbrella."
+    ]
+   ]
+  },
+  "q2": {
+   "source": "C",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     9,
+     9,
+     "わたしのかさですか。",
+     "watashi no kasa desu ka · Is it my umbrella?"
+    ]
+   ]
+  },
+  "s2": {
+   "source": "Y",
+   "phrases": [
+    4,
+    6
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     4,
+     5,
+     "いいえ。アストラさんのかさじゃないです。",
+     "iie. Asutora-san no kasa janai desu · No. It is not your umbrella."
+    ],
+    [
+     6,
+     6,
+     "ソラさんのかさです。",
+     "Sora-san no kasa desu · It is Sora’s umbrella."
+    ]
+   ]
+  },
+  "q3": {
+   "source": "Y",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     8,
+     "アストラさん、それは、かばんですか。",
+     "Asutora-san, sore wa kaban desu ka · Astra, is that a bag?"
+    ]
+   ]
+  },
+  "s3": {
+   "source": "C",
+   "phrases": [
+    10,
+    11
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     10,
+     11,
+     "いいえ、かばんじゃないです。本です。",
+     "iie, kaban janai desu. hon desu · No, it is not a bag. It is a book."
+    ]
+   ]
+  },
+  "q4": {
+   "source": "Y",
+   "phrases": [
+    9,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     9,
+     9,
+     "なんの本ですか。",
+     "nan no hon desu ka · What kind of book is it?"
+    ]
+   ]
+  },
+  "s4": {
+   "source": "C",
+   "phrases": [
+    12,
+    12
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     12,
+     12,
+     "ねこの本です。",
+     "neko no hon desu · A book about cats."
+    ]
+   ]
+  },
+  "q5": {
+   "source": "C",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     13,
+     13,
+     "ユキさん！あれは星です！わたしの星です！",
+     "Yuki-san! are wa hoshi desu! watashi no hoshi desu · Yuki! That is a star! My star!"
+    ]
+   ]
+  },
+  "s5": {
+   "source": "Y",
+   "phrases": [
+    10,
+    11
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     10,
+     11,
+     "いいえ。あれは、星じゃないです。",
+     "iie. are wa hoshi janai desu · No. That is not a star."
+    ]
+   ]
+  },
+  "q6": {
+   "source": "C",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     14,
+     14,
+     "あれは、なんですか。",
+     "are wa nan desu ka · Then what is it?"
+    ]
+   ]
+  },
+  "s6": {
+   "source": "Y",
+   "phrases": [
+    12,
+    13
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     12,
+     13,
+     "あれは… ソラさんのとけいです！",
+     "are wa… Sora-san no tokei desu · That is… Sora’s watch!"
+    ]
+   ]
+  },
+  "ans": {
+   "source": "C",
+   "phrases": [
+    20,
+    25
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     20,
+     20,
+     "Mystery solved!"
+    ],
+    [
+     21,
+     21,
+     "Yuki is holding an umbrella. It is not mine. It’s Sora’s."
+    ],
+    [
+     22,
+     22,
+     "I am not holding a bag. I am holding a book about cats. You can guess whose."
+    ],
+    [
+     23,
+     24,
+     "And my beautiful new star is… Sora’s watch."
+    ],
+    [
+     25,
+     25,
+     "Which means Sora is here. On my roof. Asleep."
+    ]
+   ]
+  },
+  "why": {
+   "source": "C",
+   "phrases": [
+    26,
+    28
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     26,
+     26,
+     "Today you learned これ, それ, and あれ, for pointing.",
+     "kore · sore · are"
+    ],
+    [
+     27,
+     27,
+     "And なん, for asking what.",
+     "nan"
+    ],
+    [
+     28,
+     28,
+     "Next time, no new grammar. Just one big story, and everything you know."
+    ]
+   ]
+  },
+  "bye": {
+   "source": "C",
+   "phrases": [
+    29,
+    30
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     29,
+     29,
+     "Wonderful work, scholar."
+    ],
+    [
+     30,
+     30,
+     "またね。",
+     "mata ne · see you"
+    ]
+   ]
+  },
+  "hint": {
+   "source": "C",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 0.6,
+   "captions": [
+    [
+     15,
+     15,
+     "A stargazer’s hint."
+    ]
+   ]
+  },
+  "hint2": {
+   "source": "C",
+   "phrases": [
+    16,
+    19
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     16,
+     16,
+     "One thing can be それ for one person, and これ for the other.",
+     "sore · kore"
+    ],
+    [
+     17,
+     17,
+     "じゃないです closes a door, so listen for what comes after it."
+    ],
+    [
+     18,
+     18,
+     "And not everything that shines is a star."
+    ],
+    [
+     19,
+     19,
+     "Once more."
+    ]
+   ]
+  }
+ },
+ "main": [
+  "hello",
+  "rq1",
+  "ra1",
+  "rq2",
+  "ra2",
+  "rq3",
+  "ra3",
+  "shh",
+  "set",
+  "y1",
+  "a1",
+  "y2",
+  "a2",
+  "y3",
+  "a3",
+  "scope",
+  "words",
+  "point",
+  "nanw",
+  "slow",
+  "table",
+  "map",
+  "g1q",
+  "g1a",
+  "g2q",
+  "g2a",
+  "g3q",
+  "g3a",
+  "twist",
+  "inside",
+  "alone",
+  "whose",
+  "kind",
+  "bonus",
+  "cake",
+  "rep",
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "own",
+  "far",
+  "farq",
+  "cant",
+  "next",
+  "t1",
+  "t2",
+  "t3",
+  "catdown",
+  "chal",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4",
+  "q5",
+  "s5",
+  "q6",
+  "s6",
+  "ans",
+  "why",
+  "bye"
+ ],
+ "hint": [
+  "hint",
+  "hint2",
+  "q1",
+  "s1",
+  "q2",
+  "s2",
+  "q3",
+  "s3",
+  "q4",
+  "s4",
+  "q5",
+  "s5",
+  "q6",
+  "s6"
+ ],
+ "challenge": [
+  "q1",
+  "s6"
+ ],
+ "pause_after": "s6",
+ "answer_at": "ans"
+}

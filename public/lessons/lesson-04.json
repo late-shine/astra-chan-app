@@ -1,0 +1,764 @@
+{
+ "title": "Lesson 4: What is that? · elevenlabs.io",
+ "main": {
+  "file": "lesson-04.mp3",
+  "duration": 535.18,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんにちは, scholar. Welcome back to the observatory.",
+    "sub": ""
+   },
+   {
+    "start": 4.2,
+    "text": "This is lesson four. Today you get a superpower.",
+    "sub": ""
+   },
+   {
+    "start": 8.75,
+    "text": "You can ask what something is, even when you have never heard its name.",
+    "sub": ""
+   },
+   {
+    "start": 14.22,
+    "text": "But first, wake up your memory. How do you say, “my book”?",
+    "sub": ""
+   },
+   {
+    "start": 24.04,
+    "text": "わたしの本。",
+    "sub": "watashi no hon · my book"
+   },
+   {
+    "start": 26.66,
+    "text": "Good. Next one. “Yuki is a student too.”",
+    "sub": ""
+   },
+   {
+    "start": 36.82,
+    "text": "ユキさんも、学生です。",
+    "sub": "Yuki-san mo gakusei desu · Yuki is a student too."
+   },
+   {
+    "start": 40.4,
+    "text": "And the last one. “Whose hat is it?”",
+    "sub": ""
+   },
+   {
+    "start": 48.57,
+    "text": "だれのぼうしですか。",
+    "sub": "dare no boushi desu ka · Whose hat is it?"
+   },
+   {
+    "start": 51.52,
+    "text": "We all remember the answer. We will not talk about it.",
+    "sub": ""
+   },
+   {
+    "start": 57.56,
+    "text": "After the great hat mystery, I promised to tidy the observatory. Yuki came to help.",
+    "sub": ""
+   },
+   {
+    "start": 63.53,
+    "text": "Just listen to us. It’s fine to miss a few words.",
+    "sub": ""
+   },
+   {
+    "start": 67.91,
+    "text": "これは、なんですか。",
+    "sub": "kore wa nan desu ka · What is this?"
+   },
+   {
+    "start": 70.89,
+    "text": "それは、ペンです。",
+    "sub": "sore wa pen desu · That is a pen."
+   },
+   {
+    "start": 74.49,
+    "text": "それは、なんですか。",
+    "sub": "sore wa nan desu ka · What is that?"
+   },
+   {
+    "start": 77.29,
+    "text": "これは、とけいです。",
+    "sub": "kore wa tokei desu · This is a watch."
+   },
+   {
+    "start": 81.02,
+    "text": "あれは、なんですか。",
+    "sub": "are wa nan desu ka · What is that over there?"
+   },
+   {
+    "start": 83.79,
+    "text": "あれは… わたしのぼうしです。",
+    "sub": "are wa… watashi no boushi desu · That is… my hat."
+   },
+   {
+    "start": 87.42,
+    "text": "It is on top of the telescope. Please don’t ask how.",
+    "sub": ""
+   },
+   {
+    "start": 93.54,
+    "text": "Let’s meet the new words.",
+    "sub": ""
+   },
+   {
+    "start": 95.4,
+    "text": "First, four things you might find on a messy desk.",
+    "sub": ""
+   },
+   {
+    "start": 99.26,
+    "text": "ペン",
+    "sub": "pen · a pen"
+   },
+   {
+    "start": 101.28,
+    "text": "You get that one for free.",
+    "sub": ""
+   },
+   {
+    "start": 103.21,
+    "text": "とけい",
+    "sub": "tokei · a clock or a watch"
+   },
+   {
+    "start": 106.32,
+    "text": "One word does both jobs.",
+    "sub": ""
+   },
+   {
+    "start": 108.74,
+    "text": "かさ",
+    "sub": "kasa · an umbrella"
+   },
+   {
+    "start": 111.17,
+    "text": "かばん",
+    "sub": "kaban · a bag"
+   },
+   {
+    "start": 114.51,
+    "text": "And now, the stars of today. Three words for pointing at things.",
+    "sub": ""
+   },
+   {
+    "start": 119.7,
+    "text": "これ",
+    "sub": "kore · this one, near me"
+   },
+   {
+    "start": 122.79,
+    "text": "それ",
+    "sub": "sore · that one, near you"
+   },
+   {
+    "start": 125.96,
+    "text": "あれ",
+    "sub": "are · that one over there, far from us both"
+   },
+   {
+    "start": 131.18,
+    "text": "And one question word.",
+    "sub": ""
+   },
+   {
+    "start": 133.24,
+    "text": "なん",
+    "sub": "nan · what"
+   },
+   {
+    "start": 136.79,
+    "text": "Let’s slow down.",
+    "sub": ""
+   },
+   {
+    "start": 138.57,
+    "text": "Picture the two of us at a very big table. You sit on one side. I sit on the other.",
+    "sub": ""
+   },
+   {
+    "start": 145.76,
+    "text": "I am holding a pen. For me, it is これ.",
+    "sub": "kore"
+   },
+   {
+    "start": 149.93,
+    "text": "You are holding a book. For me, that is それ.",
+    "sub": "sore"
+   },
+   {
+    "start": 154.23,
+    "text": "Far away by the window, there is an umbrella. Neither of us can reach it.",
+    "sub": ""
+   },
+   {
+    "start": 159.69,
+    "text": "That is あれ.",
+    "sub": "are"
+   },
+   {
+    "start": 162.6,
+    "text": "A tiny map to keep.",
+    "sub": ""
+   },
+   {
+    "start": 164.74,
+    "text": "これ, by me.",
+    "sub": "kore"
+   },
+   {
+    "start": 166.55,
+    "text": "それ, by you.",
+    "sub": "sore"
+   },
+   {
+    "start": 168.6,
+    "text": "あれ, away over there.",
+    "sub": "are"
+   },
+   {
+    "start": 173.37,
+    "text": "Quick game. I am wearing a watch. What do I call it?",
+    "sub": ""
+   },
+   {
+    "start": 181.4,
+    "text": "これ！",
+    "sub": "kore"
+   },
+   {
+    "start": 183.3,
+    "text": "You are wearing a hat. What do I call your hat?",
+    "sub": ""
+   },
+   {
+    "start": 190.74,
+    "text": "それ！",
+    "sub": "sore"
+   },
+   {
+    "start": 192.74,
+    "text": "And a star, very, very far away?",
+    "sub": ""
+   },
+   {
+    "start": 200.35,
+    "text": "あれ！",
+    "sub": "are"
+   },
+   {
+    "start": 202.45,
+    "text": "Here is the twist that catches everyone.",
+    "sub": ""
+   },
+   {
+    "start": 205.35,
+    "text": "These words change when the speaker changes.",
+    "sub": ""
+   },
+   {
+    "start": 208.74,
+    "text": "I hold a pen and ask,",
+    "sub": ""
+   },
+   {
+    "start": 210.75,
+    "text": "これは、なんですか。",
+    "sub": "kore wa nan desu ka · What is this?"
+   },
+   {
+    "start": 213.2,
+    "text": "You look at the pen in my hand. So you answer,",
+    "sub": ""
+   },
+   {
+    "start": 216.39,
+    "text": "それは、ペンです。",
+    "sub": "sore wa pen desu · That is a pen."
+   },
+   {
+    "start": 218.74,
+    "text": "Same pen, different word.",
+    "sub": ""
+   },
+   {
+    "start": 221.12,
+    "text": "My これ is your それ.",
+    "sub": "kore · sore"
+   },
+   {
+    "start": 225.11,
+    "text": "Now look inside the question.",
+    "sub": ""
+   },
+   {
+    "start": 227.23,
+    "text": "なん sits exactly where the answer will go.",
+    "sub": "nan"
+   },
+   {
+    "start": 230.7,
+    "text": "これは、なんですか。",
+    "sub": "kore wa nan desu ka · What is this?"
+   },
+   {
+    "start": 233.12,
+    "text": "それは、かさです。",
+    "sub": "sore wa kasa desu · That is an umbrella."
+   },
+   {
+    "start": 235.53,
+    "text": "The name of the thing goes right where なん was. No words jump around.",
+    "sub": ""
+   },
+   {
+    "start": 241.96,
+    "text": "One small warning.",
+    "sub": ""
+   },
+   {
+    "start": 243.78,
+    "text": "これ stands on its own.",
+    "sub": "kore"
+   },
+   {
+    "start": 245.8,
+    "text": "Please don’t glue it straight onto a word like 本.",
+    "sub": "hon"
+   },
+   {
+    "start": 249.29,
+    "text": "We will learn how to say “this book” another day.",
+    "sub": ""
+   },
+   {
+    "start": 253.67,
+    "text": "Now mix it with last lesson.",
+    "sub": ""
+   },
+   {
+    "start": 255.88,
+    "text": "Remember だれの?",
+    "sub": "dare no"
+   },
+   {
+    "start": 257.8,
+    "text": "これは、だれのかさですか。",
+    "sub": "kore wa dare no kasa desu ka"
+   },
+   {
+    "start": 260.83,
+    "text": "Whose umbrella is this?",
+    "sub": ""
+   },
+   {
+    "start": 263.59,
+    "text": "And なん can hold hands with の too.",
+    "sub": ""
+   },
+   {
+    "start": 266.64,
+    "text": "それは、なんの本ですか。",
+    "sub": "sore wa nan no hon desu ka"
+   },
+   {
+    "start": 269.69,
+    "text": "What kind of book is that?",
+    "sub": ""
+   },
+   {
+    "start": 271.65,
+    "text": "ねこの本です。",
+    "sub": "neko no hon desu"
+   },
+   {
+    "start": 273.43,
+    "text": "A book about cats. Naturally.",
+    "sub": ""
+   },
+   {
+    "start": 277.33,
+    "text": "A bonus for clever scholars.",
+    "sub": ""
+   },
+   {
+    "start": 279.71,
+    "text": "People in Japan really do say,",
+    "sub": ""
+   },
+   {
+    "start": 282.25,
+    "text": "これはこれ、それはそれ。",
+    "sub": "kore wa kore, sore wa sore"
+   },
+   {
+    "start": 285.23,
+    "text": "It means those are two separate matters.",
+    "sub": ""
+   },
+   {
+    "start": 289.32,
+    "text": "Homework is important. Cake is also important.",
+    "sub": ""
+   },
+   {
+    "start": 293.12,
+    "text": "これはこれ、それはそれ。",
+    "sub": "kore wa kore, sore wa sore"
+   },
+   {
+    "start": 296.62,
+    "text": "Your voice now. Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 301.02,
+    "text": "これは、なんですか。",
+    "sub": "kore wa nan desu ka · What is this?"
+   },
+   {
+    "start": 305.71,
+    "text": "それは、ペンです。",
+    "sub": "sore wa pen desu · That is a pen."
+   },
+   {
+    "start": 310.36,
+    "text": "あれは、とけいですか。",
+    "sub": "are wa tokei desu ka · Is that a clock over there?"
+   },
+   {
+    "start": 315.36,
+    "text": "いいえ、とけいじゃないです。",
+    "sub": "iie, tokei janai desu · No, it is not a clock."
+   },
+   {
+    "start": 320.98,
+    "text": "これは、だれのかばんですか。",
+    "sub": "kore wa dare no kaban desu ka · Whose bag is this?"
+   },
+   {
+    "start": 326.92,
+    "text": "それは、わたしのともだちのかさです。",
+    "sub": "sore wa watashi no tomodachi no kasa desu · That is my friend’s umbrella."
+   },
+   {
+    "start": 334.15,
+    "text": "Now make your own.",
+    "sub": ""
+   },
+   {
+    "start": 335.69,
+    "text": "Pick up something near you.",
+    "sub": ""
+   },
+   {
+    "start": 337.23,
+    "text": "Say これは, then its name, then です.",
+    "sub": "kore wa … desu"
+   },
+   {
+    "start": 341.52,
+    "text": "You can use 本, ペン, かばん, or ぼうし.",
+    "sub": "hon, pen, kaban, boushi"
+   },
+   {
+    "start": 354.23,
+    "text": "Lovely. Now point at something far away, and ask me what it is.",
+    "sub": ""
+   },
+   {
+    "start": 365.18,
+    "text": "あれは、なんですか。",
+    "sub": "are wa nan desu ka · What is that over there?"
+   },
+   {
+    "start": 368.45,
+    "text": "I can’t see it from here. I’m sure it’s wonderful.",
+    "sub": ""
+   },
+   {
+    "start": 374.65,
+    "text": "Next game. I will ask about something in your hand. So I say それ, and you answer with これ.",
+    "sub": ""
+   },
+   {
+    "start": 381.72,
+    "text": "Tell me the truth.",
+    "sub": ""
+   },
+   {
+    "start": 384.33,
+    "text": "それは、本ですか。",
+    "sub": "sore wa hon desu ka · Is that a book?"
+   },
+   {
+    "start": 393.66,
+    "text": "それは、ペンですか。",
+    "sub": "sore wa pen desu ka · Is that a pen?"
+   },
+   {
+    "start": 402.95,
+    "text": "それは、ねこですか。",
+    "sub": "sore wa neko desu ka · Is that a cat?"
+   },
+   {
+    "start": 411.4,
+    "text": "If you said はい, please put the cat down gently. It did not agree to this lesson.",
+    "sub": ""
+   },
+   {
+    "start": 419.55,
+    "text": "Challenge time, scholar!",
+    "sub": ""
+   },
+   {
+    "start": 421.99,
+    "text": "It is night. Yuki and I are still tidying, and strange things keep turning up.",
+    "sub": ""
+   },
+   {
+    "start": 428.24,
+    "text": "Follow これ and それ, and you will know who is holding what.",
+    "sub": "kore · sore"
+   },
+   {
+    "start": 433.26,
+    "text": "Find out three things. What is Yuki holding, and whose is it?",
+    "sub": ""
+   },
+   {
+    "start": 438.02,
+    "text": "What am I holding? And what is that bright thing far away?",
+    "sub": ""
+   },
+   {
+    "start": 443.29,
+    "text": "ユキさん、それは、なんですか。",
+    "sub": "Yuki-san, sore wa nan desu ka · Yuki, what is that?"
+   },
+   {
+    "start": 447.01,
+    "text": "これは、かさです。",
+    "sub": "kore wa kasa desu · This is an umbrella."
+   },
+   {
+    "start": 450.01,
+    "text": "わたしのかさですか。",
+    "sub": "watashi no kasa desu ka · Is it my umbrella?"
+   },
+   {
+    "start": 452.69,
+    "text": "いいえ。アストラさんのかさじゃないです。",
+    "sub": "iie. Asutora-san no kasa janai desu · No. It is not your umbrella."
+   },
+   {
+    "start": 455.73,
+    "text": "ソラさんのかさです。",
+    "sub": "Sora-san no kasa desu · It is Sora’s umbrella."
+   },
+   {
+    "start": 458.52,
+    "text": "アストラさん、それは、かばんですか。",
+    "sub": "Asutora-san, sore wa kaban desu ka · Astra, is that a bag?"
+   },
+   {
+    "start": 462.55,
+    "text": "いいえ、かばんじゃないです。本です。",
+    "sub": "iie, kaban janai desu. hon desu · No, it is not a bag. It is a book."
+   },
+   {
+    "start": 466.82,
+    "text": "なんの本ですか。",
+    "sub": "nan no hon desu ka · What kind of book is it?"
+   },
+   {
+    "start": 469.13,
+    "text": "ねこの本です。",
+    "sub": "neko no hon desu · A book about cats."
+   },
+   {
+    "start": 472.05,
+    "text": "ユキさん！あれは星です！わたしの星です！",
+    "sub": "Yuki-san! are wa hoshi desu! watashi no hoshi desu · Yuki! That is a star! My star!"
+   },
+   {
+    "start": 476.61,
+    "text": "いいえ。あれは、星じゃないです。",
+    "sub": "iie. are wa hoshi janai desu · No. That is not a star."
+   },
+   {
+    "start": 480.67,
+    "text": "あれは、なんですか。",
+    "sub": "are wa nan desu ka · Then what is it?"
+   },
+   {
+    "start": 483.46,
+    "text": "あれは… ソラさんのとけいです！",
+    "sub": "are wa… Sora-san no tokei desu · That is… Sora’s watch!"
+   },
+   {
+    "start": 496.16,
+    "text": "Mystery solved!",
+    "sub": ""
+   },
+   {
+    "start": 498.08,
+    "text": "Yuki is holding an umbrella. It is not mine. It’s Sora’s.",
+    "sub": ""
+   },
+   {
+    "start": 502.75,
+    "text": "I am not holding a bag. I am holding a book about cats. You can guess whose.",
+    "sub": ""
+   },
+   {
+    "start": 508.3,
+    "text": "And my beautiful new star is… Sora’s watch.",
+    "sub": ""
+   },
+   {
+    "start": 513.53,
+    "text": "Which means Sora is here. On my roof. Asleep.",
+    "sub": ""
+   },
+   {
+    "start": 519.13,
+    "text": "Today you learned これ, それ, and あれ, for pointing.",
+    "sub": "kore · sore · are"
+   },
+   {
+    "start": 523.64,
+    "text": "And なん, for asking what.",
+    "sub": "nan"
+   },
+   {
+    "start": 526.12,
+    "text": "Next time, no new grammar. Just one big story, and everything you know.",
+    "sub": ""
+   },
+   {
+    "start": 532.24,
+    "text": "Wonderful work, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 534.41,
+    "text": "またね。",
+    "sub": "mata ne · see you"
+   }
+  ],
+  "challengeRanges": [
+   [
+    443.04,
+    485.91
+   ]
+  ],
+  "challengePauseAt": 485.91,
+  "answerAt": 495.91
+ },
+ "hint": {
+  "file": "lesson-04-hint.mp3",
+  "duration": 60.06,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "A stargazer’s hint.",
+    "sub": ""
+   },
+   {
+    "start": 2.81,
+    "text": "One thing can be それ for one person, and これ for the other.",
+    "sub": "sore · kore"
+   },
+   {
+    "start": 7.75,
+    "text": "じゃないです closes a door, so listen for what comes after it.",
+    "sub": ""
+   },
+   {
+    "start": 12.38,
+    "text": "And not everything that shines is a star.",
+    "sub": ""
+   },
+   {
+    "start": 15.31,
+    "text": "Once more.",
+    "sub": ""
+   },
+   {
+    "start": 17.44,
+    "text": "ユキさん、それは、なんですか。",
+    "sub": "Yuki-san, sore wa nan desu ka · Yuki, what is that?"
+   },
+   {
+    "start": 21.16,
+    "text": "これは、かさです。",
+    "sub": "kore wa kasa desu · This is an umbrella."
+   },
+   {
+    "start": 24.16,
+    "text": "わたしのかさですか。",
+    "sub": "watashi no kasa desu ka · Is it my umbrella?"
+   },
+   {
+    "start": 26.84,
+    "text": "いいえ。アストラさんのかさじゃないです。",
+    "sub": "iie. Asutora-san no kasa janai desu · No. It is not your umbrella."
+   },
+   {
+    "start": 29.88,
+    "text": "ソラさんのかさです。",
+    "sub": "Sora-san no kasa desu · It is Sora’s umbrella."
+   },
+   {
+    "start": 32.67,
+    "text": "アストラさん、それは、かばんですか。",
+    "sub": "Asutora-san, sore wa kaban desu ka · Astra, is that a bag?"
+   },
+   {
+    "start": 36.7,
+    "text": "いいえ、かばんじゃないです。本です。",
+    "sub": "iie, kaban janai desu. hon desu · No, it is not a bag. It is a book."
+   },
+   {
+    "start": 40.98,
+    "text": "なんの本ですか。",
+    "sub": "nan no hon desu ka · What kind of book is it?"
+   },
+   {
+    "start": 43.28,
+    "text": "ねこの本です。",
+    "sub": "neko no hon desu · A book about cats."
+   },
+   {
+    "start": 46.2,
+    "text": "ユキさん！あれは星です！わたしの星です！",
+    "sub": "Yuki-san! are wa hoshi desu! watashi no hoshi desu · Yuki! That is a star! My star!"
+   },
+   {
+    "start": 50.77,
+    "text": "いいえ。あれは、星じゃないです。",
+    "sub": "iie. are wa hoshi janai desu · No. That is not a star."
+   },
+   {
+    "start": 54.82,
+    "text": "あれは、なんですか。",
+    "sub": "are wa nan desu ka · Then what is it?"
+   },
+   {
+    "start": 57.61,
+    "text": "あれは… ソラさんのとけいです！",
+    "sub": "are wa… Sora-san no tokei desu · That is… Sora’s watch!"
+   }
+  ],
+  "challengeRanges": [
+   [
+    17.19,
+    60.06
+   ]
+  ]
+ }
+}
