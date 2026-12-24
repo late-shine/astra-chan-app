@@ -163,6 +163,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can say what you eat, drink and watch with を, and say no with ません. Try いただきます before your next meal.",
     challengePrompt: "What does Sora drink? Does Sora eat fish? And who will eat the last taiyaki?",
   },
+  {
+    id: "lesson-08",
+    jsonPath: "/lessons/lesson-08.json",
+    title: "Lesson 8: The night train",
+    jpSubtitle: "いきます",
+    description: "Catch a train to the sea, watch the sunrise, and find out who is really going home.",
+    durationSec: 601.96,
+    durationLabel: "10 min",
+    saveKey: "astra_listening_lesson08",
+    completedKey: "astra_listening_done_lesson08",
+    completeMessage:
+      "You can say where you are going with に and へ, and ask with どこへ. Say いってきます the next time you leave home.",
+    challengePrompt: "Where is Yuki going? Is Sora going back to Kyoto? And where is Astra going?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -184,7 +198,7 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     id: "unit-2",
     title: "Unit 2: Out and about",
     summary: "Find things, eat, travel and make things together.",
-    lessonIds: ["lesson-06", "lesson-07"],
+    lessonIds: ["lesson-06", "lesson-07", "lesson-08"],
   },
 ];
 

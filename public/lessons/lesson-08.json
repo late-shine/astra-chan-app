@@ -1,0 +1,929 @@
+{
+ "title": "Lesson 8: The night train · elevenlabs.io",
+ "main": {
+  "file": "lesson-08.mp3",
+  "duration": 601.96,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんばんは, scholar.",
+    "sub": "konbanwa"
+   },
+   {
+    "start": 1.87,
+    "text": "The fireworks are over, Hana is closing her stall, and I have an idea.",
+    "sub": ""
+   },
+   {
+    "start": 8.28,
+    "text": "This is lesson eight.",
+    "sub": ""
+   },
+   {
+    "start": 10.06,
+    "text": "Tonight you learn to go, to come, and to go home.",
+    "sub": ""
+   },
+   {
+    "start": 15.19,
+    "text": "First, three quick memories.",
+    "sub": ""
+   },
+   {
+    "start": 17.57,
+    "text": "How do you say, “I drink tea”?",
+    "sub": ""
+   },
+   {
+    "start": 25.0,
+    "text": "おちゃを、のみます。",
+    "sub": "ocha o nomimasu · I drink tea."
+   },
+   {
+    "start": 28.93,
+    "text": "Next.",
+    "sub": ""
+   },
+   {
+    "start": 29.79,
+    "text": "Ask me, “What will you eat?”",
+    "sub": ""
+   },
+   {
+    "start": 37.05,
+    "text": "なにを、たべますか。",
+    "sub": "nani o tabemasu ka · What will you eat?"
+   },
+   {
+    "start": 40.95,
+    "text": "Last one.",
+    "sub": ""
+   },
+   {
+    "start": 42.03,
+    "text": "“I do not watch.”",
+    "sub": ""
+   },
+   {
+    "start": 48.96,
+    "text": "みません。",
+    "sub": "mimasen · I do not watch."
+   },
+   {
+    "start": 51.8,
+    "text": "Lovely. Now hurry to the station with us. We are going to the sea, to watch the sunrise. Just listen.",
+    "sub": ""
+   },
+   {
+    "start": 60.3,
+    "text": "こんばんは。",
+    "sub": "konbanwa · Good evening."
+   },
+   {
+    "start": 64.15,
+    "text": "どこへ、いきますか。",
+    "sub": "doko e ikimasu ka · Where are you going?"
+   },
+   {
+    "start": 66.57,
+    "text": "うみへ、いきます。",
+    "sub": "umi e ikimasu · We are going to the sea."
+   },
+   {
+    "start": 69.57,
+    "text": "はい。",
+    "sub": "hai · Yes."
+   },
+   {
+    "start": 70.39,
+    "text": "でんしゃは、ここに、きます。",
+    "sub": "densha wa koko ni kimasu · The train comes here."
+   },
+   {
+    "start": 73.86,
+    "text": "ユキさん、ソラさんは、どこにいますか。",
+    "sub": "Yuki-san, Sora-san wa doko ni imasu ka · Yuki, where is Sora?"
+   },
+   {
+    "start": 77.85,
+    "text": "えっ？",
+    "sub": "e? · Huh?"
+   },
+   {
+    "start": 78.52,
+    "text": "ソラさん？ソラさん！",
+    "sub": "Sora-san? Sora-san! · Sora? Sora!"
+   },
+   {
+    "start": 81.68,
+    "text": "ねこは、でんしゃのなかに、います。",
+    "sub": "neko wa densha no naka ni imasu · The cat is inside the train."
+   },
+   {
+    "start": 85.19,
+    "text": "うみへ、いきます…",
+    "sub": "umi e ikimasu · I am going to the sea…"
+   },
+   {
+    "start": 87.79,
+    "text": "にゃあ。",
+    "sub": "nyaa · meow"
+   },
+   {
+    "start": 89.64,
+    "text": "わたしも、いきます！",
+    "sub": "watashi mo ikimasu! · I am going too!"
+   },
+   {
+    "start": 92.87,
+    "text": "The train arrived three seconds ago, and the cat already has the window seat. Let’s see how everyone said all that.",
+    "sub": ""
+   },
+   {
+    "start": 101.28,
+    "text": "New words.",
+    "sub": ""
+   },
+   {
+    "start": 102.84,
+    "text": "First, words for the journey.",
+    "sub": ""
+   },
+   {
+    "start": 106.29,
+    "text": "でんしゃ。",
+    "sub": "densha · train"
+   },
+   {
+    "start": 107.43,
+    "text": "A train.",
+    "sub": ""
+   },
+   {
+    "start": 109.83,
+    "text": "えき。",
+    "sub": "eki · station"
+   },
+   {
+    "start": 110.76,
+    "text": "A station.",
+    "sub": ""
+   },
+   {
+    "start": 113.23,
+    "text": "うみ。",
+    "sub": "umi · sea"
+   },
+   {
+    "start": 114.1,
+    "text": "The sea.",
+    "sub": ""
+   },
+   {
+    "start": 116.45,
+    "text": "うち。",
+    "sub": "uchi · home"
+   },
+   {
+    "start": 117.41,
+    "text": "Home. Your very own home.",
+    "sub": ""
+   },
+   {
+    "start": 121.47,
+    "text": "And now, tonight’s three action words.",
+    "sub": ""
+   },
+   {
+    "start": 125.58,
+    "text": "いきます。",
+    "sub": "ikimasu · go"
+   },
+   {
+    "start": 127.02,
+    "text": "Go.",
+    "sub": ""
+   },
+   {
+    "start": 129.55,
+    "text": "きます。",
+    "sub": "kimasu · come"
+   },
+   {
+    "start": 130.8,
+    "text": "Come.",
+    "sub": ""
+   },
+   {
+    "start": 133.29,
+    "text": "かえります。",
+    "sub": "kaerimasu · go home, go back"
+   },
+   {
+    "start": 134.72,
+    "text": "Go home, or go back.",
+    "sub": ""
+   },
+   {
+    "start": 138.63,
+    "text": "Go and come depend on where you are standing.",
+    "sub": ""
+   },
+   {
+    "start": 141.98,
+    "text": "いきます moves away from you.",
+    "sub": "ikimasu"
+   },
+   {
+    "start": 144.42,
+    "text": "きます moves toward you.",
+    "sub": "kimasu"
+   },
+   {
+    "start": 147.72,
+    "text": "Quick game. You are standing on the platform.",
+    "sub": ""
+   },
+   {
+    "start": 150.6,
+    "text": "Listen to what happens, then say いきます, きます, or かえります.",
+    "sub": "ikimasu, kimasu, kaerimasu"
+   },
+   {
+    "start": 157.77,
+    "text": "A train is rolling toward you.",
+    "sub": ""
+   },
+   {
+    "start": 162.99,
+    "text": "きます！",
+    "sub": "kimasu! · come!"
+   },
+   {
+    "start": 165.18,
+    "text": "The train leaves without you.",
+    "sub": ""
+   },
+   {
+    "start": 170.32,
+    "text": "いきます！",
+    "sub": "ikimasu! · go!"
+   },
+   {
+    "start": 172.59,
+    "text": "It is late, and you walk back to your own house.",
+    "sub": ""
+   },
+   {
+    "start": 178.81,
+    "text": "かえります！",
+    "sub": "kaerimasu! · go home!"
+   },
+   {
+    "start": 181.26,
+    "text": "Now, where to?",
+    "sub": ""
+   },
+   {
+    "start": 183.24,
+    "text": "Put a little word after the place.",
+    "sub": ""
+   },
+   {
+    "start": 185.38,
+    "text": "The first one is に.",
+    "sub": "ni"
+   },
+   {
+    "start": 188.14,
+    "text": "うみに、いきます。",
+    "sub": "umi ni ikimasu · I go to the sea."
+   },
+   {
+    "start": 190.56,
+    "text": "I go to the sea.",
+    "sub": ""
+   },
+   {
+    "start": 193.73,
+    "text": "The order is place, little word, then action.",
+    "sub": ""
+   },
+   {
+    "start": 197.5,
+    "text": "Sea, to, go.",
+    "sub": ""
+   },
+   {
+    "start": 200.97,
+    "text": "に has a twin, へ.",
+    "sub": "ni, e"
+   },
+   {
+    "start": 203.24,
+    "text": "It is spelled with a different letter, but you say え.",
+    "sub": "e"
+   },
+   {
+    "start": 207.59,
+    "text": "うみへ、いきます。",
+    "sub": "umi e ikimasu · I go to the sea."
+   },
+   {
+    "start": 209.93,
+    "text": "It means the same thing.",
+    "sub": ""
+   },
+   {
+    "start": 213.22,
+    "text": "The difference is tiny.",
+    "sub": ""
+   },
+   {
+    "start": 214.97,
+    "text": "に points at the spot where you arrive.",
+    "sub": "ni"
+   },
+   {
+    "start": 217.58,
+    "text": "へ feels like the direction you are heading.",
+    "sub": "e"
+   },
+   {
+    "start": 220.21,
+    "text": "Tonight, both are right.",
+    "sub": ""
+   },
+   {
+    "start": 223.11,
+    "text": "To ask where someone is going, say どこへ.",
+    "sub": "doko e"
+   },
+   {
+    "start": 227.06,
+    "text": "どこへ、いきますか。",
+    "sub": "doko e ikimasu ka · Where are you going?"
+   },
+   {
+    "start": 231.31,
+    "text": "In lesson six, どこにいますか asked where somebody is.",
+    "sub": "doko ni imasu ka"
+   },
+   {
+    "start": 235.88,
+    "text": "Now you can ask where somebody is going.",
+    "sub": ""
+   },
+   {
+    "start": 239.48,
+    "text": "For no, you know the trick.",
+    "sub": ""
+   },
+   {
+    "start": 241.53,
+    "text": "ます becomes ません.",
+    "sub": "masu → masen"
+   },
+   {
+    "start": 244.72,
+    "text": "いきません。",
+    "sub": "ikimasen · do not go"
+   },
+   {
+    "start": 247.12,
+    "text": "きません。",
+    "sub": "kimasen · do not come"
+   },
+   {
+    "start": 249.38,
+    "text": "かえりません。",
+    "sub": "kaerimasen · do not go home"
+   },
+   {
+    "start": 252.14,
+    "text": "Truth game again. Answer me honestly.",
+    "sub": ""
+   },
+   {
+    "start": 256.54,
+    "text": "うみへ、いきますか。",
+    "sub": "umi e ikimasu ka · Are you going to the sea?"
+   },
+   {
+    "start": 263.68,
+    "text": "京都に、いきますか。",
+    "sub": "Kyōto ni ikimasu ka · Are you going to Kyoto?"
+   },
+   {
+    "start": 270.8,
+    "text": "星へ、いきますか。",
+    "sub": "hoshi e ikimasu ka · Are you going to a star?"
+   },
+   {
+    "start": 278.0,
+    "text": "If you said はい to that one, take me with you.",
+    "sub": "hai"
+   },
+   {
+    "start": 282.92,
+    "text": "Now some doorway magic. Four phrases that live at the front door of a Japanese home.",
+    "sub": ""
+   },
+   {
+    "start": 289.65,
+    "text": "いってきます。",
+    "sub": "ittekimasu · said when leaving"
+   },
+   {
+    "start": 290.9,
+    "text": "Say it when you leave. It means, I am going, and I will come back.",
+    "sub": ""
+   },
+   {
+    "start": 297.19,
+    "text": "いってらっしゃい。",
+    "sub": "itterasshai · go safely"
+   },
+   {
+    "start": 298.44,
+    "text": "The answer from the person staying. Go safely.",
+    "sub": ""
+   },
+   {
+    "start": 303.16,
+    "text": "ただいま。",
+    "sub": "tadaima · I am home"
+   },
+   {
+    "start": 304.24,
+    "text": "I am home.",
+    "sub": ""
+   },
+   {
+    "start": 306.92,
+    "text": "おかえり。",
+    "sub": "okaeri · welcome back"
+   },
+   {
+    "start": 307.97,
+    "text": "Welcome back.",
+    "sub": ""
+   },
+   {
+    "start": 310.78,
+    "text": "Here is a tiny play.",
+    "sub": ""
+   },
+   {
+    "start": 312.64,
+    "text": "いってきます！ いってらっしゃい。",
+    "sub": "ittekimasu! itterasshai"
+   },
+   {
+    "start": 315.01,
+    "text": "… ただいま！ おかえり。",
+    "sub": "tadaima! okaeri"
+   },
+   {
+    "start": 318.84,
+    "text": "Now build with me. I give you the pieces, you say the sentence.",
+    "sub": ""
+   },
+   {
+    "start": 323.9,
+    "text": "Yuki. Tokyo. Go back.",
+    "sub": ""
+   },
+   {
+    "start": 333.42,
+    "text": "ユキさんは、東京へ、かえります。",
+    "sub": "Yuki-san wa Tōkyō e kaerimasu · Yuki goes back to Tokyo."
+   },
+   {
+    "start": 338.21,
+    "text": "Next.",
+    "sub": ""
+   },
+   {
+    "start": 339.1,
+    "text": "The train. The station. Come.",
+    "sub": ""
+   },
+   {
+    "start": 348.38,
+    "text": "でんしゃは、えきに、きます。",
+    "sub": "densha wa eki ni kimasu · The train comes to the station."
+   },
+   {
+    "start": 352.69,
+    "text": "Last one.",
+    "sub": ""
+   },
+   {
+    "start": 353.89,
+    "text": "Ask me where I am going.",
+    "sub": ""
+   },
+   {
+    "start": 361.95,
+    "text": "どこへ、いきますか。",
+    "sub": "doko e ikimasu ka · Where are you going?"
+   },
+   {
+    "start": 364.55,
+    "text": "Wherever the stars go.",
+    "sub": ""
+   },
+   {
+    "start": 368.98,
+    "text": "Look!",
+    "sub": ""
+   },
+   {
+    "start": 369.91,
+    "text": "The train has stopped, and the sky is turning pink.",
+    "sub": ""
+   },
+   {
+    "start": 375.33,
+    "text": "ここは、うみです。",
+    "sub": "koko wa umi desu · This is the sea."
+   },
+   {
+    "start": 377.88,
+    "text": "And there comes the sun.",
+    "sub": ""
+   },
+   {
+    "start": 381.65,
+    "text": "たいようは、星です。",
+    "sub": "taiyō wa hoshi desu · The sun is a star."
+   },
+   {
+    "start": 384.31,
+    "text": "The sun is a star.",
+    "sub": ""
+   },
+   {
+    "start": 386.36,
+    "text": "It is the one star worth staying up all night for.",
+    "sub": ""
+   },
+   {
+    "start": 391.87,
+    "text": "おはようございます。",
+    "sub": "ohayō gozaimasu · Good morning."
+   },
+   {
+    "start": 393.46,
+    "text": "Good morning, scholar. Stay a moment.",
+    "sub": ""
+   },
+   {
+    "start": 401.3,
+    "text": "A tongue twister for travellers.",
+    "sub": ""
+   },
+   {
+    "start": 404.59,
+    "text": "It means, the Tokyo patent office.",
+    "sub": ""
+   },
+   {
+    "start": 408.67,
+    "text": "とうきょう、とっきょ、きょかきょく。",
+    "sub": "Tōkyō tokkyo kyokakyoku"
+   },
+   {
+    "start": 413.48,
+    "text": "Now three times, fast!",
+    "sub": ""
+   },
+   {
+    "start": 415.87,
+    "text": "とうきょうとっきょきょかきょく、とうきょうとっきょきょかきょく、とうきょうとっきょきょかきょく！",
+    "sub": "Tōkyō tokkyo kyokakyoku ×3"
+   },
+   {
+    "start": 427.88,
+    "text": "I am a star teacher, and even I fell off the train on that one.",
+    "sub": ""
+   },
+   {
+    "start": 433.17,
+    "text": "Now repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 435.86,
+    "text": "うみへ、いきます。",
+    "sub": "umi e ikimasu · I go to the sea."
+   },
+   {
+    "start": 440.33,
+    "text": "どこへ、いきますか。",
+    "sub": "doko e ikimasu ka · Where are you going?"
+   },
+   {
+    "start": 445.06,
+    "text": "でんしゃは、きますか。",
+    "sub": "densha wa kimasu ka · Is the train coming?"
+   },
+   {
+    "start": 449.88,
+    "text": "うちに、かえります。",
+    "sub": "uchi ni kaerimasu · I go home."
+   },
+   {
+    "start": 454.59,
+    "text": "いってきます。",
+    "sub": "ittekimasu · said when leaving"
+   },
+   {
+    "start": 458.05,
+    "text": "ただいま。",
+    "sub": "tadaima · I am home"
+   },
+   {
+    "start": 461.23,
+    "text": "Your turn.",
+    "sub": ""
+   },
+   {
+    "start": 462.54,
+    "text": "Choose うみ, えき, みせ, or 東京.",
+    "sub": "umi, eki, mise, Tōkyō"
+   },
+   {
+    "start": 467.77,
+    "text": "Tell me you are going there.",
+    "sub": ""
+   },
+   {
+    "start": 477.95,
+    "text": "And one place you are not going today.",
+    "sub": ""
+   },
+   {
+    "start": 480.89,
+    "text": "Use いきません.",
+    "sub": "ikimasen"
+   },
+   {
+    "start": 490.52,
+    "text": "Challenge time, scholar!",
+    "sub": ""
+   },
+   {
+    "start": 494.03,
+    "text": "The sun is up, and everyone is sleepy.",
+    "sub": ""
+   },
+   {
+    "start": 497.43,
+    "text": "The conductor has one last question.",
+    "sub": ""
+   },
+   {
+    "start": 501.2,
+    "text": "Find out three things.",
+    "sub": ""
+   },
+   {
+    "start": 503.19,
+    "text": "Where is Yuki going?",
+    "sub": ""
+   },
+   {
+    "start": 504.95,
+    "text": "Is Sora going back to Kyoto?",
+    "sub": ""
+   },
+   {
+    "start": 507.16,
+    "text": "And where is Astra going?",
+    "sub": ""
+   },
+   {
+    "start": 511.27,
+    "text": "おはようございます。",
+    "sub": "ohayō gozaimasu · Good morning."
+   },
+   {
+    "start": 512.64,
+    "text": "どこへ、かえりますか。",
+    "sub": "doko e kaerimasu ka · Where are you going back to?"
+   },
+   {
+    "start": 515.47,
+    "text": "わたしは、東京へ、かえります。",
+    "sub": "watashi wa Tōkyō e kaerimasu · I am going back to Tokyo."
+   },
+   {
+    "start": 519.32,
+    "text": "ソラさんは、京都へ、かえりますか。",
+    "sub": "Sora-san wa Kyōto e kaerimasu ka · Sora, are you going back to Kyoto?"
+   },
+   {
+    "start": 523.33,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 526.68,
+    "text": "じゃあ、どこへ、いきますか。",
+    "sub": "jā, doko e ikimasu ka · So where are you going?"
+   },
+   {
+    "start": 529.99,
+    "text": "はなさんのみせへ、いきます。にゃあ。",
+    "sub": "Hana-san no mise e ikimasu. nyaa · I am going to Hana’s stall. Meow."
+   },
+   {
+    "start": 533.85,
+    "text": "アストラさんは、うちへ、かえりますか。",
+    "sub": "Asutora-san wa uchi e kaerimasu ka · Astra, are you going home?"
+   },
+   {
+    "start": 537.79,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 539.77,
+    "text": "わたしも、いきます。",
+    "sub": "watashi mo ikimasu · I am going too."
+   },
+   {
+    "start": 542.46,
+    "text": "いってきます！",
+    "sub": "ittekimasu! · said when leaving"
+   },
+   {
+    "start": 555.14,
+    "text": "The answer!",
+    "sub": ""
+   },
+   {
+    "start": 557.51,
+    "text": "Yuki is going back to Tokyo.",
+    "sub": ""
+   },
+   {
+    "start": 559.96,
+    "text": "Sora is not going back to Kyoto.",
+    "sub": ""
+   },
+   {
+    "start": 562.69,
+    "text": "This cat is going to Hana’s stall.",
+    "sub": ""
+   },
+   {
+    "start": 566.41,
+    "text": "And when I said わたしも, I meant, me too.",
+    "sub": "watashi mo"
+   },
+   {
+    "start": 571.18,
+    "text": "また、たいやきですか！",
+    "sub": "mata taiyaki desu ka! · Taiyaki again?!"
+   },
+   {
+    "start": 574.38,
+    "text": "More taiyaki, then. A star has to eat.",
+    "sub": ""
+   },
+   {
+    "start": 579.16,
+    "text": "Tonight you got three action words,",
+    "sub": ""
+   },
+   {
+    "start": 581.87,
+    "text": "いきます、きます、 and かえります。",
+    "sub": "ikimasu, kimasu, kaerimasu"
+   },
+   {
+    "start": 585.35,
+    "text": "に and へ show the place,",
+    "sub": "ni, e"
+   },
+   {
+    "start": 587.84,
+    "text": "and どこへ asks for it.",
+    "sub": "doko e"
+   },
+   {
+    "start": 591.34,
+    "text": "Next time, we make something together.",
+    "sub": ""
+   },
+   {
+    "start": 594.01,
+    "text": "いってきます, and wonderful work, scholar.",
+    "sub": "ittekimasu"
+   },
+   {
+    "start": 598.36,
+    "text": "またね。",
+    "sub": "mata ne · see you"
+   },
+   {
+    "start": 600.13,
+    "text": "またね… にゃあ。",
+    "sub": "mata ne… nyaa · see you… meow"
+   }
+  ],
+  "challengeRanges": [
+   [
+    511.02,
+    544.89
+   ]
+  ],
+  "challengePauseAt": 544.89,
+  "answerAt": 554.89
+ },
+ "hint": {
+  "file": "lesson-08-hint.mp3",
+  "duration": 44.13,
+  "cues": [
+   {
+    "start": 0.23,
+    "text": "Your hint.",
+    "sub": ""
+   },
+   {
+    "start": 1.35,
+    "text": "The place always comes just before へ.",
+    "sub": "e"
+   },
+   {
+    "start": 4.76,
+    "text": "And when you hear わたしも, remember who else is going somewhere.",
+    "sub": "watashi mo"
+   },
+   {
+    "start": 10.5,
+    "text": "おはようございます。",
+    "sub": "ohayō gozaimasu · Good morning."
+   },
+   {
+    "start": 11.87,
+    "text": "どこへ、かえりますか。",
+    "sub": "doko e kaerimasu ka · Where are you going back to?"
+   },
+   {
+    "start": 14.71,
+    "text": "わたしは、東京へ、かえります。",
+    "sub": "watashi wa Tōkyō e kaerimasu · I am going back to Tokyo."
+   },
+   {
+    "start": 18.55,
+    "text": "ソラさんは、京都へ、かえりますか。",
+    "sub": "Sora-san wa Kyōto e kaerimasu ka · Sora, are you going back to Kyoto?"
+   },
+   {
+    "start": 22.56,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 25.92,
+    "text": "じゃあ、どこへ、いきますか。",
+    "sub": "jā, doko e ikimasu ka · So where are you going?"
+   },
+   {
+    "start": 29.22,
+    "text": "はなさんのみせへ、いきます。にゃあ。",
+    "sub": "Hana-san no mise e ikimasu. nyaa · I am going to Hana’s stall. Meow."
+   },
+   {
+    "start": 33.08,
+    "text": "アストラさんは、うちへ、かえりますか。",
+    "sub": "Asutora-san wa uchi e kaerimasu ka · Astra, are you going home?"
+   },
+   {
+    "start": 37.02,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 39.01,
+    "text": "わたしも、いきます。",
+    "sub": "watashi mo ikimasu · I am going too."
+   },
+   {
+    "start": 41.7,
+    "text": "いってきます！",
+    "sub": "ittekimasu! · said when leaving"
+   }
+  ],
+  "challengeRanges": [
+   [
+    10.25,
+    44.13
+   ]
+  ]
+ }
+}
