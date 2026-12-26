@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { MessageCircle, Moon, RefreshCw, Sparkles, Sun, Sunrise, Sunset, User, Volume2 } from "lucide-react";
+import { Loader2, MessageCircle, Moon, RefreshCw, Sparkles, Sun, Sunrise, Sunset, User, Volume2 } from "lucide-react";
 import AstraMirror from "./AstraMirror";
+import { stopAstraVoice, useAstraVoice } from "./astraVoice";
 import {
   buildGreeting,
   getGreetingPeriod,
@@ -105,8 +106,11 @@ function ProfileHero({
   const listenLabel =
     language === "ja" ? `発音を聞く: ${activePhrase.jp}` : `Listen to ${activePhrase.jp}`;
 
+  const { say, loadingClip } = useAstraVoice(speakJapanese);
+  useEffect(() => stopAstraVoice, []); // leaving Profile cuts her off
+
   const handlePlayPhrase = () => {
-    speakJapanese(activePhrase.jp);
+    say(activePhrase.clip, activePhrase.jp);
     setPlayingPhrase(true);
     window.setTimeout(() => setPlayingPhrase(false), 950);
   };
@@ -200,7 +204,11 @@ function ProfileHero({
                 title={listenLabel}
               >
                 <span className="pf-phrase__icon">
-                  <Volume2 className="w-3.5 h-3.5" />
+                  {loadingClip === activePhrase.clip ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5" />
+                  )}
                 </span>
                 <span className="pf-phrase-card__text">
                   <span className="pf-phrase__jp">{activePhrase.jp}</span>

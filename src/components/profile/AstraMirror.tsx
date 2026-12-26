@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Volume2, X } from "lucide-react";
+import { Loader2, Volume2, X } from "lucide-react";
 import astraIdle from "../../assets/images/astra-mirror.webp";
 import astraWave from "../../assets/images/astra-mirror-clicked.webp";
 import {
@@ -14,6 +14,7 @@ import {
   type ProfileLanguage,
   type SkyPhase,
 } from "./profileGreeting";
+import { stopAstraVoice, useAstraVoice } from "./astraVoice";
 
 interface AstraMirrorProps {
   sky: SkyPhase;
@@ -162,6 +163,7 @@ function AstraMirror({
   // True on stacked (phone) layouts, where CSS drops the speech card below the arch.
   const [docked, setDocked] = useState(false);
   const [speakingGlow, setSpeakingGlow] = useState(false);
+  const { say, loadingClip } = useAstraVoice(speakJapanese);
 
   const idleExpression = useMemo(
     () => pickIdleExpression({ sky, period, streak, studiedToday }),
@@ -220,6 +222,7 @@ function AstraMirror({
       rapidCount: rapidCountRef.current,
       showing: activeExpression,
     });
+    stopAstraVoice(); // a new line shouldn't be talked over by the last one
     setDocked(isDocked());
     setLine(next);
     setReacting(true);
@@ -238,6 +241,7 @@ function AstraMirror({
   }, [pokeSignal, poke]);
 
   const dismissLine = () => {
+    stopAstraVoice();
     window.clearTimeout(timer.current);
     setReacting(false);
     setLine(null);
@@ -293,7 +297,7 @@ function AstraMirror({
   const handlePlayLine = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!line) return;
-    speakJapanese(line.jp);
+    say(line.clip, line.jp);
     setSpeakingGlow(true);
     window.setTimeout(() => setSpeakingGlow(false), 1100);
   };
@@ -492,7 +496,11 @@ function AstraMirror({
                   title={language === "ja" ? "音声を再生" : "Listen to Astra"}
                   aria-label={language === "ja" ? `発音を聞く: ${line.jp}` : `Listen to ${line.jp}`}
                 >
-                  <Volume2 className="w-3 h-3" />
+                  {loadingClip === line.clip ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Volume2 className="w-3 h-3" />
+                  )}
                   <span>{language === "ja" ? "再生" : "Listen"}</span>
                 </button>
                 <button

@@ -125,6 +125,8 @@ export const SKY_LABELS: Record<SkyPhase, { en: string; ja: string }> = {
 };
 
 export interface PhraseCopy {
+  /** Recording in public/voice/astra/<clip>.mp3 */
+  clip: string;
   jp: string;
   reading: string;
   gloss: string;
@@ -133,29 +135,29 @@ export interface PhraseCopy {
 
 export const PHRASE_BANKS: Record<GreetingPeriod, readonly PhraseCopy[]> = {
   morning: [
-    { jp: "おはよう", reading: "ohayō", gloss: "Good morning", note: "Casual & warm" },
-    { jp: "今日もいい日に", reading: "kyō mo ii hi ni", gloss: "May today be a good day", note: "Morning wish" },
-    { jp: "少しだけ始めよう", reading: "sukoshi dake hajimeyō", gloss: "Let's start with just a little", note: "Light study" },
+    { clip: "34", jp: "おはよう", reading: "ohayō", gloss: "Good morning", note: "Casual & warm" },
+    { clip: "35", jp: "今日もいい日に", reading: "kyō mo ii hi ni", gloss: "May today be a good day", note: "Morning wish" },
+    { clip: "36", jp: "少しだけ始めよう", reading: "sukoshi dake hajimeyō", gloss: "Let's start with just a little", note: "Light study" },
   ],
   afternoon: [
-    { jp: "こんにちは", reading: "konnichiwa", gloss: "Good afternoon", note: "Polite daylight greeting" },
-    { jp: "ひと息いれよう", reading: "hitoiki ireyō", gloss: "Let's take a quick breather", note: "Tea break" },
-    { jp: "いい調子だね", reading: "ii chōshi da ne", gloss: "You're on a nice roll", note: "Encouragement" },
+    { clip: "37", jp: "こんにちは", reading: "konnichiwa", gloss: "Good afternoon", note: "Polite daylight greeting" },
+    { clip: "38", jp: "ひと息いれよう", reading: "hitoiki ireyō", gloss: "Let's take a quick breather", note: "Tea break" },
+    { clip: "39", jp: "いい調子だね", reading: "ii chōshi da ne", gloss: "You're on a nice roll", note: "Encouragement" },
   ],
   evening: [
-    { jp: "こんばんは", reading: "konbanwa", gloss: "Good evening", note: "Standard evening greeting" },
-    { jp: "今日もお疲れさま", reading: "kyō mo otsukaresama", gloss: "Well done getting through today", note: "Warm appreciation" },
-    { jp: "灯りをつけよう", reading: "akari o tsukeyō", gloss: "Let's light the lantern", note: "Cozy dusk" },
+    { clip: "40", jp: "こんばんは", reading: "konbanwa", gloss: "Good evening", note: "Standard evening greeting" },
+    { clip: "41", jp: "今日もお疲れさま", reading: "kyō mo otsukaresama", gloss: "Well done getting through today", note: "Warm appreciation" },
+    { clip: "42", jp: "灯りをつけよう", reading: "akari o tsukeyō", gloss: "Let's light the lantern", note: "Cozy dusk" },
   ],
   night: [
-    { jp: "お疲れさま", reading: "otsukaresama", gloss: "Thank you for your hard work", note: "Classic unwind" },
-    { jp: "星が見えてきたね", reading: "hoshi ga miete kita ne", gloss: "The stars are coming out", note: "Quiet night" },
-    { jp: "無理しないでね", reading: "muri shinaide ne", gloss: "Don't push yourself too hard", note: "Gentle reminder" },
+    { clip: "43", jp: "お疲れさま", reading: "otsukaresama", gloss: "Thank you for your hard work", note: "Classic unwind" },
+    { clip: "44", jp: "星が見えてきたね", reading: "hoshi ga miete kita ne", gloss: "The stars are coming out", note: "Quiet night" },
+    { clip: "45", jp: "無理しないでね", reading: "muri shinaide ne", gloss: "Don't push yourself too hard", note: "Gentle reminder" },
   ],
   lateNight: [
-    { jp: "夜更かしですね", reading: "yofukashi desu ne", gloss: "Staying up late, I see", note: "Playful night owl" },
-    { jp: "月がきれいですね", reading: "tsuki ga kirei desu ne", gloss: "The moon is lovely tonight", note: "Poetic classic" },
-    { jp: "おやすみなさい", reading: "oyasuminasai", gloss: "Good night — sleep well", note: "Polite rest" },
+    { clip: "46", jp: "夜更かしですね", reading: "yofukashi desu ne", gloss: "Staying up late, I see", note: "Playful night owl" },
+    { clip: "47", jp: "月がきれいですね", reading: "tsuki ga kirei desu ne", gloss: "The moon is lovely tonight", note: "Poetic classic" },
+    { clip: "48", jp: "おやすみなさい", reading: "oyasuminasai", gloss: "Good night — sleep well", note: "Polite rest" },
   ],
 };
 
@@ -316,6 +318,8 @@ export function buildGreeting(input: GreetingInput): Greeting {
 }
 
 export interface PokeLine {
+  /** Recording in public/voice/astra/<clip>.mp3 */
+  clip: string;
   jp: string;
   reading: string;
   en: string;
@@ -328,6 +332,7 @@ export interface PokeLine {
 
 export const POKE_LINES: readonly PokeLine[] = [
   {
+    clip: "01",
     jp: "あ、見つけた！今日も来てくれたんだね。",
     reading: "a, mitsuketa! kyō mo kite kureta n da ne",
     en: "Ah, found you! Glad you stopped by today.",
@@ -335,6 +340,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "02",
     jp: "その調子！一文字ずつで大丈夫だよ。",
     reading: "sono chōshi! hitomoji zutsu de daijōbu da yo",
     en: "Keep that pace — one character at a time is plenty.",
@@ -342,6 +348,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "cheer",
   },
   {
+    clip: "03",
     jp: "ふふ、つついたら星がこぼれちゃった。",
     reading: "fufu, tsutsuitara hoshi ga koborechatta",
     en: "Hehe, you poked me and spilled a few stars.",
@@ -349,6 +356,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "04",
     jp: "次の練習、どれにする？一緒に行こう。",
     reading: "tsugi no renshū, dore ni suru? issho ni ikō",
     en: "Which practice next? Let's head in together.",
@@ -356,6 +364,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "05",
     jp: "ちゃんと見てるよ。最近、ぐっと上手くなったね。",
     reading: "chanto miteru yo. saikin, gutto umaku natta ne",
     en: "I'm watching, you know. You've gotten noticeably sharper.",
@@ -363,6 +372,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "cheer",
   },
   {
+    clip: "06",
     jp: "朝の光って、なんだか文字がきれいに見えるね。",
     reading: "asa no hikari tte, nandaka moji ga kirei ni mieru ne",
     en: "Morning light makes every brushstroke look crisp.",
@@ -371,6 +381,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["morning"],
   },
   {
+    clip: "07",
     jp: "温かいお茶でも淹れよっか。ゆっくり始めよう。",
     reading: "atatakai ocha demo ireyokka. yukkuri hajimeyō",
     en: "Shall we steep a warm cup of tea? No rush today.",
@@ -379,6 +390,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["morning"],
   },
   {
+    clip: "08",
     jp: "窓の向こう、夕焼けがきれい。少し休んでく？",
     reading: "mado no mukō, yūyake ga kirei. sukoshi yasundeku?",
     en: "Pretty sunset past the window. Taking a short breather?",
@@ -387,6 +399,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["evening"],
   },
   {
+    clip: "09",
     jp: "ふぁあ…まだ起きてるの？一回だけにして寝ようね。",
     reading: "faā… mada okiteru no? ikkai dake ni shite neyō ne",
     en: "Yawn… still awake? Just one quick round, then sleep okay?",
@@ -395,6 +408,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["lateNight"],
   },
   {
+    clip: "10",
     jp: "ねえ、夜更かししすぎじゃない？……なんてね。",
     reading: "nē, yofukashi shisugi ja nai? …nante ne",
     en: "Hey, aren't you staying up way too late? …Just teasing.",
@@ -403,6 +417,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["night", "lateNight"],
   },
   {
+    clip: "11",
     jp: "も、もう…くすぐったいってば！",
     reading: "mo, mō… kusuguttai tteba!",
     en: "H-hey… that actually tickles!",
@@ -411,6 +426,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     fluster: true,
   },
   {
+    clip: "12",
     jp: "音も聴けるよ。吹き出しを押してみてね。",
     reading: "oto mo kikeru yo. fukidashi o oshite mite ne",
     en: "You can hear me read this — tap the bubble anytime.",
@@ -419,6 +435,7 @@ export const POKE_LINES: readonly PokeLine[] = [
   },
   // ── Teasing ──
   {
+    clip: "13",
     jp: "もしかして、私に会いに来ただけ？",
     reading: "moshikashite, watashi ni ai ni kita dake?",
     en: "Wait… did you only come here to see me?",
@@ -426,6 +443,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "14",
     jp: "「あと一回だけ」って、何回目かな？",
     reading: "\"ato ikkai dake\" tte, nankaime kana?",
     en: "“Just one more round”… how many is that now?",
@@ -433,6 +451,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "15",
     jp: "つつくの、上手になったね。漢字もその調子で！",
     reading: "tsutsuku no, jōzu ni natta ne. kanji mo sono chōshi de!",
     en: "You're getting good at poking me. Now do that with kanji!",
@@ -440,6 +459,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "16",
     jp: "そんなに見つめても、答えは出ないよ？",
     reading: "sonna ni mitsumetemo, kotae wa denai yo?",
     en: "Staring at me won't give you the answers, you know?",
@@ -447,6 +467,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "17",
     jp: "「ぬ」と「め」、まだ迷ってる？",
     reading: "\"nu\" to \"me\", mada mayotteru?",
     en: "Still mixing up ぬ and め?",
@@ -455,6 +476,7 @@ export const POKE_LINES: readonly PokeLine[] = [
   },
   // ── Gentle ──
   {
+    clip: "18",
     jp: "忘れても大丈夫。また一緒に覚えよう。",
     reading: "wasuretemo daijōbu. mata issho ni oboeyō",
     en: "It's okay to forget. We'll learn it again together.",
@@ -462,6 +484,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "19",
     jp: "今日は来てくれただけで、えらいよ。",
     reading: "kyō wa kite kureta dake de, erai yo",
     en: "Just showing up today already counts.",
@@ -469,6 +492,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "cheer",
   },
   {
+    clip: "20",
     jp: "ゆっくりでいいよ。星も一つずつ光るから。",
     reading: "yukkuri de ii yo. hoshi mo hitotsu zutsu hikaru kara",
     en: "Take your time. Stars light up one by one, too.",
@@ -476,6 +500,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "21",
     jp: "肩の力を抜いて、深呼吸しよ。",
     reading: "kata no chikara o nuite, shinkokyū shiyo",
     en: "Drop your shoulders and take a deep breath with me.",
@@ -483,6 +508,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "22",
     jp: "間違いは、覚えている途中のしるしだよ。",
     reading: "machigai wa, oboete iru tochū no shirushi da yo",
     en: "A mistake just means you're partway to knowing it.",
@@ -491,6 +517,7 @@ export const POKE_LINES: readonly PokeLine[] = [
   },
   // ── Playful ──
   {
+    clip: "23",
     jp: "じゃーん！今日は帽子の星がひとつ多いんだよ。",
     reading: "jān! kyō wa bōshi no hoshi ga hitotsu ōi n da yo",
     en: "Ta-da! My hat has one extra star today.",
@@ -498,6 +525,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "chat",
   },
   {
+    clip: "24",
     jp: "魔法の呪文、いくよ…「ヒラガナ・オボエール」！",
     reading: "mahō no jumon, iku yo… \"hiragana oboēru\"!",
     en: "Spell time… “Hiragana Rememberus”!",
@@ -505,6 +533,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "cheer",
   },
   {
+    clip: "25",
     jp: "にゃーって言ってみて。…え、私から？にゃ、にゃー。",
     reading: "nyā tte itte mite. …e, watashi kara? nya, nyā",
     en: "Say “nyā” for me. …Huh, me first? N-nyā.",
@@ -512,6 +541,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     mood: "tease",
   },
   {
+    clip: "26",
     jp: "今の気分、漢字一文字だと何？私は「星」！",
     reading: "ima no kibun, kanji hitomoji da to nani? watashi wa \"hoshi\"!",
     en: "Your mood in one kanji? Mine's 星, star!",
@@ -520,6 +550,7 @@ export const POKE_LINES: readonly PokeLine[] = [
   },
   // ── Time of day ──
   {
+    clip: "27",
     jp: "寝ぐせ、ついてない？私は大丈夫、帽子があるから。",
     reading: "neguse, tsuite nai? watashi wa daijōbu, bōshi ga aru kara",
     en: "Any bed hair? Mine's safe, thanks to the hat.",
@@ -528,6 +559,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["morning"],
   },
   {
+    clip: "28",
     jp: "お昼のあとは眠いよね。一問で起こしてあげる。",
     reading: "ohiru no ato wa nemui yo ne. ichimon de okoshite ageru",
     en: "Sleepy after lunch? One question and you're awake.",
@@ -536,6 +568,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["afternoon"],
   },
   {
+    clip: "29",
     jp: "今日のこと、日本語でひとこと言える？「楽しかった」でもいいよ。",
     reading: "kyō no koto, nihongo de hitokoto ieru? \"tanoshikatta\" demo ii yo",
     en: "One line about today, in Japanese? “It was fun” counts.",
@@ -544,6 +577,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["evening"],
   },
   {
+    clip: "30",
     jp: "寝る前に、好きな文字をひとつ書いてみない？",
     reading: "neru mae ni, suki na moji o hitotsu kaite minai?",
     en: "Before bed, want to write one character you love?",
@@ -552,6 +586,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     periods: ["night"],
   },
   {
+    clip: "31",
     jp: "しーっ。星が寝てるから、小声で勉強しよ。",
     reading: "shī. hoshi ga neteru kara, kogoe de benkyō shiyo",
     en: "Shh. The stars are asleep, so let's study in whispers.",
@@ -561,6 +596,7 @@ export const POKE_LINES: readonly PokeLine[] = [
   },
   // ── Only when tapped again and again ──
   {
+    clip: "32",
     jp: "ちょ、ちょっと！帽子が落ちちゃう！",
     reading: "cho, chotto! bōshi ga ochichau!",
     en: "W-wait! My hat's going to fall off!",
@@ -569,6 +605,7 @@ export const POKE_LINES: readonly PokeLine[] = [
     fluster: true,
   },
   {
+    clip: "33",
     jp: "連打は禁止です！…漢字の練習なら、いくらでもいいけど。",
     reading: "renda wa kinshi desu! …kanji no renshū nara, ikura demo ii kedo",
     en: "No rapid-fire tapping! …Kanji practice, though, as much as you like.",
