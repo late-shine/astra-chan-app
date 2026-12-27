@@ -17,6 +17,11 @@ def load(path):
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
+def soft_limit(data, knee=0.7, ceiling=0.97):
+    """Round off only the peaks above the knee, so a raised quiet voice does not clip."""
+    size, room = np.abs(data), ceiling - knee
+    return np.where(size > knee, np.sign(data) * (knee + room * np.tanh((size - knee) / room)), data).astype(np.float32)
+
 def phrases(path, length):
     """Spoken stretches between pauses of at least 0.35 s."""
     log = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "silencedetect=noise=-40dB:d=0.35", "-f", "null", "-"],
@@ -38,6 +43,8 @@ def build(spec_path, folder):
     for key, source in spec["sources"].items():
         path = Path(folder) / source["file"]
         audio[key] = load(path) * 10 ** (source.get("gain_db", 0) / 20)
+        if source.get("limit"):
+            audio[key] = soft_limit(audio[key])
         segments[key] = phrases(path, len(audio[key]) / RATE)
 
     def track(name, order):

@@ -1,0 +1,3062 @@
+{
+ "id": "lesson-11",
+ "title": "Lesson 11: The missing shadow · elevenlabs.io",
+ "sources": {
+  "A+1.5": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "A-1": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "A-0.5": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "A+0.5": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "A+0": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "A+1": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "A+3.5": {
+   "file": "01-astra-opening.mp3",
+   "gain_db": 3.5,
+   "limit": true
+  },
+  "Y+6": {
+   "file": "07-yuki.mp3",
+   "gain_db": 6.0,
+   "limit": true
+  },
+  "T-1": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "Y+4": {
+   "file": "07-yuki.mp3",
+   "gain_db": 4.0,
+   "limit": true
+  },
+  "T+3.5": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 3.5,
+   "limit": true
+  },
+  "T+0": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "S+7.5": {
+   "file": "08-sora.mp3",
+   "gain_db": 7.5,
+   "limit": true
+  },
+  "Y+7.5": {
+   "file": "07-yuki.mp3",
+   "gain_db": 7.5,
+   "limit": true
+  },
+  "T+1.5": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "B+0.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "T+5": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 5.0,
+   "limit": true
+  },
+  "T+1": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "Y+4.5": {
+   "file": "07-yuki.mp3",
+   "gain_db": 4.5,
+   "limit": true
+  },
+  "K-0.5": {
+   "file": "09-kage..mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "K+0.5": {
+   "file": "09-kage..mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "T-3.5": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": -3.5,
+   "limit": true
+  },
+  "K-1": {
+   "file": "09-kage..mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "S+6": {
+   "file": "08-sora.mp3",
+   "gain_db": 6.0,
+   "limit": true
+  },
+  "T+4": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 4.0,
+   "limit": true
+  },
+  "B+1.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "B+0": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "B-0.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "B-2": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -2.0,
+   "limit": true
+  },
+  "B-3.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -3.5,
+   "limit": true
+  },
+  "B+1": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "B-4": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -4.0,
+   "limit": true
+  },
+  "B-3": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -3.0,
+   "limit": true
+  },
+  "B-2.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -2.5,
+   "limit": true
+  },
+  "B+5.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 5.5,
+   "limit": true
+  },
+  "B+2.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": 2.5,
+   "limit": true
+  },
+  "B-1": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "B-1.5": {
+   "file": "02-astra-words.mp3",
+   "gain_db": -1.5,
+   "limit": true
+  },
+  "C+1": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "C+0.5": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "C+0": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "F+1": {
+   "file": "03-astra-grammar-fixed.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "C+2.5": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 2.5,
+   "limit": true
+  },
+  "C+1.5": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "C-0.5": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "C+2": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 2.0,
+   "limit": true
+  },
+  "C+3": {
+   "file": "03-astra-grammar.mp3",
+   "gain_db": 3.0,
+   "limit": true
+  },
+  "F+0": {
+   "file": "03-astra-grammar-fixed.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "D+3": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 3.0,
+   "limit": true
+  },
+  "D-0.5": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "D-1": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "D-2": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": -2.0,
+   "limit": true
+  },
+  "G+1.5": {
+   "file": "04-astra-practice-fixed.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "D+1": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "D-3.5": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": -3.5,
+   "limit": true
+  },
+  "D+0": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "D+0.5": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "D+2.5": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 2.5,
+   "limit": true
+  },
+  "D+2": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 2.0,
+   "limit": true
+  },
+  "D+1.5": {
+   "file": "04-astra-practice.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "G+0.5": {
+   "file": "04-astra-practice-fixed.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "G-1": {
+   "file": "04-astra-practice-fixed.mp3",
+   "gain_db": -1.0,
+   "limit": true
+  },
+  "G-1.5": {
+   "file": "04-astra-practice-fixed.mp3",
+   "gain_db": -1.5,
+   "limit": true
+  },
+  "E+1": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "Y+11.5": {
+   "file": "07-yuki.mp3",
+   "gain_db": 11.5,
+   "limit": true
+  },
+  "Y+7": {
+   "file": "07-yuki.mp3",
+   "gain_db": 7.0,
+   "limit": true
+  },
+  "K+6.5": {
+   "file": "09-kage..mp3",
+   "gain_db": 6.5,
+   "limit": true
+  },
+  "Y-0.5": {
+   "file": "07-yuki.mp3",
+   "gain_db": -0.5,
+   "limit": true
+  },
+  "K+1": {
+   "file": "09-kage..mp3",
+   "gain_db": 1.0,
+   "limit": true
+  },
+  "T+6.5": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 6.5,
+   "limit": true
+  },
+  "E+4": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 4.0,
+   "limit": true
+  },
+  "E+0": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "E+8.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 8.5,
+   "limit": true
+  },
+  "E+0.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "Y+3.5": {
+   "file": "07-yuki.mp3",
+   "gain_db": 3.5,
+   "limit": true
+  },
+  "K+0": {
+   "file": "09-kage..mp3",
+   "gain_db": 0.0,
+   "limit": true
+  },
+  "T+3": {
+   "file": "06-astra-story-lines.mp3",
+   "gain_db": 3.0,
+   "limit": true
+  },
+  "K+1.5": {
+   "file": "09-kage..mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "S+2": {
+   "file": "08-sora.mp3",
+   "gain_db": 2.0,
+   "limit": true
+  },
+  "S+5": {
+   "file": "08-sora.mp3",
+   "gain_db": 5.0,
+   "limit": true
+  },
+  "K+7": {
+   "file": "09-kage..mp3",
+   "gain_db": 7.0,
+   "limit": true
+  },
+  "E+1.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 1.5,
+   "limit": true
+  },
+  "E-3.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": -3.5,
+   "limit": true
+  },
+  "H+0.5": {
+   "file": "05-astra-hunt-challenge-answer-fixed.mp3",
+   "gain_db": 0.5,
+   "limit": true
+  },
+  "E+2": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 2.0,
+   "limit": true
+  },
+  "E+2.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 2.5,
+   "limit": true
+  },
+  "Y+13": {
+   "file": "07-yuki.mp3",
+   "gain_db": 13.0,
+   "limit": true
+  },
+  "E+3.5": {
+   "file": "05-astra-hunt-challenge-answer.mp3",
+   "gain_db": 3.5,
+   "limit": true
+  }
+ },
+ "clips": {
+  "a01": {
+   "source": "A+1.5",
+   "phrases": [
+    0,
+    3
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "こんばんは, scholar.",
+     "konbanwa · good evening"
+    ],
+    [
+     2,
+     3,
+     "Excuse me. It is winter, it is late, and I am wearing two pairs of socks."
+    ]
+   ]
+  },
+  "a02": {
+   "source": "A-1",
+   "phrases": [
+    4,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     4,
+     4,
+     "Welcome to Unit Three, lesson eleven."
+    ],
+    [
+     5,
+     5,
+     "Yuki is sleeping over, Sora is already asleep, and tonight you learn to say what you like."
+    ]
+   ]
+  },
+  "a03": {
+   "source": "A+1.5",
+   "phrases": [
+    6,
+    7
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     6,
+     7,
+     "Quick memory first. How do you ask, “Where is Sora?”"
+    ]
+   ]
+  },
+  "a04": {
+   "source": "A-0.5",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     8,
+     9,
+     "ソラさんは、どこにいますか。",
+     "Sora-san wa doko ni imasu ka · Where is Sora?"
+    ]
+   ]
+  },
+  "a05": {
+   "source": "A+0.5",
+   "phrases": [
+    10,
+    11
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     10,
+     11,
+     "Next. “I drink tea.”"
+    ]
+   ]
+  },
+  "a06": {
+   "source": "A+0.5",
+   "phrases": [
+    12,
+    12
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     12,
+     12,
+     "おちゃを、のみます。",
+     "ocha o nomimasu · I drink tea."
+    ]
+   ]
+  },
+  "a07": {
+   "source": "A+0",
+   "phrases": [
+    13,
+    14
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     13,
+     14,
+     "Last one. “I am going home with Yuki.”"
+    ]
+   ]
+  },
+  "a08": {
+   "source": "A+1",
+   "phrases": [
+    15,
+    16
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     15,
+     16,
+     "ユキさんと、うちへかえります。",
+     "Yuki-san to uchi e kaerimasu · I am going home with Yuki."
+    ]
+   ]
+  },
+  "a09": {
+   "source": "A+0",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 0.01,
+   "captions": [
+    [
+     17,
+     17,
+     "Your memory is wide awake. More awake than me."
+    ]
+   ]
+  },
+  "a09_2": {
+   "source": "A+3.5",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     18,
+     18,
+     "Now come inside and just listen. Don’t worry if you miss words."
+    ]
+   ]
+  },
+  "t01": {
+   "source": "Y+6",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     0,
+     "こんばんは！ さむい、さむい！ おじゃまします。",
+     "konbanwa! samui, samui! ojama shimasu · Good evening! So cold! Excuse me for coming in."
+    ]
+   ]
+  },
+  "t02": {
+   "source": "T-1",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     1,
+     "ユキさん！ どうぞ、どうぞ。こたつは、ここです。",
+     "Yuki-san! douzo, douzo. kotatsu wa koko desu · Yuki! Come in. The kotatsu is here."
+    ]
+   ]
+  },
+  "t03": {
+   "source": "Y+4",
+   "phrases": [
+    1,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     1,
+     2,
+     "こたつ！ わたしは、こたつがだいすきです。",
+     "kotatsu! watashi wa kotatsu ga daisuki desu · A kotatsu! I love kotatsu."
+    ]
+   ]
+  },
+  "t04": {
+   "source": "T+3.5",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     2,
+     "わたしも、こたつがすきです。",
+     "watashi mo kotatsu ga suki desu · I like the kotatsu too."
+    ],
+    [
+     3,
+     3,
+     "ふとんも、だいすきです。",
+     "futon mo daisuki desu · I love my futon as well."
+    ]
+   ]
+  },
+  "t05": {
+   "source": "T+0",
+   "phrases": [
+    4,
+    4
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     4,
+     4,
+     "ユキさん、みかんはすきですか。",
+     "Yuki-san, mikan wa suki desu ka · Yuki, do you like mandarins?"
+    ]
+   ]
+  },
+  "t06": {
+   "source": "Y+6",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     3,
+     3,
+     "はい、すきです！",
+     "hai, suki desu · Yes, I do!"
+    ],
+    [
+     4,
+     4,
+     "ソラさんは、なにがすきですか。",
+     "Sora-san wa nani ga suki desu ka · Sora, what do you like?"
+    ]
+   ]
+  },
+  "t07": {
+   "source": "S+7.5",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     1,
+     "おひるねが… すきです。にゃあ。",
+     "ohirune ga… suki desu. nyaa · I like… naps. Meow."
+    ]
+   ]
+  },
+  "t08": {
+   "source": "Y+7.5",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     5,
+     6,
+     "アストラさん、これは、なんの本ですか。",
+     "Asutora-san, kore wa nan no hon desu ka · Astra, what book is this?"
+    ]
+   ]
+  },
+  "t09": {
+   "source": "T+1.5",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     5,
+     5,
+     "まほうの本です。",
+     "mahou no hon desu · It is a book of magic."
+    ]
+   ]
+  },
+  "t10": {
+   "source": "Y+4",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     7,
+     "わたしは、まほうがだいすきです！",
+     "watashi wa mahou ga daisuki desu · I love magic!"
+    ]
+   ]
+  },
+  "a10": {
+   "source": "B+0.5",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     2,
+     "So I will teach her one tiny lantern spell. Very small. Very safe. What could possibly go wrong?"
+    ]
+   ]
+  },
+  "t11": {
+   "source": "T+5",
+   "phrases": [
+    6,
+    8
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     6,
+     8,
+     "ひかり、ひかり、ほしのひかり…",
+     "hikari, hikari, hoshi no hikari · Light, light, starlight…"
+    ]
+   ]
+  },
+  "t11_2": {
+   "source": "T+1",
+   "phrases": [
+    9,
+    10
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     9,
+     10,
+     "ハ… ハ… ハックション！",
+     "hakkushon · Achoo!"
+    ]
+   ]
+  },
+  "t12": {
+   "source": "Y+4.5",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     8,
+     9,
+     "えっ！？ ソラさんの影が…！",
+     "e!? Sora-san no kage ga… · What?! Sora’s shadow…!"
+    ]
+   ]
+  },
+  "t13": {
+   "source": "K-0.5",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     0,
+     0,
+     "じゆうです！！ わたしは、影です！",
+     "jiyuu desu! watashi wa kage desu · Freedom!! I am a shadow!"
+    ]
+   ]
+  },
+  "t14": {
+   "source": "K+0.5",
+   "phrases": [
+    1,
+    1
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     1,
+     1,
+     "おひるねは、すきじゃないです。ぜんぜん、すきじゃないです！",
+     "ohirune wa suki ja nai desu. zenzen suki ja nai desu · I do not like naps. Not at all!"
+    ]
+   ]
+  },
+  "t15": {
+   "source": "K+0.5",
+   "phrases": [
+    2,
+    2
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     2,
+     2,
+     "わたしは、雪がすきです！ くつしたがすきです！ ドラマがだいすきです！",
+     "watashi wa yuki ga suki desu! kutsushita ga suki desu! dorama ga daisuki desu · I like snow! I like socks! I love drama!"
+    ]
+   ]
+  },
+  "t16": {
+   "source": "T-3.5",
+   "phrases": [
+    11,
+    11
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     11,
+     11,
+     "まって！ 影さん！",
+     "matte! kage-san · Wait! Shadow!"
+    ]
+   ]
+  },
+  "t17": {
+   "source": "K-1",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     3,
+     3,
+     "まちません！ さようなら！",
+     "machimasen! sayounara · I will not wait! Goodbye!"
+    ]
+   ]
+  },
+  "t18": {
+   "source": "S+6",
+   "phrases": [
+    2,
+    3
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     2,
+     3,
+     "いってらっしゃい… おやすみなさい。",
+     "itterasshai… oyasuminasai · See you… good night."
+    ]
+   ]
+  },
+  "t19": {
+   "source": "T+4",
+   "phrases": [
+    12,
+    12
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     12,
+     12,
+     "…くしゅん。",
+     "kushun · a tiny sneeze"
+    ]
+   ]
+  },
+  "a11": {
+   "source": "B+1.5",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     3,
+     4,
+     "So. Sora’s shadow has run away, and Sora has gone back to sleep. Before we chase it, let’s learn the words."
+    ]
+   ]
+  },
+  "b01": {
+   "source": "B+0",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     5,
+     "New words. Listen to each one twice. First, the two stars of tonight."
+    ]
+   ]
+  },
+  "b02": {
+   "source": "B-0.5",
+   "phrases": [
+    6,
+    8
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     6,
+     7,
+     "すき。 すき。",
+     "suki · liked"
+    ],
+    [
+     8,
+     8,
+     "Like. Something you are fond of."
+    ]
+   ]
+  },
+  "b03": {
+   "source": "B-2",
+   "phrases": [
+    9,
+    11
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     9,
+     10,
+     "だいすき。 だいすき。",
+     "daisuki · loved"
+    ],
+    [
+     11,
+     11,
+     "Love. A very big “like”."
+    ]
+   ]
+  },
+  "b04": {
+   "source": "B-3.5",
+   "phrases": [
+    12,
+    13
+   ],
+   "silence_after": 0.21,
+   "captions": [
+    [
+     12,
+     13,
+     "影。 影。",
+     "kage · shadow"
+    ]
+   ]
+  },
+  "b04_2": {
+   "source": "B+1",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     14,
+     14,
+     "A shadow. Ours has opinions."
+    ]
+   ]
+  },
+  "b05": {
+   "source": "B-2",
+   "phrases": [
+    15,
+    17
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     15,
+     16,
+     "雪。 雪。",
+     "yuki · snow"
+    ],
+    [
+     17,
+     17,
+     "Snow. Yes, it sounds like Yuki."
+    ]
+   ]
+  },
+  "b06": {
+   "source": "B+1",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     18,
+     18,
+     "Now, things you find in a warm house in winter."
+    ]
+   ]
+  },
+  "b07": {
+   "source": "B+0",
+   "phrases": [
+    19,
+    21
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     19,
+     20,
+     "こたつ。 こたつ。",
+     "kotatsu"
+    ],
+    [
+     21,
+     21,
+     "A low table with a heater and a blanket. Easy to enter, hard to leave."
+    ]
+   ]
+  },
+  "b08": {
+   "source": "B-3.5",
+   "phrases": [
+    22,
+    23
+   ],
+   "silence_after": 0.15,
+   "captions": [
+    [
+     22,
+     23,
+     "ふとん。 ふとん。",
+     "futon"
+    ]
+   ]
+  },
+  "b08_2": {
+   "source": "B-0.5",
+   "phrases": [
+    24,
+    24
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     24,
+     24,
+     "Japanese bedding, spread on the floor."
+    ]
+   ]
+  },
+  "b09": {
+   "source": "B-3.5",
+   "phrases": [
+    25,
+    26
+   ],
+   "silence_after": 0.14,
+   "captions": [
+    [
+     25,
+     26,
+     "みかん。 みかん。",
+     "mikan"
+    ]
+   ]
+  },
+  "b09_2": {
+   "source": "B-0.5",
+   "phrases": [
+    27,
+    27
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     27,
+     27,
+     "A mandarin orange, the best friend of every kotatsu."
+    ]
+   ]
+  },
+  "b10": {
+   "source": "B+0.5",
+   "phrases": [
+    28,
+    30
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     28,
+     29,
+     "くつした。 くつした。",
+     "kutsushita"
+    ],
+    [
+     30,
+     30,
+     "Socks."
+    ]
+   ]
+  },
+  "b11": {
+   "source": "B+0",
+   "phrases": [
+    31,
+    33
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     31,
+     32,
+     "まほう。 まほう。",
+     "mahou"
+    ],
+    [
+     33,
+     33,
+     "Magic."
+    ]
+   ]
+  },
+  "b12": {
+   "source": "B-4",
+   "phrases": [
+    34,
+    35
+   ],
+   "silence_after": 0.1,
+   "captions": [
+    [
+     34,
+     35,
+     "おひるね。 おひるね。",
+     "ohirune"
+    ]
+   ]
+  },
+  "b12_2": {
+   "source": "B+1",
+   "phrases": [
+    36,
+    36
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     36,
+     36,
+     "A nap in the daytime. Sora’s full time job."
+    ]
+   ]
+  },
+  "b13": {
+   "source": "B+0.5",
+   "phrases": [
+    37,
+    39
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     37,
+     38,
+     "そと。 そと。",
+     "soto"
+    ],
+    [
+     39,
+     39,
+     "Outside."
+    ]
+   ]
+  },
+  "b14": {
+   "source": "B+0.5",
+   "phrases": [
+    40,
+    40
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     40,
+     40,
+     "And some words for your own home."
+    ]
+   ]
+  },
+  "b15": {
+   "source": "B-3",
+   "phrases": [
+    41,
+    43
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     41,
+     42,
+     "さむい。 さむい。",
+     "samui"
+    ],
+    [
+     43,
+     43,
+     "Cold. When the weather bites, say さむいです。"
+    ]
+   ]
+  },
+  "b16": {
+   "source": "B-2.5",
+   "phrases": [
+    44,
+    45
+   ],
+   "silence_after": 0.07,
+   "captions": [
+    [
+     44,
+     45,
+     "ねむい。 ねむい。",
+     "nemui"
+    ]
+   ]
+  },
+  "b16_2": {
+   "source": "B+5.5",
+   "phrases": [
+    46,
+    47
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     46,
+     46,
+     "Sleepy."
+    ],
+    [
+     47,
+     47,
+     "ねむいです。",
+     "nemui desu · I am sleepy."
+    ]
+   ]
+  },
+  "b17": {
+   "source": "B-2.5",
+   "phrases": [
+    48,
+    49
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     48,
+     49,
+     "おじゃまします。 おじゃまします。",
+     "ojama shimasu"
+    ]
+   ]
+  },
+  "b17_2": {
+   "source": "B+2.5",
+   "phrases": [
+    50,
+    50
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     50,
+     50,
+     "Say this when you step into someone’s home. It means, sorry to disturb you."
+    ]
+   ]
+  },
+  "b18": {
+   "source": "B-2.5",
+   "phrases": [
+    51,
+    52
+   ],
+   "silence_after": 0.16,
+   "captions": [
+    [
+     51,
+     52,
+     "おやすみなさい。 おやすみなさい。",
+     "oyasuminasai"
+    ]
+   ]
+  },
+  "b18_2": {
+   "source": "B+1",
+   "phrases": [
+    53,
+    53
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     53,
+     53,
+     "Good night."
+    ]
+   ]
+  },
+  "b19": {
+   "source": "B-1",
+   "phrases": [
+    54,
+    56
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     54,
+     55,
+     "まって。 まって。",
+     "matte"
+    ],
+    [
+     56,
+     56,
+     "Wait!"
+    ]
+   ]
+  },
+  "b20": {
+   "source": "B-1.5",
+   "phrases": [
+    57,
+    59
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     57,
+     58,
+     "ぜんぜん。 ぜんぜん。",
+     "zenzen"
+    ],
+    [
+     59,
+     59,
+     "Not at all. Use it with a “no” sentence."
+    ]
+   ]
+  },
+  "g01": {
+   "source": "C+1",
+   "phrases": [
+    0,
+    4
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     2,
+     "Now the heart of tonight, saying what you like. You need すき, and one tiny particle."
+    ],
+    [
+     3,
+     4,
+     "が。 が。",
+     "ga"
+    ]
+   ]
+  },
+  "g02": {
+   "source": "C+0.5",
+   "phrases": [
+    5,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     6,
+     "Imagine a diary. は writes a name at the top of the page."
+    ],
+    [
+     7,
+     7,
+     "が draws a little heart around the thing that person likes."
+    ]
+   ]
+  },
+  "g03": {
+   "source": "C+0",
+   "phrases": [
+    8,
+    9
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     8,
+     9,
+     "わたしは、みかんがすきです。",
+     "watashi wa mikan ga suki desu · I like mandarins."
+    ]
+   ]
+  },
+  "g04": {
+   "source": "F+1",
+   "phrases": [
+    0,
+    4
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     1,
+     "At the top of the page, わたし."
+    ],
+    [
+     2,
+     2,
+     "A heart around みかん."
+    ],
+    [
+     3,
+     4,
+     "Then すきです. I like mandarins."
+    ]
+   ]
+  },
+  "g05": {
+   "source": "C+1",
+   "phrases": [
+    15,
+    16
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     15,
+     15,
+     "こたつがすきです。",
+     "kotatsu ga suki desu · I like kotatsu."
+    ],
+    [
+     16,
+     16,
+     "ねこがすきです。",
+     "neko ga suki desu · I like cats."
+    ]
+   ]
+  },
+  "g06": {
+   "source": "C+2.5",
+   "phrases": [
+    17,
+    17
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     17,
+     17,
+     "Careful, here is a trap. In English, “like” feels like an action. In Japanese, すき is closer to “lovable”. It describes the thing. So we don’t use を."
+    ]
+   ]
+  },
+  "g07": {
+   "source": "C+0.5",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     18,
+     18,
+     "みかんを、たべます。",
+     "mikan o tabemasu · I eat a mandarin."
+    ]
+   ]
+  },
+  "g08": {
+   "source": "C+1.5",
+   "phrases": [
+    19,
+    19
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     19,
+     19,
+     "みかんが、すきです。",
+     "mikan ga suki desu · I like mandarins."
+    ]
+   ]
+  },
+  "g09": {
+   "source": "C+1.5",
+   "phrases": [
+    20,
+    21
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     20,
+     20,
+     "Eating is something you do, so it takes を."
+    ],
+    [
+     21,
+     21,
+     "Liking is a heart around something, so it takes が."
+    ]
+   ]
+  },
+  "g10": {
+   "source": "C-0.5",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     22,
+     22,
+     "ユキさんは、雪がすきです。",
+     "Yuki-san wa yuki ga suki desu · Yuki likes snow."
+    ]
+   ]
+  },
+  "g11": {
+   "source": "C+1",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     23,
+     23,
+     "Yes. Yuki likes yuki. She has heard that joke many times."
+    ]
+   ]
+  },
+  "g12": {
+   "source": "C+0",
+   "phrases": [
+    24,
+    24
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     24,
+     24,
+     "For a very big heart, swap in だいすき."
+    ]
+   ]
+  },
+  "g13": {
+   "source": "C+1",
+   "phrases": [
+    25,
+    25
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     25,
+     25,
+     "影は、くつしたがだいすきです。",
+     "kage wa kutsushita ga daisuki desu · The shadow loves socks."
+    ]
+   ]
+  },
+  "g14": {
+   "source": "C+2",
+   "phrases": [
+    26,
+    26
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     26,
+     26,
+     "To ask, add か at the end, just like lesson two."
+    ]
+   ]
+  },
+  "g15": {
+   "source": "C+0",
+   "phrases": [
+    27,
+    27
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     27,
+     27,
+     "こたつがすきですか。",
+     "kotatsu ga suki desu ka · Do you like kotatsu?"
+    ]
+   ]
+  },
+  "g16": {
+   "source": "C+2",
+   "phrases": [
+    28,
+    28
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     28,
+     28,
+     "はい、すきです。",
+     "hai, suki desu · Yes, I do."
+    ]
+   ]
+  },
+  "g17": {
+   "source": "C+2.5",
+   "phrases": [
+    29,
+    29
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     29,
+     29,
+     "いいえ、すきじゃないです。",
+     "iie, suki ja nai desu · No, I don’t."
+    ]
+   ]
+  },
+  "g18": {
+   "source": "C+3",
+   "phrases": [
+    30,
+    30
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     30,
+     30,
+     "You already know じゃないです. It still works. And here is a secret. In a “no” sentence, people often trade が for は. It sounds natural."
+    ]
+   ]
+  },
+  "g19": {
+   "source": "C+0",
+   "phrases": [
+    31,
+    31
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     31,
+     31,
+     "おひるねは、すきじゃないです。",
+     "ohirune wa suki ja nai desu · I don’t like naps."
+    ]
+   ]
+  },
+  "g20": {
+   "source": "C+1.5",
+   "phrases": [
+    32,
+    32
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     32,
+     32,
+     "To ask what someone likes, put なに where the thing would go."
+    ]
+   ]
+  },
+  "g21": {
+   "source": "C+1",
+   "phrases": [
+    33,
+    33
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     33,
+     33,
+     "なにが、すきですか。",
+     "nani ga suki desu ka · What do you like?"
+    ]
+   ]
+  },
+  "g22": {
+   "source": "C+2",
+   "phrases": [
+    34,
+    34
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     34,
+     34,
+     "Before, you said なにを, because eating is an action. Now it’s なにが."
+    ]
+   ]
+  },
+  "g23": {
+   "source": "F+0",
+   "phrases": [
+    5,
+    7
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     5,
+     7,
+     "One last trick. Remember も, meaning “too”? It can stand where が was."
+    ]
+   ]
+  },
+  "g24": {
+   "source": "C+0",
+   "phrases": [
+    36,
+    37
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     36,
+     36,
+     "みかんがすきです。",
+     "mikan ga suki desu · I like mandarins."
+    ],
+    [
+     37,
+     37,
+     "こたつも、すきです。",
+     "kotatsu mo suki desu · I like kotatsu too."
+    ]
+   ]
+  },
+  "p01": {
+   "source": "D+3",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 0.52,
+   "captions": [
+    [
+     0,
+     2,
+     "Game time. It’s called, heart or no heart. I ask, and you answer honestly."
+    ]
+   ]
+  },
+  "p01_2": {
+   "source": "D-0.5",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     3,
+     4,
+     "はい、すきです。 Or, いいえ、すきじゃないです。",
+     "hai, suki desu · iie, suki ja nai desu"
+    ]
+   ]
+  },
+  "q1": {
+   "source": "D-0.5",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     5,
+     5,
+     "雪がすきですか。",
+     "yuki ga suki desu ka · Do you like snow?"
+    ]
+   ]
+  },
+  "q2": {
+   "source": "D-1",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     6,
+     6,
+     "みかんがすきですか。",
+     "mikan ga suki desu ka · Do you like mandarins?"
+    ]
+   ]
+  },
+  "q3": {
+   "source": "D-2",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     7,
+     7,
+     "おひるねがすきですか。",
+     "ohirune ga suki desu ka · Do you like naps?"
+    ]
+   ]
+  },
+  "q4": {
+   "source": "D-2",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 3.5,
+   "captions": [
+    [
+     8,
+     8,
+     "さかながすきですか。",
+     "sakana ga suki desu ka · Do you like fish?"
+    ]
+   ]
+  },
+  "q5": {
+   "source": "G+1.5",
+   "phrases": [
+    0,
+    0
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     0,
+     0,
+     "If you said no to fish, don’t tell Sora."
+    ]
+   ]
+  },
+  "s01": {
+   "source": "D+1",
+   "phrases": [
+    10,
+    14
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     10,
+     11,
+     "Now build with me. I give the pieces, you say the sentence."
+    ],
+    [
+     12,
+     14,
+     "Sora. Fish. Love."
+    ]
+   ]
+  },
+  "s02": {
+   "source": "D-3.5",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     15,
+     15,
+     "ソラさんは、さかながだいすきです。",
+     "Sora-san wa sakana ga daisuki desu · Sora loves fish."
+    ]
+   ]
+  },
+  "s03": {
+   "source": "D+1",
+   "phrases": [
+    16,
+    19
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     16,
+     19,
+     "Next. Yuki. Magic. Like."
+    ]
+   ]
+  },
+  "s04": {
+   "source": "D-2",
+   "phrases": [
+    20,
+    20
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     20,
+     20,
+     "ユキさんは、まほうがすきです。",
+     "Yuki-san wa mahou ga suki desu · Yuki likes magic."
+    ]
+   ]
+  },
+  "s05": {
+   "source": "D+1",
+   "phrases": [
+    21,
+    21
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     21,
+     21,
+     "Last one. Ask me what I like."
+    ]
+   ]
+  },
+  "s06": {
+   "source": "D-0.5",
+   "phrases": [
+    22,
+    22
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     22,
+     22,
+     "アストラさんは、なにがすきですか。",
+     "Asutora-san wa nani ga suki desu ka · Astra, what do you like?"
+    ]
+   ]
+  },
+  "s07": {
+   "source": "D-0.5",
+   "phrases": [
+    23,
+    23
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     23,
+     23,
+     "星がすきです。ふとんも、だいすきです。",
+     "hoshi ga suki desu. futon mo daisuki desu · I like stars. I love my futon too."
+    ]
+   ]
+  },
+  "r00": {
+   "source": "D+0",
+   "phrases": [
+    24,
+    24
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     24,
+     24,
+     "Repeat after me."
+    ]
+   ]
+  },
+  "r1": {
+   "source": "D-0.5",
+   "phrases": [
+    25,
+    26
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     25,
+     26,
+     "わたしは、こたつがすきです。",
+     "watashi wa kotatsu ga suki desu · I like kotatsu."
+    ]
+   ]
+  },
+  "r2": {
+   "source": "D+1",
+   "phrases": [
+    27,
+    27
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     27,
+     27,
+     "雪がだいすきです。",
+     "yuki ga daisuki desu · I love snow."
+    ]
+   ]
+  },
+  "r3": {
+   "source": "D+0.5",
+   "phrases": [
+    28,
+    28
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     28,
+     28,
+     "なにがすきですか。",
+     "nani ga suki desu ka · What do you like?"
+    ]
+   ]
+  },
+  "r4": {
+   "source": "D+2.5",
+   "phrases": [
+    29,
+    29
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     29,
+     29,
+     "いいえ、すきじゃないです。",
+     "iie, suki ja nai desu · No, I don’t."
+    ]
+   ]
+  },
+  "r5": {
+   "source": "D+2",
+   "phrases": [
+    30,
+    30
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     30,
+     30,
+     "みかんも、すきです。",
+     "mikan mo suki desu · I like mandarins too."
+    ]
+   ]
+  },
+  "r6": {
+   "source": "D+0",
+   "phrases": [
+    31,
+    31
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     31,
+     31,
+     "おやすみなさい。",
+     "oyasuminasai · Good night."
+    ]
+   ]
+  },
+  "y01": {
+   "source": "D+1.5",
+   "phrases": [
+    32,
+    34
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     32,
+     34,
+     "Your turn. Tell me one thing you truly like. Name it, then がすきです。"
+    ]
+   ]
+  },
+  "y02": {
+   "source": "D+1.5",
+   "phrases": [
+    35,
+    35
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     35,
+     35,
+     "Now one thing you don’t like. Name it, then は すきじゃないです。"
+    ]
+   ]
+  },
+  "y03": {
+   "source": "D+1.5",
+   "phrases": [
+    36,
+    36
+   ],
+   "silence_after": 7,
+   "captions": [
+    [
+     36,
+     36,
+     "And ask me what I like."
+    ]
+   ]
+  },
+  "y04": {
+   "source": "D+0.5",
+   "phrases": [
+    37,
+    37
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     37,
+     37,
+     "Lovely. You just had a real winter night chat, in Japanese."
+    ]
+   ]
+  },
+  "w01": {
+   "source": "G+0.5",
+   "phrases": [
+    1,
+    2
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     1,
+     2,
+     "A tongue twister for our guest, just for listening. It means, the guest next door eats lots of persimmons."
+    ]
+   ]
+  },
+  "w02": {
+   "source": "G-1",
+   "phrases": [
+    3,
+    3
+   ],
+   "silence_after": 3,
+   "captions": [
+    [
+     3,
+     3,
+     "となりのきゃくは、よくかきくうきゃくだ。",
+     "tonari no kyaku wa yoku kaki kuu kyaku da"
+    ]
+   ]
+  },
+  "w03": {
+   "source": "G-1.5",
+   "phrases": [
+    4,
+    6
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     4,
+     6,
+     "となりのきゃくはよくかきくうきゃくだ！ ×3",
+     "×3, fast"
+    ]
+   ]
+  },
+  "h00": {
+   "source": "E+1",
+   "phrases": [
+    0,
+    2
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     2,
+     "Chapter two, the hunt. We know what the shadow likes, so we know where to look."
+    ]
+   ]
+  },
+  "h01": {
+   "source": "T+3.5",
+   "phrases": [
+    13,
+    14
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     13,
+     13,
+     "影は、くつしたがすきです。",
+     "kage wa kutsushita ga suki desu · The shadow likes socks."
+    ],
+    [
+     14,
+     14,
+     "くつしたは、どこにありますか。",
+     "kutsushita wa doko ni arimasu ka · Where are the socks?"
+    ]
+   ]
+  },
+  "h02": {
+   "source": "Y+11.5",
+   "phrases": [
+    10,
+    10
+   ],
+   "silence_after": 0.1,
+   "captions": [
+    [
+     10,
+     10,
+     "ふとんの下にあります。",
+     "futon no shita ni arimasu · They are under the futon."
+    ]
+   ]
+  },
+  "h02_2": {
+   "source": "Y+7",
+   "phrases": [
+    11,
+    13
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     11,
+     13,
+     "あれ？ くつしたは、ありません！",
+     "are? kutsushita wa arimasen · Huh? No socks!"
+    ]
+   ]
+  },
+  "h03": {
+   "source": "T+1",
+   "phrases": [
+    15,
+    15
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     15,
+     15,
+     "影さん、ふとんの下にいますか。",
+     "kage-san, futon no shita ni imasu ka · Shadow, are you under the futon?"
+    ]
+   ]
+  },
+  "h04": {
+   "source": "K+6.5",
+   "phrases": [
+    4,
+    4
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     4,
+     4,
+     "いいえ、いません。",
+     "iie, imasen · No, I am not."
+    ]
+   ]
+  },
+  "h05": {
+   "source": "Y-0.5",
+   "phrases": [
+    14,
+    14
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     14,
+     14,
+     "います！",
+     "imasu · It is!"
+    ]
+   ]
+  },
+  "h06": {
+   "source": "K+1",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     5,
+     5,
+     "わたしは、くつしたがだいすきです！ くつしたと、けっこんします！",
+     "watashi wa kutsushita ga daisuki desu! kutsushita to kekkon shimasu · I love this sock! I will marry this sock!"
+    ]
+   ]
+  },
+  "h07": {
+   "source": "T+6.5",
+   "phrases": [
+    16,
+    17
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     16,
+     17,
+     "えっ…",
+     "e… · What…"
+    ]
+   ]
+  },
+  "h08": {
+   "source": "E+4",
+   "phrases": [
+    3,
+    4
+   ],
+   "silence_after": 4,
+   "captions": [
+    [
+     3,
+     4,
+     "Two quick questions. Where was the shadow? And whom will it marry?"
+    ]
+   ]
+  },
+  "h09": {
+   "source": "E+0",
+   "phrases": [
+    5,
+    6
+   ],
+   "silence_after": 0.3,
+   "captions": [
+    [
+     5,
+     6,
+     "Under the futon. And a sock."
+    ]
+   ]
+  },
+  "h09_2": {
+   "source": "E+8.5",
+   "phrases": [
+    7,
+    7
+   ],
+   "silence_after": 1.5,
+   "captions": [
+    [
+     7,
+     7,
+     "I hope they are very happy."
+    ]
+   ]
+  },
+  "c01": {
+   "source": "E+0.5",
+   "phrases": [
+    8,
+    8
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     8,
+     8,
+     "Challenge time! The shadow has climbed up to the window, wearing one sock. Find out three things."
+    ]
+   ]
+  },
+  "c02": {
+   "source": "E+1",
+   "phrases": [
+    9,
+    11
+   ],
+   "silence_after": 2,
+   "captions": [
+    [
+     9,
+     11,
+     "What does Sora like? What does the shadow not like? And where is the shadow going?"
+    ]
+   ]
+  },
+  "x1": {
+   "source": "Y+3.5",
+   "phrases": [
+    15,
+    16
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     15,
+     16,
+     "影さん、まって！ なにがすきですか。",
+     "kage-san, matte! nani ga suki desu ka · Shadow, wait! What do you like?"
+    ]
+   ]
+  },
+  "x2": {
+   "source": "K+0",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     6,
+     6,
+     "雪がすきです！ ドラマも、すきです！",
+     "yuki ga suki desu! dorama mo suki desu · I like snow! Drama too!"
+    ]
+   ]
+  },
+  "x3": {
+   "source": "T+3",
+   "phrases": [
+    18,
+    18
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     18,
+     18,
+     "うちは、すきですか。",
+     "uchi wa suki desu ka · Do you like home?"
+    ]
+   ]
+  },
+  "x4": {
+   "source": "K+1.5",
+   "phrases": [
+    7,
+    8
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     7,
+     8,
+     "うちは、すきです。おひるねは、すきじゃないです！",
+     "uchi wa suki desu. ohirune wa suki ja nai desu · I like home. I do not like naps!"
+    ]
+   ]
+  },
+  "x5": {
+   "source": "T+3",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     19,
+     20,
+     "ソラさん… 影は、すきですか。",
+     "Sora-san… kage wa suki desu ka · Sora… do you like your shadow?"
+    ]
+   ]
+  },
+  "x6": {
+   "source": "S+2",
+   "phrases": [
+    4,
+    4
+   ],
+   "silence_after": 0.29,
+   "captions": [
+    [
+     4,
+     4,
+     "さかながすきです。",
+     "sakana ga suki desu · I like fish."
+    ]
+   ]
+  },
+  "x6_2": {
+   "source": "S+5",
+   "phrases": [
+    5,
+    5
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     5,
+     5,
+     "影も… すきです。",
+     "kage mo… suki desu · I like my shadow… too."
+    ]
+   ]
+  },
+  "x7": {
+   "source": "K+7",
+   "phrases": [
+    9,
+    11
+   ],
+   "silence_after": 0.38,
+   "captions": [
+    [
+     9,
+     11,
+     "えっ… わたし？",
+     "e… watashi? · Me?"
+    ]
+   ]
+  },
+  "x7_2": {
+   "source": "K+1",
+   "phrases": [
+    12,
+    12
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     12,
+     12,
+     "わたしも、ソラさんがすきです。",
+     "watashi mo Sora-san ga suki desu · I like Sora too."
+    ]
+   ]
+  },
+  "x8": {
+   "source": "K-1",
+   "phrases": [
+    13,
+    13
+   ],
+   "silence_after": 10,
+   "captions": [
+    [
+     13,
+     13,
+     "でも、そとへいきます！ さようなら！",
+     "demo, soto e ikimasu! sayounara · But I am going outside! Goodbye!"
+    ]
+   ]
+  },
+  "hint": {
+   "source": "E+1.5",
+   "phrases": [
+    12,
+    15
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     12,
+     15,
+     "Your hint. For likes, listen for が and も. For the thing not liked, listen for じゃないです. For the journey, listen for へ."
+    ]
+   ]
+  },
+  "z01": {
+   "source": "E-3.5",
+   "phrases": [
+    16,
+    16
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     16,
+     16,
+     "The answer!"
+    ]
+   ]
+  },
+  "z02": {
+   "source": "H+0.5",
+   "phrases": [
+    0,
+    1
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     0,
+     0,
+     "Sora likes fish, and she likes her shadow too."
+    ],
+    [
+     1,
+     1,
+     "影も、すきです。",
+     "kage mo suki desu · She likes her shadow too."
+    ]
+   ]
+  },
+  "z03": {
+   "source": "E+2",
+   "phrases": [
+    19,
+    20
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     19,
+     19,
+     "The shadow does not like naps."
+    ],
+    [
+     20,
+     20,
+     "おひるねは、すきじゃないです。",
+     "ohirune wa suki ja nai desu"
+    ]
+   ]
+  },
+  "z04": {
+   "source": "E+0",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     21,
+     21,
+     "And it is going outside."
+    ],
+    [
+     22,
+     22,
+     "そとへ。",
+     "soto e · outside"
+    ]
+   ]
+  },
+  "z05": {
+   "source": "E+0.5",
+   "phrases": [
+    23,
+    24
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     23,
+     24,
+     "Why も? Sora had already named one thing she likes, fish. So the next one gets も."
+    ]
+   ]
+  },
+  "z06": {
+   "source": "E+2.5",
+   "phrases": [
+    25,
+    27
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     25,
+     27,
+     "Tonight you learned すき and だいすき. が draws the heart. なにがすきですか asks, and すきじゃないです says no."
+    ]
+   ]
+  },
+  "z07": {
+   "source": "E+0.5",
+   "phrases": [
+    28,
+    28
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     28,
+     28,
+     "Well. The window is open, the shadow is gone, and Sora is still asleep. At least nothing else can go wrong."
+    ]
+   ]
+  },
+  "z08": {
+   "source": "Y+13",
+   "phrases": [
+    17,
+    18
+   ],
+   "silence_after": 0.8,
+   "captions": [
+    [
+     17,
+     18,
+     "アストラさん… アストラさんの影は、どこですか。",
+     "Asutora-san no kage wa doko desu ka · Astra… where is your shadow?"
+    ]
+   ]
+  },
+  "z09": {
+   "source": "T+3.5",
+   "phrases": [
+    21,
+    22
+   ],
+   "silence_after": 1.2,
+   "captions": [
+    [
+     21,
+     22,
+     "えっ？ わたしの影！？",
+     "e? watashi no kage · Huh? My shadow?!"
+    ]
+   ]
+  },
+  "z10": {
+   "source": "S+2",
+   "phrases": [
+    6,
+    6
+   ],
+   "silence_after": 1,
+   "captions": [
+    [
+     6,
+     6,
+     "にゃあ。",
+     "nyaa · meow"
+    ]
+   ]
+  },
+  "z11": {
+   "source": "E+3.5",
+   "phrases": [
+    29,
+    33
+   ],
+   "silence_after": 0,
+   "captions": [
+    [
+     29,
+     31,
+     "You remember that tiny second sneeze? I was hoping you didn’t. Next time, we find out who is out there in the snow."
+    ],
+    [
+     32,
+     33,
+     "おやすみなさい, scholar.",
+     "oyasuminasai · good night"
+    ]
+   ]
+  }
+ },
+ "main": [
+  "a01",
+  "a02",
+  "a03",
+  "a04",
+  "a05",
+  "a06",
+  "a07",
+  "a08",
+  "a09",
+  "a09_2",
+  "t01",
+  "t02",
+  "t03",
+  "t04",
+  "t05",
+  "t06",
+  "t07",
+  "t08",
+  "t09",
+  "t10",
+  "a10",
+  "t11",
+  "t11_2",
+  "t12",
+  "t13",
+  "t14",
+  "t15",
+  "t16",
+  "t17",
+  "t18",
+  "t19",
+  "a11",
+  "b01",
+  "b02",
+  "b03",
+  "b04",
+  "b04_2",
+  "b05",
+  "b06",
+  "b07",
+  "b08",
+  "b08_2",
+  "b09",
+  "b09_2",
+  "b10",
+  "b11",
+  "b12",
+  "b12_2",
+  "b13",
+  "b14",
+  "b15",
+  "b16",
+  "b16_2",
+  "b17",
+  "b17_2",
+  "b18",
+  "b18_2",
+  "b19",
+  "b20",
+  "g01",
+  "g02",
+  "g03",
+  "g04",
+  "g05",
+  "g06",
+  "g07",
+  "g08",
+  "g09",
+  "g10",
+  "g11",
+  "g12",
+  "g13",
+  "g14",
+  "g15",
+  "g16",
+  "g17",
+  "g18",
+  "g19",
+  "g20",
+  "g21",
+  "g22",
+  "g23",
+  "g24",
+  "p01",
+  "p01_2",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5",
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07",
+  "r00",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "y01",
+  "y02",
+  "y03",
+  "y04",
+  "w01",
+  "w02",
+  "w03",
+  "h00",
+  "h01",
+  "h02",
+  "h02_2",
+  "h03",
+  "h04",
+  "h05",
+  "h06",
+  "h07",
+  "h08",
+  "h09",
+  "h09_2",
+  "c01",
+  "c02",
+  "x1",
+  "x2",
+  "x3",
+  "x4",
+  "x5",
+  "x6",
+  "x6_2",
+  "x7",
+  "x7_2",
+  "x8",
+  "z01",
+  "z02",
+  "z03",
+  "z04",
+  "z05",
+  "z06",
+  "z07",
+  "z08",
+  "z09",
+  "z10",
+  "z11"
+ ],
+ "hint": [
+  "x1",
+  "x2",
+  "x3",
+  "x4",
+  "x5",
+  "x6",
+  "x6_2",
+  "x7",
+  "x7_2",
+  "x8",
+  "hint"
+ ],
+ "challenge": [
+  "x1",
+  "x8"
+ ],
+ "pause_after": "x8",
+ "answer_at": "z01"
+}

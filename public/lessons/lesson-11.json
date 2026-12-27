@@ -1,0 +1,954 @@
+{
+ "title": "Lesson 11: The missing shadow · elevenlabs.io",
+ "main": {
+  "file": "lesson-11.mp3",
+  "duration": 801.43,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんばんは, scholar.",
+    "sub": "konbanwa · good evening"
+   },
+   {
+    "start": 3.51,
+    "text": "Excuse me. It is winter, it is late, and I am wearing two pairs of socks.",
+    "sub": ""
+   },
+   {
+    "start": 10.46,
+    "text": "Welcome to Unit Three, lesson eleven.",
+    "sub": ""
+   },
+   {
+    "start": 13.31,
+    "text": "Yuki is sleeping over, Sora is already asleep, and tonight you learn to say what you like.",
+    "sub": ""
+   },
+   {
+    "start": 20.49,
+    "text": "Quick memory first. How do you ask, “Where is Sora?”",
+    "sub": ""
+   },
+   {
+    "start": 27.97,
+    "text": "ソラさんは、どこにいますか。",
+    "sub": "Sora-san wa doko ni imasu ka · Where is Sora?"
+   },
+   {
+    "start": 32.58,
+    "text": "Next. “I drink tea.”",
+    "sub": ""
+   },
+   {
+    "start": 38.58,
+    "text": "おちゃを、のみます。",
+    "sub": "ocha o nomimasu · I drink tea."
+   },
+   {
+    "start": 42.39,
+    "text": "Last one. “I am going home with Yuki.”",
+    "sub": ""
+   },
+   {
+    "start": 49.53,
+    "text": "ユキさんと、うちへかえります。",
+    "sub": "Yuki-san to uchi e kaerimasu · I am going home with Yuki."
+   },
+   {
+    "start": 54.02,
+    "text": "Your memory is wide awake. More awake than me.",
+    "sub": ""
+   },
+   {
+    "start": 57.72,
+    "text": "Now come inside and just listen. Don’t worry if you miss words.",
+    "sub": ""
+   },
+   {
+    "start": 63.67,
+    "text": "こんばんは！ さむい、さむい！ おじゃまします。",
+    "sub": "konbanwa! samui, samui! ojama shimasu · Good evening! So cold! Excuse me for coming in."
+   },
+   {
+    "start": 68.24,
+    "text": "ユキさん！ どうぞ、どうぞ。こたつは、ここです。",
+    "sub": "Yuki-san! douzo, douzo. kotatsu wa koko desu · Yuki! Come in. The kotatsu is here."
+   },
+   {
+    "start": 74.19,
+    "text": "こたつ！ わたしは、こたつがだいすきです。",
+    "sub": "kotatsu! watashi wa kotatsu ga daisuki desu · A kotatsu! I love kotatsu."
+   },
+   {
+    "start": 78.61,
+    "text": "わたしも、こたつがすきです。",
+    "sub": "watashi mo kotatsu ga suki desu · I like the kotatsu too."
+   },
+   {
+    "start": 81.66,
+    "text": "ふとんも、だいすきです。",
+    "sub": "futon mo daisuki desu · I love my futon as well."
+   },
+   {
+    "start": 84.93,
+    "text": "ユキさん、みかんはすきですか。",
+    "sub": "Yuki-san, mikan wa suki desu ka · Yuki, do you like mandarins?"
+   },
+   {
+    "start": 88.45,
+    "text": "はい、すきです！",
+    "sub": "hai, suki desu · Yes, I do!"
+   },
+   {
+    "start": 90.13,
+    "text": "ソラさんは、なにがすきですか。",
+    "sub": "Sora-san wa nani ga suki desu ka · Sora, what do you like?"
+   },
+   {
+    "start": 92.96,
+    "text": "おひるねが… すきです。にゃあ。",
+    "sub": "ohirune ga… suki desu. nyaa · I like… naps. Meow."
+   },
+   {
+    "start": 97.91,
+    "text": "アストラさん、これは、なんの本ですか。",
+    "sub": "Asutora-san, kore wa nan no hon desu ka · Astra, what book is this?"
+   },
+   {
+    "start": 101.79,
+    "text": "まほうの本です。",
+    "sub": "mahou no hon desu · It is a book of magic."
+   },
+   {
+    "start": 104.32,
+    "text": "わたしは、まほうがだいすきです！",
+    "sub": "watashi wa mahou ga daisuki desu · I love magic!"
+   },
+   {
+    "start": 107.42,
+    "text": "So I will teach her one tiny lantern spell. Very small. Very safe. What could possibly go wrong?",
+    "sub": ""
+   },
+   {
+    "start": 116.3,
+    "text": "ひかり、ひかり、ほしのひかり…",
+    "sub": "hikari, hikari, hoshi no hikari · Light, light, starlight…"
+   },
+   {
+    "start": 120.15,
+    "text": "ハ… ハ… ハックション！",
+    "sub": "hakkushon · Achoo!"
+   },
+   {
+    "start": 123.43,
+    "text": "えっ！？ ソラさんの影が…！",
+    "sub": "e!? Sora-san no kage ga… · What?! Sora’s shadow…!"
+   },
+   {
+    "start": 126.64,
+    "text": "じゆうです！！ わたしは、影です！",
+    "sub": "jiyuu desu! watashi wa kage desu · Freedom!! I am a shadow!"
+   },
+   {
+    "start": 131.13,
+    "text": "おひるねは、すきじゃないです。ぜんぜん、すきじゃないです！",
+    "sub": "ohirune wa suki ja nai desu. zenzen suki ja nai desu · I do not like naps. Not at all!"
+   },
+   {
+    "start": 136.78,
+    "text": "わたしは、雪がすきです！ くつしたがすきです！ ドラマがだいすきです！",
+    "sub": "watashi wa yuki ga suki desu! kutsushita ga suki desu! dorama ga daisuki desu · I like snow! I like socks! I love drama!"
+   },
+   {
+    "start": 144.37,
+    "text": "まって！ 影さん！",
+    "sub": "matte! kage-san · Wait! Shadow!"
+   },
+   {
+    "start": 146.94,
+    "text": "まちません！ さようなら！",
+    "sub": "machimasen! sayounara · I will not wait! Goodbye!"
+   },
+   {
+    "start": 150.43,
+    "text": "いってらっしゃい… おやすみなさい。",
+    "sub": "itterasshai… oyasuminasai · See you… good night."
+   },
+   {
+    "start": 155.57,
+    "text": "…くしゅん。",
+    "sub": "kushun · a tiny sneeze"
+   },
+   {
+    "start": 158.06,
+    "text": "So. Sora’s shadow has run away, and Sora has gone back to sleep. Before we chase it, let’s learn the words.",
+    "sub": ""
+   },
+   {
+    "start": 168.57,
+    "text": "New words. Listen to each one twice. First, the two stars of tonight.",
+    "sub": ""
+   },
+   {
+    "start": 175.19,
+    "text": "すき。 すき。",
+    "sub": "suki · liked"
+   },
+   {
+    "start": 177.89,
+    "text": "Like. Something you are fond of.",
+    "sub": ""
+   },
+   {
+    "start": 181.66,
+    "text": "だいすき。 だいすき。",
+    "sub": "daisuki · loved"
+   },
+   {
+    "start": 184.47,
+    "text": "Love. A very big “like”.",
+    "sub": ""
+   },
+   {
+    "start": 188.53,
+    "text": "影。 影。",
+    "sub": "kage · shadow"
+   },
+   {
+    "start": 190.85,
+    "text": "A shadow. Ours has opinions.",
+    "sub": ""
+   },
+   {
+    "start": 194.76,
+    "text": "雪。 雪。",
+    "sub": "yuki · snow"
+   },
+   {
+    "start": 197.22,
+    "text": "Snow. Yes, it sounds like Yuki.",
+    "sub": ""
+   },
+   {
+    "start": 201.44,
+    "text": "Now, things you find in a warm house in winter.",
+    "sub": ""
+   },
+   {
+    "start": 205.91,
+    "text": "こたつ。 こたつ。",
+    "sub": "kotatsu"
+   },
+   {
+    "start": 208.65,
+    "text": "A low table with a heater and a blanket. Easy to enter, hard to leave.",
+    "sub": ""
+   },
+   {
+    "start": 214.72,
+    "text": "ふとん。 ふとん。",
+    "sub": "futon"
+   },
+   {
+    "start": 217.2,
+    "text": "Japanese bedding, spread on the floor.",
+    "sub": ""
+   },
+   {
+    "start": 220.99,
+    "text": "みかん。 みかん。",
+    "sub": "mikan"
+   },
+   {
+    "start": 223.44,
+    "text": "A mandarin orange, the best friend of every kotatsu.",
+    "sub": ""
+   },
+   {
+    "start": 228.6,
+    "text": "くつした。 くつした。",
+    "sub": "kutsushita"
+   },
+   {
+    "start": 231.41,
+    "text": "Socks.",
+    "sub": ""
+   },
+   {
+    "start": 233.84,
+    "text": "まほう。 まほう。",
+    "sub": "mahou"
+   },
+   {
+    "start": 236.49,
+    "text": "Magic.",
+    "sub": ""
+   },
+   {
+    "start": 238.85,
+    "text": "おひるね。 おひるね。",
+    "sub": "ohirune"
+   },
+   {
+    "start": 241.51,
+    "text": "A nap in the daytime. Sora’s full time job.",
+    "sub": ""
+   },
+   {
+    "start": 246.2,
+    "text": "そと。 そと。",
+    "sub": "soto"
+   },
+   {
+    "start": 248.59,
+    "text": "Outside.",
+    "sub": ""
+   },
+   {
+    "start": 250.85,
+    "text": "And some words for your own home.",
+    "sub": ""
+   },
+   {
+    "start": 253.98,
+    "text": "さむい。 さむい。",
+    "sub": "samui"
+   },
+   {
+    "start": 256.61,
+    "text": "Cold. When the weather bites, say さむいです。",
+    "sub": ""
+   },
+   {
+    "start": 261.52,
+    "text": "ねむい。 ねむい。",
+    "sub": "nemui"
+   },
+   {
+    "start": 263.98,
+    "text": "Sleepy.",
+    "sub": ""
+   },
+   {
+    "start": 265.2,
+    "text": "ねむいです。",
+    "sub": "nemui desu · I am sleepy."
+   },
+   {
+    "start": 268.77,
+    "text": "おじゃまします。 おじゃまします。",
+    "sub": "ojama shimasu"
+   },
+   {
+    "start": 271.8,
+    "text": "Say this when you step into someone’s home. It means, sorry to disturb you.",
+    "sub": ""
+   },
+   {
+    "start": 277.59,
+    "text": "おやすみなさい。 おやすみなさい。",
+    "sub": "oyasuminasai"
+   },
+   {
+    "start": 280.85,
+    "text": "Good night.",
+    "sub": ""
+   },
+   {
+    "start": 283.08,
+    "text": "まって。 まって。",
+    "sub": "matte"
+   },
+   {
+    "start": 285.4,
+    "text": "Wait!",
+    "sub": ""
+   },
+   {
+    "start": 287.62,
+    "text": "ぜんぜん。 ぜんぜん。",
+    "sub": "zenzen"
+   },
+   {
+    "start": 290.12,
+    "text": "Not at all. Use it with a “no” sentence.",
+    "sub": ""
+   },
+   {
+    "start": 294.1,
+    "text": "Now the heart of tonight, saying what you like. You need すき, and one tiny particle.",
+    "sub": ""
+   },
+   {
+    "start": 301.26,
+    "text": "が。 が。",
+    "sub": "ga"
+   },
+   {
+    "start": 304.58,
+    "text": "Imagine a diary. は writes a name at the top of the page.",
+    "sub": ""
+   },
+   {
+    "start": 308.94,
+    "text": "が draws a little heart around the thing that person likes.",
+    "sub": ""
+   },
+   {
+    "start": 313.8,
+    "text": "わたしは、みかんがすきです。",
+    "sub": "watashi wa mikan ga suki desu · I like mandarins."
+   },
+   {
+    "start": 317.8,
+    "text": "At the top of the page, わたし.",
+    "sub": ""
+   },
+   {
+    "start": 320.57,
+    "text": "A heart around みかん.",
+    "sub": ""
+   },
+   {
+    "start": 322.65,
+    "text": "Then すきです. I like mandarins.",
+    "sub": ""
+   },
+   {
+    "start": 327.17,
+    "text": "こたつがすきです。",
+    "sub": "kotatsu ga suki desu · I like kotatsu."
+   },
+   {
+    "start": 329.29,
+    "text": "ねこがすきです。",
+    "sub": "neko ga suki desu · I like cats."
+   },
+   {
+    "start": 332.37,
+    "text": "Careful, here is a trap. In English, “like” feels like an action. In Japanese, すき is closer to “lovable”. It describes the thing. So we don’t use を.",
+    "sub": ""
+   },
+   {
+    "start": 344.3,
+    "text": "みかんを、たべます。",
+    "sub": "mikan o tabemasu · I eat a mandarin."
+   },
+   {
+    "start": 347.85,
+    "text": "みかんが、すきです。",
+    "sub": "mikan ga suki desu · I like mandarins."
+   },
+   {
+    "start": 351.39,
+    "text": "Eating is something you do, so it takes を.",
+    "sub": ""
+   },
+   {
+    "start": 354.3,
+    "text": "Liking is a heart around something, so it takes が.",
+    "sub": ""
+   },
+   {
+    "start": 358.85,
+    "text": "ユキさんは、雪がすきです。",
+    "sub": "Yuki-san wa yuki ga suki desu · Yuki likes snow."
+   },
+   {
+    "start": 362.96,
+    "text": "Yes. Yuki likes yuki. She has heard that joke many times.",
+    "sub": ""
+   },
+   {
+    "start": 368.87,
+    "text": "For a very big heart, swap in だいすき.",
+    "sub": ""
+   },
+   {
+    "start": 373.23,
+    "text": "影は、くつしたがだいすきです。",
+    "sub": "kage wa kutsushita ga daisuki desu · The shadow loves socks."
+   },
+   {
+    "start": 377.64,
+    "text": "To ask, add か at the end, just like lesson two.",
+    "sub": ""
+   },
+   {
+    "start": 382.33,
+    "text": "こたつがすきですか。",
+    "sub": "kotatsu ga suki desu ka · Do you like kotatsu?"
+   },
+   {
+    "start": 385.68,
+    "text": "はい、すきです。",
+    "sub": "hai, suki desu · Yes, I do."
+   },
+   {
+    "start": 388.82,
+    "text": "いいえ、すきじゃないです。",
+    "sub": "iie, suki ja nai desu · No, I don’t."
+   },
+   {
+    "start": 392.57,
+    "text": "You already know じゃないです. It still works. And here is a secret. In a “no” sentence, people often trade が for は. It sounds natural.",
+    "sub": ""
+   },
+   {
+    "start": 402.98,
+    "text": "おひるねは、すきじゃないです。",
+    "sub": "ohirune wa suki ja nai desu · I don’t like naps."
+   },
+   {
+    "start": 406.94,
+    "text": "To ask what someone likes, put なに where the thing would go.",
+    "sub": ""
+   },
+   {
+    "start": 411.83,
+    "text": "なにが、すきですか。",
+    "sub": "nani ga suki desu ka · What do you like?"
+   },
+   {
+    "start": 415.2,
+    "text": "Before, you said なにを, because eating is an action. Now it’s なにが.",
+    "sub": ""
+   },
+   {
+    "start": 422.04,
+    "text": "One last trick. Remember も, meaning “too”? It can stand where が was.",
+    "sub": ""
+   },
+   {
+    "start": 429.63,
+    "text": "みかんがすきです。",
+    "sub": "mikan ga suki desu · I like mandarins."
+   },
+   {
+    "start": 431.13,
+    "text": "こたつも、すきです。",
+    "sub": "kotatsu mo suki desu · I like kotatsu too."
+   },
+   {
+    "start": 434.72,
+    "text": "Game time. It’s called, heart or no heart. I ask, and you answer honestly.",
+    "sub": ""
+   },
+   {
+    "start": 442.97,
+    "text": "はい、すきです。 Or, いいえ、すきじゃないです。",
+    "sub": "hai, suki desu · iie, suki ja nai desu"
+   },
+   {
+    "start": 448.75,
+    "text": "雪がすきですか。",
+    "sub": "yuki ga suki desu ka · Do you like snow?"
+   },
+   {
+    "start": 453.91,
+    "text": "みかんがすきですか。",
+    "sub": "mikan ga suki desu ka · Do you like mandarins?"
+   },
+   {
+    "start": 459.08,
+    "text": "おひるねがすきですか。",
+    "sub": "ohirune ga suki desu ka · Do you like naps?"
+   },
+   {
+    "start": 464.37,
+    "text": "さかながすきですか。",
+    "sub": "sakana ga suki desu ka · Do you like fish?"
+   },
+   {
+    "start": 469.37,
+    "text": "If you said no to fish, don’t tell Sora.",
+    "sub": ""
+   },
+   {
+    "start": 474.52,
+    "text": "Now build with me. I give the pieces, you say the sentence.",
+    "sub": ""
+   },
+   {
+    "start": 479.11,
+    "text": "Sora. Fish. Love.",
+    "sub": ""
+   },
+   {
+    "start": 485.97,
+    "text": "ソラさんは、さかながだいすきです。",
+    "sub": "Sora-san wa sakana ga daisuki desu · Sora loves fish."
+   },
+   {
+    "start": 490.28,
+    "text": "Next. Yuki. Magic. Like.",
+    "sub": ""
+   },
+   {
+    "start": 497.84,
+    "text": "ユキさんは、まほうがすきです。",
+    "sub": "Yuki-san wa mahou ga suki desu · Yuki likes magic."
+   },
+   {
+    "start": 501.84,
+    "text": "Last one. Ask me what I like.",
+    "sub": ""
+   },
+   {
+    "start": 508.6,
+    "text": "アストラさんは、なにがすきですか。",
+    "sub": "Asutora-san wa nani ga suki desu ka · Astra, what do you like?"
+   },
+   {
+    "start": 512.79,
+    "text": "星がすきです。ふとんも、だいすきです。",
+    "sub": "hoshi ga suki desu. futon mo daisuki desu · I like stars. I love my futon too."
+   },
+   {
+    "start": 517.58,
+    "text": "Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 520.02,
+    "text": "わたしは、こたつがすきです。",
+    "sub": "watashi wa kotatsu ga suki desu · I like kotatsu."
+   },
+   {
+    "start": 525.79,
+    "text": "雪がだいすきです。",
+    "sub": "yuki ga daisuki desu · I love snow."
+   },
+   {
+    "start": 530.77,
+    "text": "なにがすきですか。",
+    "sub": "nani ga suki desu ka · What do you like?"
+   },
+   {
+    "start": 535.47,
+    "text": "いいえ、すきじゃないです。",
+    "sub": "iie, suki ja nai desu · No, I don’t."
+   },
+   {
+    "start": 540.81,
+    "text": "みかんも、すきです。",
+    "sub": "mikan mo suki desu · I like mandarins too."
+   },
+   {
+    "start": 545.9,
+    "text": "おやすみなさい。",
+    "sub": "oyasuminasai · Good night."
+   },
+   {
+    "start": 550.29,
+    "text": "Your turn. Tell me one thing you truly like. Name it, then がすきです。",
+    "sub": ""
+   },
+   {
+    "start": 562.76,
+    "text": "Now one thing you don’t like. Name it, then は すきじゃないです。",
+    "sub": ""
+   },
+   {
+    "start": 574.94,
+    "text": "And ask me what I like.",
+    "sub": ""
+   },
+   {
+    "start": 583.88,
+    "text": "Lovely. You just had a real winter night chat, in Japanese.",
+    "sub": ""
+   },
+   {
+    "start": 589.57,
+    "text": "A tongue twister for our guest, just for listening. It means, the guest next door eats lots of persimmons.",
+    "sub": ""
+   },
+   {
+    "start": 597.71,
+    "text": "となりのきゃくは、よくかきくうきゃくだ。",
+    "sub": "tonari no kyaku wa yoku kaki kuu kyaku da"
+   },
+   {
+    "start": 604.46,
+    "text": "となりのきゃくはよくかきくうきゃくだ！ ×3",
+    "sub": "×3, fast"
+   },
+   {
+    "start": 614.43,
+    "text": "Chapter two, the hunt. We know what the shadow likes, so we know where to look.",
+    "sub": ""
+   },
+   {
+    "start": 622.07,
+    "text": "影は、くつしたがすきです。",
+    "sub": "kage wa kutsushita ga suki desu · The shadow likes socks."
+   },
+   {
+    "start": 624.64,
+    "text": "くつしたは、どこにありますか。",
+    "sub": "kutsushita wa doko ni arimasu ka · Where are the socks?"
+   },
+   {
+    "start": 627.98,
+    "text": "ふとんの下にあります。",
+    "sub": "futon no shita ni arimasu · They are under the futon."
+   },
+   {
+    "start": 629.94,
+    "text": "あれ？ くつしたは、ありません！",
+    "sub": "are? kutsushita wa arimasen · Huh? No socks!"
+   },
+   {
+    "start": 633.94,
+    "text": "影さん、ふとんの下にいますか。",
+    "sub": "kage-san, futon no shita ni imasu ka · Shadow, are you under the futon?"
+   },
+   {
+    "start": 637.48,
+    "text": "いいえ、いません。",
+    "sub": "iie, imasen · No, I am not."
+   },
+   {
+    "start": 640.11,
+    "text": "います！",
+    "sub": "imasu · It is!"
+   },
+   {
+    "start": 641.83,
+    "text": "わたしは、くつしたがだいすきです！ くつしたと、けっこんします！",
+    "sub": "watashi wa kutsushita ga daisuki desu! kutsushita to kekkon shimasu · I love this sock! I will marry this sock!"
+   },
+   {
+    "start": 648.42,
+    "text": "えっ…",
+    "sub": "e… · What…"
+   },
+   {
+    "start": 651.33,
+    "text": "Two quick questions. Where was the shadow? And whom will it marry?",
+    "sub": ""
+   },
+   {
+    "start": 660.15,
+    "text": "Under the futon. And a sock.",
+    "sub": ""
+   },
+   {
+    "start": 663.39,
+    "text": "I hope they are very happy.",
+    "sub": ""
+   },
+   {
+    "start": 667.03,
+    "text": "Challenge time! The shadow has climbed up to the window, wearing one sock. Find out three things.",
+    "sub": ""
+   },
+   {
+    "start": 675.93,
+    "text": "What does Sora like? What does the shadow not like? And where is the shadow going?",
+    "sub": ""
+   },
+   {
+    "start": 683.91,
+    "text": "影さん、まって！ なにがすきですか。",
+    "sub": "kage-san, matte! nani ga suki desu ka · Shadow, wait! What do you like?"
+   },
+   {
+    "start": 688.02,
+    "text": "雪がすきです！ ドラマも、すきです！",
+    "sub": "yuki ga suki desu! dorama mo suki desu · I like snow! Drama too!"
+   },
+   {
+    "start": 692.17,
+    "text": "うちは、すきですか。",
+    "sub": "uchi wa suki desu ka · Do you like home?"
+   },
+   {
+    "start": 694.96,
+    "text": "うちは、すきです。おひるねは、すきじゃないです！",
+    "sub": "uchi wa suki desu. ohirune wa suki ja nai desu · I like home. I do not like naps!"
+   },
+   {
+    "start": 699.85,
+    "text": "ソラさん… 影は、すきですか。",
+    "sub": "Sora-san… kage wa suki desu ka · Sora… do you like your shadow?"
+   },
+   {
+    "start": 704.51,
+    "text": "さかながすきです。",
+    "sub": "sakana ga suki desu · I like fish."
+   },
+   {
+    "start": 706.67,
+    "text": "影も… すきです。",
+    "sub": "kage mo… suki desu · I like my shadow… too."
+   },
+   {
+    "start": 709.59,
+    "text": "えっ… わたし？",
+    "sub": "e… watashi? · Me?"
+   },
+   {
+    "start": 713.33,
+    "text": "わたしも、ソラさんがすきです。",
+    "sub": "watashi mo Sora-san ga suki desu · I like Sora too."
+   },
+   {
+    "start": 716.74,
+    "text": "でも、そとへいきます！ さようなら！",
+    "sub": "demo, soto e ikimasu! sayounara · But I am going outside! Goodbye!"
+   },
+   {
+    "start": 729.63,
+    "text": "The answer!",
+    "sub": ""
+   },
+   {
+    "start": 731.79,
+    "text": "Sora likes fish, and she likes her shadow too.",
+    "sub": ""
+   },
+   {
+    "start": 735.69,
+    "text": "影も、すきです。",
+    "sub": "kage mo suki desu · She likes her shadow too."
+   },
+   {
+    "start": 738.91,
+    "text": "The shadow does not like naps.",
+    "sub": ""
+   },
+   {
+    "start": 741.8,
+    "text": "おひるねは、すきじゃないです。",
+    "sub": "ohirune wa suki ja nai desu"
+   },
+   {
+    "start": 745.43,
+    "text": "And it is going outside.",
+    "sub": ""
+   },
+   {
+    "start": 747.84,
+    "text": "そとへ。",
+    "sub": "soto e · outside"
+   },
+   {
+    "start": 750.06,
+    "text": "Why も? Sora had already named one thing she likes, fish. So the next one gets も.",
+    "sub": ""
+   },
+   {
+    "start": 758.09,
+    "text": "Tonight you learned すき and だいすき. が draws the heart. なにがすきですか asks, and すきじゃないです says no.",
+    "sub": ""
+   },
+   {
+    "start": 769.06,
+    "text": "Well. The window is open, the shadow is gone, and Sora is still asleep. At least nothing else can go wrong.",
+    "sub": ""
+   },
+   {
+    "start": 777.6,
+    "text": "アストラさん… アストラさんの影は、どこですか。",
+    "sub": "Asutora-san no kage wa doko desu ka · Astra… where is your shadow?"
+   },
+   {
+    "start": 782.16,
+    "text": "えっ？ わたしの影！？",
+    "sub": "e? watashi no kage · Huh? My shadow?!"
+   },
+   {
+    "start": 786.23,
+    "text": "にゃあ。",
+    "sub": "nyaa · meow"
+   },
+   {
+    "start": 788.52,
+    "text": "You remember that tiny second sneeze? I was hoping you didn’t. Next time, we find out who is out there in the snow.",
+    "sub": ""
+   },
+   {
+    "start": 798.14,
+    "text": "おやすみなさい, scholar.",
+    "sub": "oyasuminasai · good night"
+   }
+  ],
+  "challengeRanges": [
+   [
+    683.66,
+    719.38
+   ]
+  ],
+  "challengePauseAt": 719.38,
+  "answerAt": 729.38
+ },
+ "hint": {
+  "file": "lesson-11-hint.mp3",
+  "duration": 56.77,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "影さん、まって！ なにがすきですか。",
+    "sub": "kage-san, matte! nani ga suki desu ka · Shadow, wait! What do you like?"
+   },
+   {
+    "start": 4.35,
+    "text": "雪がすきです！ ドラマも、すきです！",
+    "sub": "yuki ga suki desu! dorama mo suki desu · I like snow! Drama too!"
+   },
+   {
+    "start": 8.5,
+    "text": "うちは、すきですか。",
+    "sub": "uchi wa suki desu ka · Do you like home?"
+   },
+   {
+    "start": 11.3,
+    "text": "うちは、すきです。おひるねは、すきじゃないです！",
+    "sub": "uchi wa suki desu. ohirune wa suki ja nai desu · I like home. I do not like naps!"
+   },
+   {
+    "start": 16.19,
+    "text": "ソラさん… 影は、すきですか。",
+    "sub": "Sora-san… kage wa suki desu ka · Sora… do you like your shadow?"
+   },
+   {
+    "start": 20.84,
+    "text": "さかながすきです。",
+    "sub": "sakana ga suki desu · I like fish."
+   },
+   {
+    "start": 23.01,
+    "text": "影も… すきです。",
+    "sub": "kage mo… suki desu · I like my shadow… too."
+   },
+   {
+    "start": 25.93,
+    "text": "えっ… わたし？",
+    "sub": "e… watashi? · Me?"
+   },
+   {
+    "start": 29.67,
+    "text": "わたしも、ソラさんがすきです。",
+    "sub": "watashi mo Sora-san ga suki desu · I like Sora too."
+   },
+   {
+    "start": 33.08,
+    "text": "でも、そとへいきます！ さようなら！",
+    "sub": "demo, soto e ikimasu! sayounara · But I am going outside! Goodbye!"
+   },
+   {
+    "start": 45.96,
+    "text": "Your hint. For likes, listen for が and も. For the thing not liked, listen for じゃないです. For the journey, listen for へ.",
+    "sub": ""
+   }
+  ],
+  "challengeRanges": [
+   [
+    0.0,
+    35.71
+   ]
+  ]
+ }
+}

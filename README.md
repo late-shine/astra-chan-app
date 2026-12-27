@@ -16,7 +16,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (10 lessons in two units) · spaced repetition · practice quizzes and friendly duels · 5 app themes and 4 study appearances · English and Japanese interface
+**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (11 lessons) · spaced repetition · practice quizzes and friendly duels · 5 app themes and 4 study appearances · English and Japanese interface
 
 ![Astra-chan's Study Room — the atmospheric home screen](docs/study-room.png)
 
@@ -168,7 +168,7 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 ### Listening Room
 
-A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — with two units complete: **First words** and **Out and about**. A unit is five lessons, the fifth being a story review.
+A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — with two units complete, **First words** and **Out and about**, and a third, **Winter at home**, started. A unit is five lessons, the fifth being a story review.
 
 | Lesson | Title | Teaches | Length |
 | --- | --- | --- | --- |
@@ -182,6 +182,7 @@ A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm
 | 8 | The night train | いきます・きます・かえります, に・へ | 10 min |
 | 9 | Taiyaki rush | で, と | 12 min |
 | 10 | The last night | Unit 2 review | 9 min |
+| 11 | The missing shadow | すき with が | 13 min |
 
 - **Unit shelf** — each unit lists its lessons with a five-star progress line, and the large card picks up your next lesson.
 - **Synced kinetic subtitles** — English narration flows as soft serif captions while Japanese study phrases glow in the center with romaji and meaning underneath, plus a subtle timing underline.

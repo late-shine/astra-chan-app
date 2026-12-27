@@ -205,6 +205,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "That is Unit Two. You can find things, say what you do and where you go, and say where it happens and with whom.",
     challengePrompt: "What does the conductor drink? Where is Yuki going? And where will Sora go home to?",
   },
+  {
+    id: "lesson-11",
+    jsonPath: "/lessons/lesson-11.json",
+    title: "Lesson 11: The missing shadow",
+    jpSubtitle: "かげは どこ",
+    description: "Say what you like at a winter sleepover, then chase a shadow that is very tired of naps.",
+    durationSec: 801.43,
+    durationLabel: "13 min",
+    saveKey: "astra_listening_lesson11",
+    completedKey: "astra_listening_done_lesson11",
+    completeMessage:
+      "You can say what you like with が, ask なにがすきですか, and say no with すきじゃないです. Now go and check your shadow.",
+    challengePrompt: "What does Sora like? What does the shadow not like? And where is the shadow going?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -227,6 +241,12 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     title: "Unit 2: Out and about",
     summary: "Find things, eat, travel and make things together.",
     lessonIds: ["lesson-06", "lesson-07", "lesson-08", "lesson-09", "lesson-10"],
+  },
+  {
+    id: "unit-3",
+    title: "Unit 3: Winter at home",
+    summary: "Say what you like, and follow a runaway shadow into the snow.",
+    lessonIds: ["lesson-11"],
   },
 ];
 
