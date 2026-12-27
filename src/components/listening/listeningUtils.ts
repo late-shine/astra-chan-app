@@ -191,6 +191,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can say where something happens and what you use with で, and join things or people with と. Next time you eat, say what you use.",
     challengePrompt: "Where will the customer eat? What is inside Sora’s taiyaki? And who will Sora eat it with?",
   },
+  {
+    id: "lesson-10",
+    jsonPath: "/lessons/lesson-10.json",
+    title: "Lesson 10: The last night",
+    jpSubtitle: "かんばんは どこ",
+    description: "Review Unit Two on the market’s last night: find Hana’s missing sign, then join the farewell party.",
+    durationSec: 531.09,
+    durationLabel: "9 min",
+    saveKey: "astra_listening_lesson10",
+    completedKey: "astra_listening_done_lesson10",
+    completeMessage:
+      "That is Unit Two. You can find things, say what you do and where you go, and say where it happens and with whom.",
+    challengePrompt: "What does the conductor drink? Where is Yuki going? And where will Sora go home to?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -212,7 +226,7 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     id: "unit-2",
     title: "Unit 2: Out and about",
     summary: "Find things, eat, travel and make things together.",
-    lessonIds: ["lesson-06", "lesson-07", "lesson-08", "lesson-09"],
+    lessonIds: ["lesson-06", "lesson-07", "lesson-08", "lesson-09", "lesson-10"],
   },
 ];
 

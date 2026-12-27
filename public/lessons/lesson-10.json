@@ -1,0 +1,834 @@
+{
+ "title": "Lesson 10: The last night · elevenlabs.io",
+ "main": {
+  "file": "lesson-10.mp3",
+  "duration": 531.09,
+  "cues": [
+   {
+    "start": 0.0,
+    "text": "こんばんは, scholar.",
+    "sub": "konbanwa"
+   },
+   {
+    "start": 2.15,
+    "text": "Tonight is the last night of the winter market.",
+    "sub": ""
+   },
+   {
+    "start": 5.16,
+    "text": "This is lesson ten, the end of Unit Two.",
+    "sub": ""
+   },
+   {
+    "start": 9.69,
+    "text": "No new grammar. Just one big story, and everything you already know.",
+    "sub": ""
+   },
+   {
+    "start": 14.66,
+    "text": "But first, my telescope saved some voices for you.",
+    "sub": ""
+   },
+   {
+    "start": 18.04,
+    "text": "Listen, then answer me.",
+    "sub": ""
+   },
+   {
+    "start": 20.96,
+    "text": "Voice one.",
+    "sub": ""
+   },
+   {
+    "start": 22.58,
+    "text": "たいやきは… おなかのなかにあります。",
+    "sub": "taiyaki wa… onaka no naka ni arimasu"
+   },
+   {
+    "start": 26.8,
+    "text": "Where is the taiyaki?",
+    "sub": ""
+   },
+   {
+    "start": 32.08,
+    "text": "In a tummy. Sora’s tummy.",
+    "sub": ""
+   },
+   {
+    "start": 36.27,
+    "text": "Voice two.",
+    "sub": ""
+   },
+   {
+    "start": 37.94,
+    "text": "わたしは… 星を、みます。",
+    "sub": "watashi wa… hoshi o mimasu"
+   },
+   {
+    "start": 42.07,
+    "text": "What did I say I was watching?",
+    "sub": ""
+   },
+   {
+    "start": 47.61,
+    "text": "The stars. With my mouth full of taiyaki.",
+    "sub": ""
+   },
+   {
+    "start": 52.93,
+    "text": "Voice three.",
+    "sub": ""
+   },
+   {
+    "start": 54.59,
+    "text": "わたしは、東京へ、かえります。",
+    "sub": "watashi wa Toukyou e kaerimasu"
+   },
+   {
+    "start": 58.4,
+    "text": "Where is Yuki going?",
+    "sub": ""
+   },
+   {
+    "start": 63.61,
+    "text": "Back to Tokyo.",
+    "sub": ""
+   },
+   {
+    "start": 66.6,
+    "text": "Last voice.",
+    "sub": ""
+   },
+   {
+    "start": 68.26,
+    "text": "でんしゃのなかで、たべます。",
+    "sub": "densha no naka de tabemasu"
+   },
+   {
+    "start": 71.55,
+    "text": "Where will this man eat?",
+    "sub": ""
+   },
+   {
+    "start": 76.92,
+    "text": "On the train.",
+    "sub": ""
+   },
+   {
+    "start": 79.76,
+    "text": "Your ears still work beautifully.",
+    "sub": ""
+   },
+   {
+    "start": 82.44,
+    "text": "Now, story time.",
+    "sub": ""
+   },
+   {
+    "start": 84.2,
+    "text": "Chapter one, the missing sign.",
+    "sub": ""
+   },
+   {
+    "start": 86.69,
+    "text": "Just listen.",
+    "sub": ""
+   },
+   {
+    "start": 89.03,
+    "text": "アストラさん！かんばんは、どこにありますか。",
+    "sub": "Asutora-san! kanban wa doko ni arimasu ka · Astra! Where is the sign?"
+   },
+   {
+    "start": 93.39,
+    "text": "かんばん？",
+    "sub": "kanban? · The sign?"
+   },
+   {
+    "start": 94.75,
+    "text": "テーブルのしたにありますか。",
+    "sub": "teeburu no shita ni arimasu ka · Is it under the table?"
+   },
+   {
+    "start": 98.58,
+    "text": "いいえ、ありません。",
+    "sub": "iie, arimasen · No, it is not."
+   },
+   {
+    "start": 101.25,
+    "text": "かばんのなかにありますか。",
+    "sub": "kaban no naka ni arimasu ka · Is it in the bag?"
+   },
+   {
+    "start": 104.76,
+    "text": "ソラさん！かばんのなかに、いますか。",
+    "sub": "Sora-san! kaban no naka ni imasu ka · Sora! Are you in the bag?"
+   },
+   {
+    "start": 108.74,
+    "text": "にゃあ。",
+    "sub": "nyaa · meow"
+   },
+   {
+    "start": 110.37,
+    "text": "かんばんは、ここにありません。",
+    "sub": "kanban wa koko ni arimasen · The sign is not here."
+   },
+   {
+    "start": 113.4,
+    "text": "わたしは、かんばんを、たべません。",
+    "sub": "watashi wa kanban o tabemasen · I do not eat signs."
+   },
+   {
+    "start": 118.01,
+    "text": "Quick question.",
+    "sub": ""
+   },
+   {
+    "start": 119.37,
+    "text": "What does Sora not eat?",
+    "sub": ""
+   },
+   {
+    "start": 125.05,
+    "text": "The sign.",
+    "sub": ""
+   },
+   {
+    "start": 126.15,
+    "text": "How very polite.",
+    "sub": ""
+   },
+   {
+    "start": 129.57,
+    "text": "Chapter two, the telephone.",
+    "sub": ""
+   },
+   {
+    "start": 133.22,
+    "text": "もしもし？",
+    "sub": "moshi moshi? · Hello?"
+   },
+   {
+    "start": 136.36,
+    "text": "もしもし。",
+    "sub": "moshi moshi · Hello."
+   },
+   {
+    "start": 137.64,
+    "text": "かんばんは、えきにあります。",
+    "sub": "kanban wa eki ni arimasu · The sign is at the station."
+   },
+   {
+    "start": 140.72,
+    "text": "ユキさん、いっしょに、えきへいきますか。",
+    "sub": "Yuki-san, issho ni eki e ikimasu ka · Yuki, will you go to the station with me?"
+   },
+   {
+    "start": 144.47,
+    "text": "はい、いきます。",
+    "sub": "hai, ikimasu · Yes, I will."
+   },
+   {
+    "start": 146.23,
+    "text": "ソラさんも、いきますか。",
+    "sub": "Sora-san mo ikimasu ka · Are you coming too, Sora?"
+   },
+   {
+    "start": 149.01,
+    "text": "いいえ、いきません。ここで、たいやきをたべます。",
+    "sub": "iie, ikimasen. koko de taiyaki o tabemasu · No. I will eat taiyaki here."
+   },
+   {
+    "start": 154.96,
+    "text": "Two quick questions.",
+    "sub": ""
+   },
+   {
+    "start": 156.53,
+    "text": "Where is the sign? And what will Sora do?",
+    "sub": ""
+   },
+   {
+    "start": 164.05,
+    "text": "The sign is at the station.",
+    "sub": ""
+   },
+   {
+    "start": 166.12,
+    "text": "Sora is staying here, to eat taiyaki.",
+    "sub": ""
+   },
+   {
+    "start": 168.83,
+    "text": "Remember that.",
+    "sub": ""
+   },
+   {
+    "start": 171.55,
+    "text": "Chapter three, the station.",
+    "sub": ""
+   },
+   {
+    "start": 175.11,
+    "text": "ここは、えきです。",
+    "sub": "koko wa eki desu · This is the station."
+   },
+   {
+    "start": 176.77,
+    "text": "かんばんは、どこですか。",
+    "sub": "kanban wa doko desu ka · Where is the sign?"
+   },
+   {
+    "start": 179.57,
+    "text": "でんしゃのなかにあります。",
+    "sub": "densha no naka ni arimasu · It is on the train."
+   },
+   {
+    "start": 181.36,
+    "text": "どうぞ。",
+    "sub": "douzo · Here you are."
+   },
+   {
+    "start": 183.74,
+    "text": "あ！かんばんです！かんばんのうえに…",
+    "sub": "a! kanban desu! kanban no ue ni… · Ah! The sign! And on the sign…"
+   },
+   {
+    "start": 186.95,
+    "text": "えっ？",
+    "sub": "e? · Huh?"
+   },
+   {
+    "start": 189.32,
+    "text": "ソラさん！？",
+    "sub": "Sora-san!? · Sora?!"
+   },
+   {
+    "start": 191.28,
+    "text": "いらっしゃいませ… にゃあ。",
+    "sub": "irasshaimase… nyaa · Welcome… meow"
+   },
+   {
+    "start": 194.19,
+    "text": "かんばんは、わたしのうちです。",
+    "sub": "kanban wa watashi no uchi desu · The sign is my house."
+   },
+   {
+    "start": 197.59,
+    "text": "ソラさん！うちは、ここじゃないです！",
+    "sub": "Sora-san! uchi wa koko ja nai desu! · Sora! This is not your home!"
+   },
+   {
+    "start": 202.57,
+    "text": "Sora said, I am not going. Sora went anyway, and moved into our sign.",
+    "sub": ""
+   },
+   {
+    "start": 210.92,
+    "text": "Four lessons gave you four tools.",
+    "sub": ""
+   },
+   {
+    "start": 213.68,
+    "text": "Watch one word, たいやき, show you all of them.",
+    "sub": "taiyaki"
+   },
+   {
+    "start": 218.64,
+    "text": "Tool one, where it is.",
+    "sub": ""
+   },
+   {
+    "start": 221.1,
+    "text": "Use に, with あります.",
+    "sub": "ni, arimasu"
+   },
+   {
+    "start": 225.35,
+    "text": "たいやきは、テーブルのうえにあります。",
+    "sub": "taiyaki wa teeburu no ue ni arimasu · The taiyaki is on the table."
+   },
+   {
+    "start": 230.8,
+    "text": "Tool two, what you do.",
+    "sub": ""
+   },
+   {
+    "start": 233.04,
+    "text": "Use を, and ます.",
+    "sub": "o, masu"
+   },
+   {
+    "start": 236.69,
+    "text": "たいやきを、たべます。",
+    "sub": "taiyaki o tabemasu · I eat taiyaki."
+   },
+   {
+    "start": 240.71,
+    "text": "For no, ます becomes ません.",
+    "sub": "masu, masen"
+   },
+   {
+    "start": 244.74,
+    "text": "たいやきを、たべません。",
+    "sub": "taiyaki o tabemasen · I do not eat taiyaki."
+   },
+   {
+    "start": 247.49,
+    "text": "Said nobody, ever.",
+    "sub": ""
+   },
+   {
+    "start": 251.0,
+    "text": "Tool three, where you go.",
+    "sub": ""
+   },
+   {
+    "start": 253.64,
+    "text": "Use に, or へ.",
+    "sub": "ni, e"
+   },
+   {
+    "start": 257.23,
+    "text": "たいやきのみせへ、いきます。",
+    "sub": "taiyaki no mise e ikimasu · I go to the taiyaki stall."
+   },
+   {
+    "start": 261.71,
+    "text": "Tool four.",
+    "sub": ""
+   },
+   {
+    "start": 263.12,
+    "text": "で tells where you do it, and と tells with whom.",
+    "sub": "de, to"
+   },
+   {
+    "start": 268.3,
+    "text": "みせで、ソラさんと、たいやきをたべます。",
+    "sub": "mise de Sora-san to taiyaki o tabemasu · I eat taiyaki with Sora at the stall."
+   },
+   {
+    "start": 273.73,
+    "text": "One trap to watch.",
+    "sub": ""
+   },
+   {
+    "start": 275.45,
+    "text": "Sitting somewhere takes に.",
+    "sub": "ni"
+   },
+   {
+    "start": 277.9,
+    "text": "Doing something there takes で.",
+    "sub": "de"
+   },
+   {
+    "start": 281.94,
+    "text": "Now your voice. Repeat after me.",
+    "sub": ""
+   },
+   {
+    "start": 285.32,
+    "text": "かんばんは、どこにありますか。",
+    "sub": "kanban wa doko ni arimasu ka · Where is the sign?"
+   },
+   {
+    "start": 291.28,
+    "text": "でんしゃのなかにあります。",
+    "sub": "densha no naka ni arimasu · It is on the train."
+   },
+   {
+    "start": 296.94,
+    "text": "おちゃを、のみます。",
+    "sub": "ocha o nomimasu · I drink tea."
+   },
+   {
+    "start": 302.47,
+    "text": "ユキさんと、えきへいきます。",
+    "sub": "Yuki-san to eki e ikimasu · I go to the station with Yuki."
+   },
+   {
+    "start": 308.65,
+    "text": "わたしは、うちに、かえりません。",
+    "sub": "watashi wa uchi ni kaerimasen · I am not going home."
+   },
+   {
+    "start": 315.07,
+    "text": "Your turn.",
+    "sub": ""
+   },
+   {
+    "start": 316.57,
+    "text": "Tell me about your own evening, one piece at a time.",
+    "sub": ""
+   },
+   {
+    "start": 321.17,
+    "text": "First, where do you go?",
+    "sub": ""
+   },
+   {
+    "start": 323.21,
+    "text": "Name a place, then に, then いきます.",
+    "sub": "ni ikimasu"
+   },
+   {
+    "start": 334.29,
+    "text": "Next, what do you eat or drink there?",
+    "sub": ""
+   },
+   {
+    "start": 337.14,
+    "text": "Remember を.",
+    "sub": "o"
+   },
+   {
+    "start": 345.79,
+    "text": "Last, with whom?",
+    "sub": ""
+   },
+   {
+    "start": 347.63,
+    "text": "Say a name, or ともだち, then と,",
+    "sub": "tomodachi, to"
+   },
+   {
+    "start": 351.43,
+    "text": "and finish the sentence your way.",
+    "sub": ""
+   },
+   {
+    "start": 360.79,
+    "text": "That was your own little story, in Japanese.",
+    "sub": ""
+   },
+   {
+    "start": 365.7,
+    "text": "And now, the final boss.",
+    "sub": ""
+   },
+   {
+    "start": 368.38,
+    "text": "All four tongue twisters from this unit, one after another.",
+    "sub": ""
+   },
+   {
+    "start": 372.36,
+    "text": "Say them with us if you dare.",
+    "sub": ""
+   },
+   {
+    "start": 375.74,
+    "text": "にわには二羽にわとりがいます！",
+    "sub": "niwa ni wa niwa niwatori ga imasu!"
+   },
+   {
+    "start": 381.56,
+    "text": "なまむぎなまごめなまたまご ×3",
+    "sub": "namamugi namagome namatamago"
+   },
+   {
+    "start": 389.62,
+    "text": "とうきょうとっきょきょかきょく ×3",
+    "sub": "toukyou tokkyo kyokakyoku"
+   },
+   {
+    "start": 397.57,
+    "text": "すもももももももものうち ×3",
+    "sub": "sumomo mo momo mo momo no uchi"
+   },
+   {
+    "start": 406.4,
+    "text": "If your tongue survived that, no question can scare you.",
+    "sub": ""
+   },
+   {
+    "start": 412.92,
+    "text": "The final challenge of Unit Two!",
+    "sub": ""
+   },
+   {
+    "start": 417.48,
+    "text": "The market is closing, and we are having one last party at the stall.",
+    "sub": ""
+   },
+   {
+    "start": 422.92,
+    "text": "Find out three things.",
+    "sub": ""
+   },
+   {
+    "start": 424.8,
+    "text": "What does the conductor drink?",
+    "sub": ""
+   },
+   {
+    "start": 426.69,
+    "text": "Where is Yuki going? And where will Sora go home to?",
+    "sub": ""
+   },
+   {
+    "start": 432.71,
+    "text": "こんばんは。",
+    "sub": "konbanwa · Good evening."
+   },
+   {
+    "start": 433.7,
+    "text": "なにを、のみますか。",
+    "sub": "nani o nomimasu ka · What will you drink?"
+   },
+   {
+    "start": 436.17,
+    "text": "ミルクを、ください。",
+    "sub": "miruku o kudasai · Milk, please."
+   },
+   {
+    "start": 438.77,
+    "text": "えっ！わたしのミルク！",
+    "sub": "e! watashi no miruku! · Eh! My milk!"
+   },
+   {
+    "start": 442.42,
+    "text": "はい、どうぞ。",
+    "sub": "hai, douzo · Here you are."
+   },
+   {
+    "start": 443.77,
+    "text": "ユキさんは、ここで、たべますか。",
+    "sub": "Yuki-san wa koko de tabemasu ka · Yuki, will you eat here?"
+   },
+   {
+    "start": 446.98,
+    "text": "いいえ。",
+    "sub": "iie · No."
+   },
+   {
+    "start": 448.02,
+    "text": "でんしゃのなかで、たべます。",
+    "sub": "densha no naka de tabemasu · I will eat on the train."
+   },
+   {
+    "start": 450.08,
+    "text": "わたしは、東京へ、かえります。",
+    "sub": "watashi wa Toukyou e kaerimasu · I am going back to Tokyo."
+   },
+   {
+    "start": 453.72,
+    "text": "ソラさんは、京都へ、かえりますか。",
+    "sub": "Sora-san wa Kyouto e kaerimasu ka · Sora, are you going back to Kyoto?"
+   },
+   {
+    "start": 457.31,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 459.64,
+    "text": "わたしは、アストラさんのうちへ、かえります。",
+    "sub": "watashi wa Asutora-san no uchi e kaerimasu · I am going home to Astra’s house."
+   },
+   {
+    "start": 464.85,
+    "text": "えっ！？わたしのうち！？",
+    "sub": "e!? watashi no uchi!? · Huh?! My house?!"
+   },
+   {
+    "start": 468.05,
+    "text": "いってらっしゃい。",
+    "sub": "itterasshai · See you, take care."
+   },
+   {
+    "start": 480.31,
+    "text": "The answer!",
+    "sub": ""
+   },
+   {
+    "start": 482.56,
+    "text": "The conductor drinks milk.",
+    "sub": ""
+   },
+   {
+    "start": 484.96,
+    "text": "ミルクを。",
+    "sub": "miruku o"
+   },
+   {
+    "start": 486.19,
+    "text": "Yes, that was Sora’s milk.",
+    "sub": ""
+   },
+   {
+    "start": 489.85,
+    "text": "Yuki is going back to Tokyo.",
+    "sub": ""
+   },
+   {
+    "start": 492.18,
+    "text": "東京へ。",
+    "sub": "Toukyou e"
+   },
+   {
+    "start": 494.44,
+    "text": "And Sora is coming home to my house.",
+    "sub": ""
+   },
+   {
+    "start": 497.45,
+    "text": "アストラさんのうちへ。",
+    "sub": "Asutora-san no uchi e"
+   },
+   {
+    "start": 500.73,
+    "text": "Well… my roof is big enough for one cat.",
+    "sub": ""
+   },
+   {
+    "start": 506.51,
+    "text": "ソラさん、おかえり。",
+    "sub": "Sora-san, okaeri · Welcome home, Sora."
+   },
+   {
+    "start": 509.41,
+    "text": "ただいま。にゃあ。",
+    "sub": "tadaima. nyaa · I am home. Meow."
+   },
+   {
+    "start": 513.05,
+    "text": "That is the end of Unit Two. You can find a lost object, catch a train, and feed a cat on the way.",
+    "sub": ""
+   },
+   {
+    "start": 521.44,
+    "text": "A new unit is waiting under these stars.",
+    "sub": ""
+   },
+   {
+    "start": 524.33,
+    "text": "Wonderful work, scholar.",
+    "sub": ""
+   },
+   {
+    "start": 527.48,
+    "text": "またね。",
+    "sub": "mata ne · see you"
+   },
+   {
+    "start": 529.24,
+    "text": "またね… にゃあ。",
+    "sub": "mata ne… nyaa · see you… meow"
+   }
+  ],
+  "challengeRanges": [
+   [
+    432.46,
+    470.06
+   ]
+  ],
+  "challengePauseAt": 470.06,
+  "answerAt": 480.06
+ },
+ "hint": {
+  "file": "lesson-10-hint.mp3",
+  "duration": 48.28,
+  "cues": [
+   {
+    "start": 0.25,
+    "text": "Your hint.",
+    "sub": ""
+   },
+   {
+    "start": 1.34,
+    "text": "For the drink, listen for を.",
+    "sub": "o"
+   },
+   {
+    "start": 4.02,
+    "text": "For the journeys, listen for へ.",
+    "sub": "e"
+   },
+   {
+    "start": 6.66,
+    "text": "The answer comes just before each one.",
+    "sub": ""
+   },
+   {
+    "start": 10.93,
+    "text": "こんばんは。",
+    "sub": "konbanwa · Good evening."
+   },
+   {
+    "start": 11.93,
+    "text": "なにを、のみますか。",
+    "sub": "nani o nomimasu ka · What will you drink?"
+   },
+   {
+    "start": 14.39,
+    "text": "ミルクを、ください。",
+    "sub": "miruku o kudasai · Milk, please."
+   },
+   {
+    "start": 16.99,
+    "text": "えっ！わたしのミルク！",
+    "sub": "e! watashi no miruku! · Eh! My milk!"
+   },
+   {
+    "start": 20.64,
+    "text": "はい、どうぞ。",
+    "sub": "hai, douzo · Here you are."
+   },
+   {
+    "start": 21.99,
+    "text": "ユキさんは、ここで、たべますか。",
+    "sub": "Yuki-san wa koko de tabemasu ka · Yuki, will you eat here?"
+   },
+   {
+    "start": 25.21,
+    "text": "いいえ。",
+    "sub": "iie · No."
+   },
+   {
+    "start": 26.25,
+    "text": "でんしゃのなかで、たべます。",
+    "sub": "densha no naka de tabemasu · I will eat on the train."
+   },
+   {
+    "start": 28.3,
+    "text": "わたしは、東京へ、かえります。",
+    "sub": "watashi wa Toukyou e kaerimasu · I am going back to Tokyo."
+   },
+   {
+    "start": 31.94,
+    "text": "ソラさんは、京都へ、かえりますか。",
+    "sub": "Sora-san wa Kyouto e kaerimasu ka · Sora, are you going back to Kyoto?"
+   },
+   {
+    "start": 35.54,
+    "text": "いいえ、かえりません。",
+    "sub": "iie, kaerimasen · No, I am not."
+   },
+   {
+    "start": 37.87,
+    "text": "わたしは、アストラさんのうちへ、かえります。",
+    "sub": "watashi wa Asutora-san no uchi e kaerimasu · I am going home to Astra’s house."
+   },
+   {
+    "start": 43.08,
+    "text": "えっ！？わたしのうち！？",
+    "sub": "e!? watashi no uchi!? · Huh?! My house?!"
+   },
+   {
+    "start": 46.28,
+    "text": "いってらっしゃい。",
+    "sub": "itterasshai · See you, take care."
+   }
+  ],
+  "challengeRanges": [
+   [
+    10.68,
+    48.28
+   ]
+  ]
+ }
+}

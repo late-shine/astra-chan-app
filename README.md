@@ -16,7 +16,7 @@
   <a href="#roadmap">Roadmap</a>
 </p>
 
-**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (Lessons 1–2 live, Lesson 3 on the way) · spaced repetition · practice quizzes and friendly duels · 5 app themes and 4 study appearances · English and Japanese interface
+**At a glance:** N5 Japanese · 145 kanji with stroke demonstrations · 900 vocabulary words · 28 grammar patterns · 15 reading stories · audio listening room (10 lessons in two units) · spaced repetition · practice quizzes and friendly duels · 5 app themes and 4 study appearances · English and Japanese interface
 
 ![Astra-chan's Study Room — the atmospheric home screen](docs/study-room.png)
 
@@ -168,7 +168,7 @@ An open-book reading room with **15 N5 stories**: 5 original passages, 7 easy st
 
 ### Listening Room
 
-A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — with **Unit 1: First words** complete. A unit is five lessons, the fifth being a story review.
+A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm, focused study — with two units complete: **First words** and **Out and about**. A unit is five lessons, the fifth being a story review.
 
 | Lesson | Title | Teaches | Length |
 | --- | --- | --- | --- |
@@ -177,6 +177,11 @@ A pre-recorded audio listening space (*Starlight Lyric Stage*) designed for calm
 | 3 | Whose hat is it? | の, も | 7 min |
 | 4 | What is that? | これ, それ, あれ, なん | 9 min |
 | 5 | The night Sora woke up | Unit 1 review | 7 min |
+| 6 | Lost at the night market | どこ, います・あります, に | 12 min |
+| 7 | Dinner at Hana’s stall | ます・ません, を | 11 min |
+| 8 | The night train | いきます・きます・かえります, に・へ | 10 min |
+| 9 | Taiyaki rush | で, と | 12 min |
+| 10 | The last night | Unit 2 review | 9 min |
 
 - **Unit shelf** — each unit lists its lessons with a five-star progress line, and the large card picks up your next lesson.
 - **Synced kinetic subtitles** — English narration flows as soft serif captions while Japanese study phrases glow in the center with romaji and meaning underneath, plus a subtle timing underline.
@@ -365,13 +370,13 @@ Recently shipped:
 - [x] Separate app theme and study appearance, plus renamed background scenes
 - [x] Profile redesign (*Celestial Sanctuary*) with Astra Mirror, time-of-day portraits, compact settings drawer, and Clear Glass / Frosted Blur toggle
 - [x] Guided Tour remake with waving welcome postcard, smooth spotlight transitions, and stable mobile bottom sheet
-- [x] Listening Room (*Starlight Lyric Stage*) launched with Unit 1 (Lessons 1–5), a unit shelf, synced kinetic subtitles, spoiler-safe challenges, and completion screen
+- [x] Listening Room (*Starlight Lyric Stage*) launched with Units 1–2 (Lessons 1–10), a unit shelf, synced kinetic subtitles, spoiler-safe challenges, and completion screen
 - [x] Grammar Dojo remake (*Ink & Starlight Folio*) with curriculum atlas, interactive sentence blueprint, weak-spot review, and keyboard-friendly practice stage
 - [x] Scroll-driven Practice entrance with loading readiness and a still fallback
 
 Still open:
 
-- [ ] Listening Room Unit 2 (Lessons 6–10), plus cover art for each unit
+- [ ] Expand Listening Room Units to 10
 - [ ] N4 vocabulary expansion
 - [ ] Mobile app version
 - [ ] Independent Japanese-language review of the 60-word *In words* kanji quiz pool
