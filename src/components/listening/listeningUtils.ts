@@ -177,6 +177,20 @@ export const LESSON_CATALOG: readonly LessonCatalogEntry[] = [
       "You can say where you are going with に and へ, and ask with どこへ. Say いってきます the next time you leave home.",
     challengePrompt: "Where is Yuki going? Is Sora going back to Kyoto? And where is Astra going?",
   },
+  {
+    id: "lesson-09",
+    jsonPath: "/lessons/lesson-09.json",
+    title: "Lesson 9: Taiyaki rush",
+    jpSubtitle: "つくります",
+    description: "Help Hana with a long queue, make taiyaki together, and meet Sora’s strange new filling.",
+    durationSec: 712.35,
+    durationLabel: "12 min",
+    saveKey: "astra_listening_lesson09",
+    completedKey: "astra_listening_done_lesson09",
+    completeMessage:
+      "You can say where something happens and what you use with で, and join things or people with と. Next time you eat, say what you use.",
+    challengePrompt: "Where will the customer eat? What is inside Sora’s taiyaki? And who will Sora eat it with?",
+  },
 ];
 
 /** Shelf grouping: five lessons per unit, the fifth being the review. Order follows LESSON_CATALOG. */
@@ -198,7 +212,7 @@ export const LESSON_UNITS: readonly LessonUnit[] = [
     id: "unit-2",
     title: "Unit 2: Out and about",
     summary: "Find things, eat, travel and make things together.",
-    lessonIds: ["lesson-06", "lesson-07", "lesson-08"],
+    lessonIds: ["lesson-06", "lesson-07", "lesson-08", "lesson-09"],
   },
 ];
 
